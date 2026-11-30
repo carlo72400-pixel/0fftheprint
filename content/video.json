@@ -5,6 +5,36 @@
   ],
   "items": [
     {
+      "slug": "nov28-side-quest",
+      "title": "Side Quest",
+      "kind": "CUT",
+      "line": "The pit has no pause button.",
+      "src": "https://carlo72400-pixel.github.io/0tp-media-2/video/2026-11-28-nov-28/nov28-side-quest.mp4",
+      "poster": "nov28-1128/nov28-side-quest.jpg",
+      "thumb": "nov28-1128/nov28-side-quest-cover.jpg",
+      "w": 900,
+      "h": 720,
+      "dur": "1:35",
+      "from": "NOV 28 · The Gallery → Paper Tiger → Rumble",
+      "date": "2026-11-28",
+      "up": "2026-11-29"
+    },
+    {
+      "slug": "nov28-the-pit",
+      "title": "The Pit",
+      "kind": "CUT",
+      "line": "Nobody told him the rafters weren't part of the stage.",
+      "src": "https://carlo72400-pixel.github.io/0tp-media-2/video/2026-11-28-nov-28/nov28-the-pit.mp4",
+      "poster": "nov28-1128/nov28-the-pit.jpg",
+      "thumb": "nov28-1128/nov28-the-pit-cover.jpg",
+      "w": 900,
+      "h": 720,
+      "dur": "1:02",
+      "from": "NOV 28 · The Gallery → Paper Tiger → Rumble",
+      "date": "2026-11-28",
+      "up": "2026-11-29"
+    },
+    {
       "slug": "bb-the-party",
       "title": "The Party",
       "kind": "CUT",
