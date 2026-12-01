@@ -101,7 +101,7 @@ font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppe
 @media (max-width:640px){.lb{padding:12px}.lb-p,.lb-n{width:38px;height:38px}}
 </style>
 <link rel="stylesheet" data-fe href="../assets/css/evil.css?v=e2549128">
-<link rel="stylesheet" href="../assets/css/street-skin.css?v=1c1b3a38">
+<link rel="stylesheet" href="../assets/css/street-skin.css?v=70d6e7b5">
 <script src="../assets/js/street-skin.js?v=c80117df" defer></script>
 </head>
 <body>
@@ -174,7 +174,10 @@ font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppe
   // Re-encoded 1080x1920 6.1Mbps -> 720x1280 ~1.6Mbps with +faststart:
   // 128MB down to 33MB, visually indistinguishable at phone size, and the moov
   // atom is at the front so playback starts before the download finishes.
-  var REL = 'media/';
+  // Served from GitHub Pages shard 0tp-media-4 (proper video/mp4 + Range + CORS,
+  // unlike GitHub Releases which serves application/octet-stream + attachment and
+  // breaks iOS Safari <video> playback).
+  var REL = 'https://carlo72400-pixel.github.io/0tp-media-4/ink/media/';
   var CUTS = [
     {f:'c01', t:'Impossible',      d:'0:20', c:'The AI tattoo pictures, and why the tiny ones on the fingers do not hold on real skin.'},
     {f:'c02', t:'Tears',           d:'0:20', c:'She cried in the chair. It was a piece for her dad.'},

@@ -460,13 +460,22 @@
   function paintToggle() {
     // The desk gets a way OFF the homepage and onto the board, because the
     // pencils only reach what is on screen and the board reaches everything.
+    var host = d.getElementById('edm-dock');
+    if (!host) {
+      host = d.createElement('div');
+      host.id = 'edm-dock';
+      host.className = 'edm-dock';
+      d.body.appendChild(host);
+    }
+    d.body.classList.add('has-edm');
     if (admin && !d.getElementById('edm-board')) {
       var lnk = d.createElement('a');
       lnk.id = 'edm-board';
       lnk.href = 'board/';
       lnk.textContent = 'BOARD';
-      d.body.appendChild(lnk);
+      host.appendChild(lnk);
     }
+    if (d.getElementById('edm-toggle')) return;
     var b = d.createElement('button');
     b.type = 'button';
     b.id = 'edm-toggle';
@@ -478,7 +487,7 @@
       if (on) attach();
       else d.querySelectorAll('.edm-pen').forEach(function (p) { p.remove(); });
     });
-    d.body.appendChild(b);
+    host.appendChild(b);
   }
 
   async function boot() {

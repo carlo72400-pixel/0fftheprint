@@ -129,6 +129,7 @@ let view=IT.slice(), cur=0;
 // saves it under its name. In-app browsers (Instagram, Facebook) keep the plain link:
 // it opens the photo, and long-press saves it there.
 const FULL='https://carlo72400-pixel.github.io/zenhaus-full/';
+const MEDIA='https://carlo72400-pixel.github.io/0tp-media-4/portfolio/zenhaus/';
 dl.addEventListener('click',async e=>{
   if(/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return;
   const href=dl.href, name=dl.getAttribute('download')||'';
@@ -148,7 +149,7 @@ function render(){
     const fig=document.createElement('figure');
     fig.tabIndex=0; fig.dataset.idx=idx;
     fig.innerHTML='<img loading="lazy" decoding="async" width="'+m.w+'" height="'+m.h+'" '+
-      'src="t/'+pad(m.i)+'.jpg" alt="Third Friday photo '+m.i+'">'+
+      'src="'+MEDIA+'t/'+pad(m.i)+'.jpg" alt="Third Friday photo '+m.i+'">'+
       '<figcaption>'+String(m.i).padStart(3,'0')+' &middot; '+m.t+'</figcaption>';
     f.appendChild(fig);
   });
@@ -165,7 +166,7 @@ function open(i){
   // file stayed at 1600px, the instinctive path would hand people the small one while the
   // button handed over the real one. Instagram's in-app browser also ignores download links,
   // which makes long-press the likely path, not the fallback.
-  lbimg.src='v/'+pad(m.i)+'.jpg';
+  lbimg.src=MEDIA+'v/'+pad(m.i)+'.jpg';
   if(swap){swap.onload=null;swap=null}
   swap=new Image();
   swap.onload=()=>{ if(view[cur]&&view[cur].i===m.i) lbimg.src=swap.src; };

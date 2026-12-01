@@ -126,6 +126,7 @@ let view=IT.slice(), cur=0;
 // saves it under its name. In-app browsers (Instagram, Facebook) keep the plain link:
 // it opens the photo, and long-press saves it there.
 const FULL='https://carlo72400-pixel.github.io/themix-full/';
+const MEDIA='https://carlo72400-pixel.github.io/0tp-media-4/portfolio/themix/';
 dl.addEventListener('click',async e=>{
   if(/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return;
   const href=dl.href, name=dl.getAttribute('download')||'';
@@ -145,7 +146,7 @@ function render(){
     const fig=document.createElement('figure');
     fig.tabIndex=0; fig.dataset.idx=idx;
     fig.innerHTML='<img loading="lazy" decoding="async" width="'+m.w+'" height="'+m.h+'" '+
-      'src="t/'+pad(m.i)+'.jpg" alt="The Mix photo '+m.i+'">'+
+      'src="'+MEDIA+'t/'+pad(m.i)+'.jpg" alt="The Mix photo '+m.i+'">'+
       '<figcaption>'+pad(m.i)+' &middot; '+m.t+'</figcaption>';
     f.appendChild(fig);
   });
@@ -160,7 +161,7 @@ function open(i){
   // On a phone the instinctive save is long-press -> Add to Photos, which keeps whatever is
   // DISPLAYED -- so the displayed file has to become the real one, or the instinctive path
   // hands people the small copy. Instagram's in-app browser also ignores download links.
-  lbimg.src='v/'+pad(m.i)+'.jpg';
+  lbimg.src=MEDIA+'v/'+pad(m.i)+'.jpg';
   if(swap){swap.onload=null;swap=null}
   swap=new Image();
   swap.onload=()=>{ if(view[cur]&&view[cur].i===m.i) lbimg.src=swap.src; };

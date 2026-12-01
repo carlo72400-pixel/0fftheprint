@@ -24,6 +24,13 @@
 
   var SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
   function el(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function trimWords(s, max) {
+    s = String(s || '').trim();
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max), sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.5) cut = cut.slice(0, sp);
+    return cut.replace(/[,.;:!\-\s]+$/, '') + '…';
+  }
   function idle(fn) { (w.requestIdleCallback || function (f) { return setTimeout(f, 600); })(fn, { timeout: 2500 }); }
 
   /* ---------- what the house has: asked for once, shared by everything below ---------- */
@@ -227,7 +234,7 @@
       var when = off === 0 ? 'Tonight' : off === 1 ? 'Tomorrow' : DOW[dt.getDay()] + ' ' + MON[dt.getMonth()] + ' ' + dt.getDate();
       var b = tile.querySelector('b'), sp = tile.querySelector('span');
       if (b) b.textContent = 'Next: ' + when;
-      if (sp) sp.textContent = String(r.title).slice(0, 34) + (String(r.title).length > 34 ? '…' : '');
+      if (sp) sp.textContent = trimWords(r.title, 34);
       tile.classList.add('live');
     }
     paint();
@@ -360,7 +367,7 @@
         var tx = el('span', 'tear-tx');
         if (x.kicker) tx.appendChild(el('i', 'tear-k', String(x.kicker).slice(0, 24)));
         tx.appendChild(el('b', '', x.title));
-        if (x.dek) tx.appendChild(el('span', 'tear-dek', String(x.dek).slice(0, 150) + (String(x.dek).length > 150 ? '…' : '')));
+        if (x.dek) tx.appendChild(el('span', 'tear-dek', trimWords(x.dek, 150)));
         var meta = el('small', 'tear-m', [x.num ? String(x.num).slice(0, 12) : '', 'read it →'].filter(Boolean).join(' · '));
         tx.appendChild(meta); a.appendChild(tx);
         if (fresh) a.appendChild(el('em', 'tear-new', 'NEW'));
@@ -405,10 +412,10 @@
     }
     function folioCard(x, dt) {
       var pic = FTHUMB.test(x.thumb || '') ? x.thumb : 'portfolio/assets/preview.jpg';
-      return wideCard('folio', x.link, 'new on the portfolio', dt, pic, x.title, String(x.line || '').slice(0, 160), 'see it \u2192');
+      return wideCard('folio', x.link, 'new on the portfolio', dt, pic, x.title, trimWords(x.line || '', 240), 'see it \u2192');
     }
     function dropCard(x, dt) {
-      return wideCard('drop', x.link, 'new drop', dt, x.thumb, x.title, String(x.line || '').slice(0, 160), (x.go ? String(x.go).slice(0, 30) : 'see it') + ' →');
+      return wideCard('drop', x.link, 'new drop', dt, x.thumb, x.title, trimWords(x.line || '', 240), (x.go ? trimWords(x.go, 30) : 'see it') + ' →');
     }
     function cryptCard(dt) {
       return wideCard('crypt', 'wall/', 'new flyers', dt, 'wall/preview.jpg', 'This week in the Coven', 'The week\u2019s flyers are up. See who\u2019s going.', 'open the Coven \u2192');

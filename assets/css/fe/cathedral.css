@@ -1,4 +1,4 @@
-/*fe*//* re-coloured copy of assets/css/cathedral.css src=3329ef2e (street_evil.py) */
+/*fe*//* re-coloured copy of assets/css/cathedral.css src=6b4b681a (street_evil.py) */
 /* 0FF THE PRINT — THE CATHEDRAL (10/3).
    The homepage skin: the lounge up top, the tab cards, the party packs, the
    boxes down the side. Loaded AFTER the inline sheet so it wins on order.
@@ -585,3 +585,6 @@ html.cath .tear-new{position:absolute;right:10px;top:8px;padding:4px 8px;border:
 }
 .pk-gem.pk-ad{padding:3px}   /* the stopwatch is square with air around it, so it sits bigger in the gem to weigh what the shutter does */
 @media (max-width:360px){ .keydeck .pk-gem{width:46px;height:46px} .keydeck .pk-go{letter-spacing:.12em;padding:8px 7px} }   /* 320 wide: START cleared the gem by -2px */
+
+/* Clean multi-line word-boundary clamp on The House drop & portfolio descriptions */
+html.cath .hx.drop .hx-tx > span:not(.hx-strip),html.cath .hx.folio .hx-tx > span:not(.hx-strip),html.tkc .hx.drop .hx-tx > span:not(.hx-strip),html.tkc .hx.folio .hx-tx > span:not(.hx-strip){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;}

@@ -180,6 +180,8 @@ PAGE = """<!DOCTYPE html>
   .grid::-webkit-scrollbar{height:6px}
   .grid::-webkit-scrollbar-thumb{background:var(--pink);border-radius:999px}
   @media(min-width:760px){.grid{grid-auto-columns:minmax(210px,1fr)}}
+  /* On narrow phones the back pill already says '< BOX OFFICE'; hide the duplicate center title so it never clips to 'BOX OFFI...' beside MY COLLECTION */
+  @media(max-width:520px){.sk-top .sk-place{display:none}.sk-top{justify-content:flex-end}}
   .card{background:transparent;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;
     display:block;width:100%;font:inherit;scroll-snap-align:start}
   .shot{position:relative;display:block;border-radius:12px;overflow:hidden;

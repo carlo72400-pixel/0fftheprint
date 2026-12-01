@@ -55,7 +55,7 @@
 <script src="assets/js/take.js?v=2e1afebb" defer></script>
 <script src="assets/js/door.js?v=a0d70070" defer></script>
 <script src="assets/js/composer.js?v=edc10bb0" defer></script>
-<script src="assets/js/edit.js?v=bcb3a855" defer></script>
+<script src="assets/js/edit.js?v=6287500e" defer></script>
 <script>
 /* 10/22 UX sweep: images under the fold hold their src in data-src until they come within 160 px of the screen
    (Chrome's own loading=lazy still pulls everything within about 2500 px on a slow line, which was the 2.8 MB first load).
@@ -70,7 +70,7 @@ window.OTPLazy = window.OTPLazy || (function () {
 })();
 </script>
 <script src="assets/js/binder.js?v=301b2a56" defer></script>
-<script src="assets/js/cathedral.js?v=270fb0d7" defer></script>
+<script src="assets/js/cathedral.js?v=1511a3c2" defer></script>
 <script src="assets/js/people.js?v=602ec6f7" defer></script>
 <script>/* tabs: pick the page before first paint, off the #hash. Old links like /#desk still land right.
    ⛔ M has to name every main.feed > section[id] (the router below the body only corrects it after the
@@ -564,6 +564,7 @@ window.OTPLazy = window.OTPLazy || (function () {
      This started at bottom:16 right:16 z-index:120, which put it ON TOP of that
      button with the winner decided by DOM order. Stack above it instead, and
      take an explicit z so the order is stated rather than inherited. */
+  .edm-dock{display:contents;}
   #edm-toggle{
     position:fixed;
     right:calc(22px + env(safe-area-inset-right,0px));
@@ -4002,13 +4003,13 @@ window.OTPLazy = window.OTPLazy || (function () {
 <!-- THE CATHEDRAL (10/3): the homepage skin. Scoped under html.cath, loaded last on purpose. -->
 <link rel="stylesheet" href="assets/css/fe/pack.css?v=32274ed0">
 <link rel="stylesheet" href="assets/css/fe/binder.css?v=d8f12967">
-<link rel="stylesheet" href="assets/css/fe/cathedral.css?v=553461df">
+<link rel="stylesheet" href="assets/css/fe/cathedral.css?v=b90db115">
 <link rel="stylesheet" href="assets/css/fe/people.css?v=f7922282">
-<link rel="stylesheet" href="assets/css/fe/take.css?v=d78c750d">
-<link rel="stylesheet" href="assets/css/fe/take-card.css?v=1e761a48">
+<link rel="stylesheet" href="assets/css/fe/take.css?v=f7dbc01a">
+<link rel="stylesheet" href="assets/css/fe/take-card.css?v=49cda320">
 <script src="assets/js/take-card.js?v=87a0b9e0" defer></script>
 <link rel="stylesheet" data-fe href="assets/css/evil.css?v=e2549128">
-<link rel="stylesheet" href="assets/css/street-skin.css?v=1c1b3a38">
+<link rel="stylesheet" href="assets/css/street-skin.css?v=70d6e7b5">
 <script src="assets/js/street-skin.js?v=c80117df" defer></script>
 </head>
 <body>

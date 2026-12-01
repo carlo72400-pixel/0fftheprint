@@ -65,6 +65,11 @@ html[data-place="door"]{--sk-bk:91px}
 html[data-place="stand"]{--sk-bk:90px}
 html[data-place="booth"]{--sk-bk:92px}
 html[data-place="street"]{--sk-bk:96px}
+/* Box Office back pill already reads '< Box Office'; hiding the duplicate center title on narrow phones prevents 'BOX OFFI...' beside MY COLLECTION */
+@media (max-width:520px){
+  html[data-place="box"] .sk-top .sk-place{display:none}
+  html[data-place="box"] .sk-top{justify-content:flex-end}
+}
 @media (max-width:480px){
   .sk-top:has(.bn-chip){gap:6px;padding-left:calc(max(12px,env(safe-area-inset-left,0px)) + var(--sk-bk) + 10px)}
   .sk-top:has(.bn-chip) .sk-keys{gap:6px}
