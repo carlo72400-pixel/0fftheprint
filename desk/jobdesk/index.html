@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JOBDESK · 0FF THE PRINT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/auth.css?v=35811dc7">
+<style>
+  .jd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .jd-top .back{margin-bottom:0}
+  .jd-headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .jd-syncbtn{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    background:#0d0c11;color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px;min-height:40px;cursor:pointer;transition:border-color .15s,color .15s}
+  .jd-syncbtn:hover,.jd-syncbtn:active{border-color:var(--pink-deep);color:var(--pink-glow)}
+  .jd-syncbtn:disabled{opacity:.5;cursor:wait}
+  .jd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px;
+    position:sticky;top:0;z-index:20;background:rgba(10,10,13,.94);padding:10px 0;
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .jd-tab{min-height:44px;padding:8px 4px;border:1px solid var(--line);border-radius:11px;
+    background:#101016;color:var(--muted);font-family:var(--f-mono);font-size:10.5px;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .jd-tab b{font-family:var(--f-display);font-style:italic;font-size:15px;letter-spacing:.04em;color:inherit}
+  .jd-tab.on{border-color:var(--pink-deep);color:var(--pink-glow);background:rgba(244,143,200,.11);
+    box-shadow:0 0 14px rgba(255,121,198,.16)}
+  .jd-sec{font-family:var(--f-display);font-style:italic;text-transform:uppercase;font-size:22px;
+    letter-spacing:.02em;margin:0 0 4px;color:var(--ink)}
+  .jd-subnote{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.55}
+  .jd-goal{font-family:var(--f-display);font-style:italic;text-transform:uppercase;font-size:28px;line-height:1.05}
+  .jd-barwrap{margin-top:14px}
+  .jd-barlabel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;
+    font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+  .jd-barlabel b{color:var(--ink);font-size:13.5px}
+  .jd-bar{height:14px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#0d0c11}
+  .jd-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a2740,var(--pink-glow));
+    border-radius:999px;transition:width .5s ease}
+  .jd-bar i.gold{background:linear-gradient(90deg,#5a4a12,#e8c35a)}
+  .jd-bar i.mint{background:linear-gradient(90deg,#1d5e3b,#9fe8bd)}
+  .jd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .jd-stat{border:1px solid var(--line);border-radius:11px;padding:11px 6px;text-align:center;background:#0e0e14}
+  .jd-stat b{font-family:var(--f-display);font-style:italic;font-size:24px;display:block;line-height:1.05}
+  .jd-stat span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;display:block;margin-top:3px}
+  .jd-stat.mint b{color:#9fe8bd}
+  .jd-stat.pink b{color:var(--pink-glow)}
+  .jd-stat.gold b{color:#e8c35a}
+  .jd-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .jd-chip{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+    background:#0d0c11;color:var(--muted);font-family:var(--f-mono);font-size:10.5px;
+    letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  .jd-chip.on{border-color:var(--pink-deep);color:var(--pink-glow);background:rgba(244,143,200,.12)}
+  .jd-chip.mint.on{border-color:rgba(159,232,189,.6);color:#9fe8bd;background:rgba(159,232,189,.1)}
+  .jd-chip.gold.on{border-color:rgba(232,195,90,.6);color:#e8c35a;background:rgba(232,195,90,.1)}
+  .jd-controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+  .jd-item{background:#0e0e14;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}
+  .jd-item.urgent{border-color:rgba(255,121,198,.48)}
+  .jd-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .jd-title{font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+  .jd-org{font-family:var(--f-mono);font-size:11.5px;color:var(--pink);margin-top:3px}
+  .jd-pay{font-family:var(--f-mono);font-size:12px;font-weight:600;color:#9fe8bd;white-space:nowrap}
+  .jd-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .jd-badge{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);background:#121218}
+  .jd-badge.pink{color:var(--pink-glow);border-color:rgba(255,121,198,.45);background:rgba(255,121,198,.08)}
+  .jd-badge.mint{color:#9fe8bd;border-color:rgba(159,232,189,.45);background:rgba(159,232,189,.08)}
+  .jd-badge.gold{color:#e8c35a;border-color:rgba(232,195,90,.45);background:rgba(232,195,90,.08)}
+  .jd-badge.bad{color:#ff8ea6;border-color:rgba(255,93,126,.5);background:rgba(255,93,126,.1)}
+  .jd-body{font-size:13.5px;line-height:1.5;color:#cfc9d6;margin-top:9px}
+  .jd-draft{font-family:var(--f-mono);font-size:12px;line-height:1.55;color:#e7e0ec;
+    background:#09090d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    margin-top:10px;white-space:pre-wrap;word-break:break-word}
+  .jd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .jd-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#14141c;
+    color:var(--ink);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+  .jd-btn:hover{border-color:var(--pink-deep);color:var(--pink-glow)}
+  .jd-btn.primary{background:linear-gradient(180deg,var(--pink-deep),#d4589f);color:#1a0a14;border:0;font-weight:700}
+  .jd-btn.primary:hover{color:#1a0a14;filter:brightness(1.07)}
+  .jd-btn.mint{border-color:rgba(159,232,189,.55);color:#9fe8bd;background:rgba(159,232,189,.08)}
+  .jd-btn.gold{border-color:rgba(232,195,90,.55);color:#e8c35a;background:rgba(232,195,90,.08)}
+  .jd-btn.bad{border-color:rgba(255,93,126,.5);color:#ff8ea6}
+  .jd-btn:disabled{opacity:.5;cursor:wait}
+  .jd-stbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .jd-stbtn{min-height:36px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);
+    background:#121218;color:var(--muted);font-family:var(--f-mono);font-size:10px;
+    letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+  .jd-stbtn.on{border-color:var(--pink-deep);color:var(--pink-glow);background:rgba(244,143,200,.14)}
+  .jd-stbtn.on-mint{border-color:rgba(159,232,189,.6);color:#9fe8bd;background:rgba(159,232,189,.12)}
+  .jd-stbtn.on-gold{border-color:rgba(232,195,90,.6);color:#e8c35a;background:rgba(232,195,90,.12)}
+  .jd-stbtn.on-bad{border-color:rgba(255,93,126,.55);color:#ff8ea6;background:rgba(255,93,126,.12)}
+  .jd-saved{font-family:var(--f-mono);font-size:10.5px;color:#9fe8bd;margin-left:auto;align-self:center}
+  .jd-saved.err{color:#ff8ea6}
+  .jd-tblwrap{overflow-x:auto;margin-top:10px}
+  table.jd-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.jd-tbl th{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.jd-tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.jd-tbl tr:last-child td{border-bottom:0}
+  .jd-num{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+  .jd-adbox{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+  .jd-warn{background:rgba(232,195,90,.09);border:1px solid rgba(232,195,90,.35);border-radius:10px;
+    padding:11px 13px;font-family:var(--f-mono);font-size:11.5px;color:#f4df9a;margin-top:14px;line-height:1.55}
+  .jd-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:300;
+    background:var(--panel);border:1px solid var(--pink-deep);border-radius:999px;
+    padding:11px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink);
+    box-shadow:0 8px 28px rgba(0,0,0,.55);max-width:90vw;text-align:center;
+    pointer-events:none;opacity:0;transition:opacity .2s}
+  .jd-toast.show{opacity:1}
+  .jd-toast.bad{border-color:rgba(255,93,126,.65);color:#ffb3c4}
+  .jd-toast.good{border-color:rgba(159,232,189,.65);color:#9fe8bd}
+  .jd-upd{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-top:16px}
+  @media (max-width:600px){
+    .jd-stats{grid-template-columns:repeat(2,1fr)}
+    .jd-controls{grid-template-columns:1fr}
+    .jd-adbox{grid-template-columns:1fr}
+    .jd-tab{font-size:9.5px;letter-spacing:.08em}
+    .jd-tab b{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="leopard-bar"></div>
+<div class="wrap wide">
+  <div class="jd-top">
+    <a class="back" href="../../board/">&larr; The Board</a>
+    <a class="back" href="../goals/">Goals &rarr;</a>
+  </div>
+  <div class="jd-headrow">
+    <div>
+      <h1>JOBDESK</h1>
+      <div class="sub">live phone console &nbsp;&middot;&nbsp; desk eyes only</div>
+    </div>
+    <button type="button" class="jd-syncbtn" id="refreshBtn" hidden>Refresh</button>
+  </div>
+  <div id="panel"><div class="empty">checking...</div></div>
+</div>
+<div class="jd-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
+<script src="../../supabase-config.js?v=f1348482"></script>
+<script src="../../assets/js/desk.js?v=e5ad04a5"></script>
+<script>
+(async () => {
+  const panel = document.getElementById('panel');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const toastEl = document.getElementById('toast');
+
+  const MONTHLY_GOAL = 2600;
+  const WEEKLY_HUMANS_TARGET = 5;
+  const STREAK_TARGET = 3;
+  const LANES = ['ALL', 'W2_CREATIVE', 'W2_BRIDGE', 'FX6_CREW', 'RETAINER_EVENT', 'ONLINE_VERIFIED'];
+  const STATUS_BUTTONS = ['interested', 'applied', 'interview', 'rejected', 'dead'];
+  const NON_HUMAN_NAMES = new Set(['bot', 'noreply', 'no reply', 'automated', 'system', 'donotreply', 'do not reply']);
+  const THANK_YOU_RE = /thank[\s_-]?you/i;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const safeUrl = u => {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    try {
+      const parsed = new URL(s);
+      return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+    } catch (e) {
+      return '';
+    }
+  };
+
+  let toastTimer = null;
+  function showToast(text, kind) {
+    toastEl.textContent = text;
+    toastEl.className = 'jd-toast show' + (kind ? ' ' + kind : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  async function copyText(text) {
+    const val = String(text || '');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(val);
+        return true;
+      }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function normalizeName(name) {
+    return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function wordContains(hayNorm, needleNorm) {
+    if (!hayNorm || !needleNorm) return false;
+    return (' ' + hayNorm + ' ').indexOf(' ' + needleNorm + ' ') !== -1;
+  }
+
+  function fmtMoney(n) {
+    const v = Number(n || 0);
+    return '$' + Math.round(v).toLocaleString();
+  }
+
+  function fmtMoneyExact(n) {
+    const v = Number(n || 0);
+    return '$' + v.toLocaleString(undefined, { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  function pct(v, m) {
+    if (!m || m <= 0) return 0;
+    return Math.max(v > 0 ? 2 : 0, Math.min(100, Math.round((v / m) * 100)));
+  }
+
+  function rateStr(num, den) {
+    if (!den || den <= 0) return '0%';
+    return Math.round((num / den) * 100) + '%';
+  }
+
+  function monthKey(ds) {
+    const m = /^(\d{4}-\d{2})/.exec(String(ds || '').trim());
+    return m ? m[1] : null;
+  }
+
+  function prevMonth(ym) {
+    const y = Number(ym.slice(0, 4));
+    const m = Number(ym.slice(5, 7));
+    if (m === 1) return `${y - 1}-12`;
+    return `${y}-${String(m - 1).padStart(2, '0')}`;
+  }
+
+  function extractIsoDate(ts) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ts || '').trim());
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function localDateIso(d) {
+    const dt = d || new Date();
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function isReimbursement(inv) {
+    const proj = String(inv.project || '').toLowerCase();
+    const raw = typeof inv.raw_json === 'string' ? inv.raw_json.toLowerCase() : JSON.stringify(inv.raw_json || {}).toLowerCase();
+    return proj.includes('reimbursement') || raw.includes('reimbursement, not labor');
+  }
+
+  function buildGmailComposeUrl(to, subject, body, channel) {
+    const uIdx = String(channel || '').toLowerCase() === 'gmail_0tp' ? 1 : 0;
+    const p = new URLSearchParams();
+    p.set('view', 'cm');
+    p.set('fs', '1');
+    if (to) p.set('to', to);
+    if (subject) p.set('su', subject);
+    if (body) p.set('body', body);
+    return `https://mail.google.com/mail/u/${uIdx}/?${p.toString()}`;
+  }
+
+  function buildMetaAdLibraryUrl(query) {
+    const q = String(query || '').trim();
+    if (!q) return '';
+    const p = new URLSearchParams({
+      active_status: 'active',
+      ad_type: 'all',
+      country: 'US',
+      q,
+      search_type: 'keyword_unordered',
+      media_type: 'all',
+    });
+    return `https://www.facebook.com/ads/library/?${p.toString()}`;
+  }
+
+  function extractEmailFromText(s) {
+    const m = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.exec(String(s || ''));
+    return m ? m[0] : '';
+  }
+
+  function parseMetaObj(val) {
+    if (!val) return {};
+    if (typeof val === 'object') return val;
+    try { return JSON.parse(val); } catch (e) { return {}; }
+  }
+
+  function buildThreadDraft(t, effectiveState) {
+    const existing = String(t.draft_reply || '').trim();
+    if (existing) return existing;
+    const person = String(t.person_name || '').trim();
+    const firstName = (person && !/^(unknown|recruiter)$/i.test(person)) ? person.split(/\s+/)[0] : 'there';
+    const subj = String(t.subject || 'the role').trim();
+    const ch = String(t.channel || 'gmail_personal').toLowerCase();
+    const signOff = (ch === 'gmail_personal' || ch === 'gmail_0tp') ? '\n\nGianni Ortiz' : '';
+    if (effectiveState === 'DELIVERABLE_OWED') {
+      return `Hi ${firstName}, following up on ${subj}. Here is the clip link you asked for: https://0fftheprint.com/video/#soc-1013-the-60 Let me know if you need anything else.${signOff}`;
+    }
+    if (effectiveState === 'REPLIED_OWED') {
+      return `Hi ${firstName}, thanks for reaching out about ${subj}. I am available to connect this week. What day and time works best on your end?${signOff}`;
+    }
+    if (effectiveState === 'NUDGE_D7') {
+      return `Hi ${firstName}, checking in one last time on ${subj}. If the spot filled, no worries at all. Otherwise I am still open to talk.${signOff}`;
+    }
+    return `Hi ${firstName}, quick check-in on ${subj} to see where things stand on your end. No rush if you are still reviewing.${signOff}`;
+  }
+
+  // ---- Auth Gate (exact desk/goals/index.html spine) ----
+  if (!OTP.configured) {
+    panel.innerHTML = '<div class="setup"><b>Backend not configured.</b></div>';
+    return;
+  }
+  const me = await OTP.me();
+  if (!me) {
+    location.href = '../../join/?next=jobdesk';
+    return;
+  }
+  if (!me.profile?.is_admin) {
+    panel.innerHTML = `<div class="card"><b style="font-family:var(--f-display);font-style:italic;font-size:24px;text-transform:uppercase">Desk only.</b>
+      <div class="note">Signed in as ${esc(me.user.email)}, but this page is the owner's.</div>
+      <button class="btn ghost" id="out" type="button">Sign out</button></div>`;
+    document.getElementById('out').onclick = async () => {
+      await OTP.signOut();
+      location.href = '../../join/';
+    };
+    return;
+  }
+
+  refreshBtn.hidden = false;
+  const c = OTP.sb();
+
+  const state = {
+    tab: 'now',
+    lane: 'ALL',
+    statusFilter: 'ACTIVE',
+    search: '',
+    adQuery: '',
+    showPastRooms: false,
+    loadedAt: null,
+    errors: [],
+    opportunities: [],
+    threads: [],
+    interactions: [],
+    tombstones: [],
+    roomEvents: [],
+    invoices: [],
+    quotes: [],
+    quoteAcceptances: [],
+    pitchEvents: [],
+  };
+
+  function matchTombstone(text) {
+    const targetNorm = normalizeName(text);
+    if (!targetNorm) return null;
+    const targetCompact = targetNorm.replace(/\s+/g, '');
+    for (const ts of state.tombstones) {
+      const tsNorm = normalizeName(ts.name_norm || ts.display_name);
+      if (!tsNorm) continue;
+      if (targetNorm === tsNorm || wordContains(targetNorm, tsNorm)) return ts;
+      const disp = String(ts.display_name || '');
+      if (disp.includes('/')) {
+        for (const part of disp.split('/')) {
+          const pNorm = normalizeName(part);
+          if (pNorm && wordContains(targetNorm, pNorm)) return ts;
+        }
+      }
+      const tsCompact = tsNorm.replace(/\s+/g, '');
+      if (tsCompact.length >= 3 && targetCompact === tsCompact) return ts;
+    }
+    return null;
+  }
+
+  function isOppTombstoned(opp) {
+    return !!(
+      matchTombstone(opp.org_name) ||
+      matchTombstone(opp.title) ||
+      matchTombstone(opp.source)
+    );
+  }
+
+  function isThreadTombstoned(t) {
+    return !!(
+      matchTombstone(t.org_name) ||
+      matchTombstone(t.person_name) ||
+      matchTombstone(t.subject)
+    );
+  }
+
+  function isRoomTombstoned(ev) {
+    return !!(
+      matchTombstone(ev.title) ||
+      matchTombstone(ev.organizer) ||
+      matchTombstone(ev.venue)
+    );
+  }
+
+  async function loadAll() {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Syncing...';
+    const queries = [
+      ['jd_opportunities', c.from('jd_opportunities').select('*').order('score', { ascending: false }).order('updated_at', { ascending: false })],
+      ['jd_threads', c.from('jd_threads').select('*').order('updated_at', { ascending: false })],
+      ['jd_interactions', c.from('jd_interactions').select('*').order('created_at', { ascending: false })],
+      ['jd_tombstones', c.from('jd_tombstones').select('*')],
+      ['jd_room_events', c.from('jd_room_events').select('*').order('event_date', { ascending: true })],
+      ['jd_invoices_mirror', c.from('jd_invoices_mirror').select('*').order('issued', { ascending: false })],
+      ['jd_quotes', c.from('jd_quotes').select('*').order('created_at', { ascending: false })],
+      ['jd_quote_acceptances', c.from('jd_quote_acceptances').select('*').order('accepted_at', { ascending: false })],
+      ['jd_pitch_events', c.from('jd_pitch_events').select('*').order('created_at', { ascending: false }).limit(500)],
+    ];
+    const results = await Promise.all(queries.map(async ([name, promise]) => {
+      try {
+        const res = await promise;
+        return { name, data: res.data || [], error: res.error || null };
+      } catch (e) {
+        return { name, data: [], error: e };
+      }
+    }));
+
+    const errs = [];
+    const byName = {};
+    for (const r of results) {
+      byName[r.name] = r.data;
+      if (r.error) errs.push(`${r.name}: ${r.error.message || r.error}`);
+    }
+
+    state.opportunities = byName.jd_opportunities || [];
+    state.threads = byName.jd_threads || [];
+    state.interactions = byName.jd_interactions || [];
+    state.tombstones = byName.jd_tombstones || [];
+    state.roomEvents = byName.jd_room_events || [];
+    state.invoices = byName.jd_invoices_mirror || [];
+    state.quotes = byName.jd_quotes || [];
+    state.quoteAcceptances = byName.jd_quote_acceptances || [];
+    state.pitchEvents = byName.jd_pitch_events || [];
+    state.errors = errs;
+    state.loadedAt = new Date();
+
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = 'Refresh';
+    render();
+  }
+
+  function computeMoneySummary() {
+    const now = new Date();
+    const currentYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const monthLabel = `${months[now.getMonth()]} ${now.getFullYear()}`;
+    const monthly = {};
+    let allTimeLabor = 0;
+    let reimbursements = 0;
+
+    for (const inv of state.invoices) {
+      const st = String(inv.status || '').toLowerCase();
+      const total = Number(inv.total || 0);
+      const reimb = isReimbursement(inv);
+      if (st === 'paid') {
+        if (reimb) {
+          reimbursements += total;
+        } else {
+          allTimeLabor += total;
+          const cym = monthKey(inv.paid_date) || monthKey(inv.sent_date) || monthKey(inv.issued);
+          if (cym) {
+            if (!monthly[cym]) monthly[cym] = { booked: 0, collected: 0 };
+            monthly[cym].collected += total;
+          }
+        }
+      }
+      if ((st === 'paid' || st === 'sent') && !reimb) {
+        const bym = monthKey(inv.sent_date) || monthKey(inv.paid_date) || monthKey(inv.issued);
+        if (bym) {
+          if (!monthly[bym]) monthly[bym] = { booked: 0, collected: 0 };
+          monthly[bym].booked += total;
+        }
+      }
+    }
+
+    const cur = monthly[currentYm] || { booked: 0, collected: 0 };
+    const hitCur = cur.booked >= MONTHLY_GOAL;
+    let streak = 0;
+    let cursor = hitCur ? currentYm : prevMonth(currentYm);
+    while (monthly[cursor] && monthly[cursor].booked >= MONTHLY_GOAL) {
+      streak += 1;
+      cursor = prevMonth(cursor);
+    }
+
+    return {
+      monthLabel,
+      currentYm,
+      booked: Math.round(cur.booked * 100) / 100,
+      collected: Math.round(cur.collected * 100) / 100,
+      allTimeLabor: Math.round(allTimeLabor * 100) / 100,
+      reimbursements: Math.round(reimbursements * 100) / 100,
+      streak,
+    };
+  }
+
+  function computeWeeklyHumans() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dow = (today.getDay() + 6) % 7; // Mon=0 .. Sun=6
+    const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - dow);
+    const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+
+    const names = new Map();
+    const consider = (rawName, ts) => {
+      const d = extractIsoDate(ts);
+      if (!d || d < weekStart || d > weekEnd) return;
+      const clean = String(rawName || '').trim();
+      if (!clean) return;
+      const norm = normalizeName(clean);
+      if (!norm || NON_HUMAN_NAMES.has(norm)) return;
+      if (!names.has(norm)) names.set(norm, clean);
+    };
+
+    for (const inter of state.interactions) {
+      consider(inter.person_name, inter.created_at);
+    }
+    for (const t of state.threads) {
+      if (t.is_human) consider(t.person_name, t.last_message_at || t.updated_at);
+    }
+    return {
+      count: names.size,
+      target: WEEKLY_HUMANS_TARGET,
+      windowStart: localDateIso(weekStart),
+      windowEnd: localDateIso(weekEnd),
+      names: Array.from(names.values()).sort(),
+    };
+  }
+
+  function effectiveThreadState(t) {
+    const raw = String(t.state || 'WAITING').toUpperCase();
+    if (THANK_YOU_RE.test(raw)) return 'CLOSED';
+    if (raw === 'CLOSED') return 'CLOSED';
+    if (raw === 'DELIVERABLE_OWED' || raw === 'REPLIED_OWED' || raw === 'NUDGE_D7' || raw === 'NUDGE_D3') {
+      return raw;
+    }
+    if (raw === 'WAITING' && t.is_human) {
+      const refTs = t.last_message_at || t.updated_at;
+      if (refTs) {
+        const days = (Date.now() - new Date(refTs).getTime()) / 86400000;
+        if (days >= 7) return 'NUDGE_D7';
+        if (days >= 3) return 'NUDGE_D3';
+      }
+    }
+    return 'WAITING';
+  }
+
+  function computeTop3Moves() {
+    const threadMoves = [];
+    for (const t of state.threads) {
+      if (isThreadTombstoned(t)) continue;
+      const meta = parseMetaObj(t.metadata_json);
+      const st = effectiveThreadState(t);
+      if (st === 'CLOSED' || st === 'WAITING') continue;
+      if (THANK_YOU_RE.test(String(t.subject || '')) || THANK_YOU_RE.test(String(t.summary || ''))) {
+        if (st !== 'REPLIED_OWED' && st !== 'DELIVERABLE_OWED') continue;
+      }
+      if (!t.is_human && !meta.is_promotions_invite) continue;
+
+      const group = st === 'DELIVERABLE_OWED' ? 0 : st === 'REPLIED_OWED' ? 1 : st === 'NUDGE_D7' ? 2 : 3;
+      const tsMs = new Date(t.last_message_at || t.updated_at || 0).getTime() || 0;
+      const person = String(t.person_name || t.org_name || 'Contact').trim();
+      const org = String(t.org_name || '').trim();
+      const subj = String(t.subject || 'Follow up').trim();
+      const draft = buildThreadDraft(t, st);
+      const toEmail = String(meta.sender_email || meta.to || extractEmailFromText(t.last_sender) || '').trim();
+      const gmailUrl = buildGmailComposeUrl(toEmail, subj.startsWith('Re:') ? subj : 'Re: ' + subj, draft, t.channel);
+
+      let whyNow = t.summary || '';
+      if (!whyNow) {
+        if (st === 'DELIVERABLE_OWED') whyNow = `Deliverable owed to ${person}${org ? ' (' + org + ')' : ''}.`;
+        else if (st === 'REPLIED_OWED') whyNow = `Human reply waiting on you from ${person}${org ? ' (' + org + ')' : ''}.`;
+        else if (st === 'NUDGE_D7') whyNow = `7+ days waiting on ${person}. Send final short check-in or close.`;
+        else whyNow = `3+ days waiting on ${person}. Send quick follow-up.`;
+      }
+
+      threadMoves.push({
+        kind: 'thread',
+        id: t.id,
+        group,
+        tsMs,
+        state: st,
+        person,
+        org,
+        channel: t.channel || 'gmail_personal',
+        subject: subj,
+        whyNow,
+        draft,
+        gmailUrl,
+        inTrash: !!meta.in_trash,
+      });
+    }
+
+    threadMoves.sort((a, b) => (a.group - b.group) || (a.tsMs - b.tsMs));
+    const picks = threadMoves.slice(0, 3);
+
+    if (picks.length < 3) {
+      const freshOpps = state.opportunities
+        .filter(o => !isOppTombstoned(o))
+        .filter(o => o.status === 'new' || o.status === 'interested')
+        .filter(o => String(o.liveness_status || '').toUpperCase() !== 'DEAD')
+        .filter(o => String(o.scam_verdict || '').toUpperCase() !== 'BLOCK')
+        .sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)));
+
+      for (const o of freshOpps) {
+        if (picks.length >= 3) break;
+        const link = safeUrl(o.canonical_url || o.url);
+        const draft = `Hi, I saw the ${o.title} role at ${o.org_name || 'your team'}. I shoot and edit with my own kit in San Antonio and can start right away. Portfolio: https://0fftheprint.com/portfolio/\n\nGianni Ortiz`;
+        picks.push({
+          kind: 'opp',
+          id: o.id,
+          lane: o.lane,
+          title: o.title,
+          org: o.org_name || '',
+          pay: o.pay_text || (o.pay_hourly ? `$${o.pay_hourly}/hr` : ''),
+          whyNow: o.why || o.tldr || `Top-ranked ${o.lane} role (score ${Math.round(Number(o.score || 0))}).`,
+          draft,
+          link,
+          gmailUrl: buildGmailComposeUrl('', `${o.title}${o.org_name ? ' at ' + o.org_name : ''}`, draft, 'gmail_personal'),
+        });
+      }
+    }
+    return picks.slice(0, 3);
+  }
+
+  function computeLaneConversions() {
+    const lanes = ['FX6_CREW', 'W2_BRIDGE', 'W2_CREATIVE', 'RETAINER_EVENT', 'ONLINE_VERIFIED'];
+    const map = {};
+    for (const l of lanes) {
+      map[l] = { lane: l, total: 0, applied: 0, interview: 0, offer: 0, rejected: 0, dead: 0 };
+    }
+    const humanOppIds = new Set();
+    const humanOrgs = new Set();
+    for (const t of state.threads) {
+      if (t.is_human) {
+        if (t.opp_id) humanOppIds.add(String(t.opp_id));
+        const n = normalizeName(t.org_name);
+        if (n) humanOrgs.add(n);
+      }
+    }
+    for (const i of state.interactions) {
+      const pn = normalizeName(i.person_name);
+      const on = normalizeName(i.org_name);
+      if (pn && !NON_HUMAN_NAMES.has(pn) && on) humanOrgs.add(on);
+    }
+
+    const hvC = {
+      human: { label: 'Human-Attached', total: 0, applied: 0, interview: 0, offer: 0 },
+      cold: { label: 'Cold Apply Only', total: 0, applied: 0, interview: 0, offer: 0 },
+    };
+
+    for (const o of state.opportunities) {
+      if (isOppTombstoned(o)) continue;
+      const lane = map[o.lane] ? o.lane : 'W2_CREATIVE';
+      const b = map[lane];
+      const st = String(o.status || 'new').toLowerCase();
+      const hist = Array.isArray(o.status_history_json) ? o.status_history_json : [];
+      const seen = new Set([st, ...hist.map(h => String(h.status || h.to || '').toLowerCase())]);
+      const didApply = seen.has('applied') || seen.has('interview') || seen.has('offer') || seen.has('rejected');
+      const didInt = seen.has('interview') || seen.has('offer');
+      const didOffer = seen.has('offer');
+
+      b.total += 1;
+      if (didApply) b.applied += 1;
+      if (didInt) b.interview += 1;
+      if (didOffer) b.offer += 1;
+      if (st === 'rejected') b.rejected += 1;
+      if (st === 'dead') b.dead += 1;
+
+      const isHumanAttached = humanOppIds.has(String(o.id)) || humanOrgs.has(normalizeName(o.org_name));
+      const hb = isHumanAttached ? hvC.human : hvC.cold;
+      hb.total += 1;
+      if (didApply) hb.applied += 1;
+      if (didInt) hb.interview += 1;
+      if (didOffer) hb.offer += 1;
+    }
+
+    return { lanes: lanes.map(l => map[l]), hvC };
+  }
+
+  function renderNowTab() {
+    const m = computeMoneySummary();
+    const humans = computeWeeklyHumans();
+    const top3 = computeTop3Moves();
+    const cleanOpps = state.opportunities.filter(o => !isOppTombstoned(o));
+    const activeOpps = cleanOpps.filter(o => !['rejected', 'dead', 'archived'].includes(o.status)).length;
+    const interviews = cleanOpps.filter(o => o.status === 'interview' || o.status === 'offer').length;
+    const owedThreads = state.threads.filter(t => !isThreadTombstoned(t) && ['DELIVERABLE_OWED', 'REPLIED_OWED'].includes(effectiveThreadState(t))).length;
+    const todayIso = localDateIso();
+    const upcomingRooms = state.roomEvents.filter(e => !isRoomTombstoned(e) && (!e.event_date || String(e.event_date).slice(0, 10) >= todayIso)).length;
+
+    const movesHtml = top3.length ? top3.map((mv, idx) => {
+      if (mv.kind === 'thread') {
+        const badgeCls = mv.state === 'DELIVERABLE_OWED' ? 'bad' : mv.state === 'REPLIED_OWED' ? 'pink' : 'gold';
+        const stateLabel = mv.state.replace(/_/g, ' ');
+        return `
+          <div class="jd-item urgent" data-move-idx="${idx}">
+            <div class="jd-item-head">
+              <div>
+                <div class="jd-title">${esc(mv.subject)}</div>
+                <div class="jd-org">${esc(mv.person)}${mv.org ? ' &middot; ' + esc(mv.org) : ''} &middot; ${esc(mv.channel)}</div>
+              </div>
+              <span class="jd-badge ${badgeCls}">${esc(stateLabel)}</span>
+            </div>
+            <div class="jd-body">${esc(mv.whyNow)}${mv.inTrash ? ' <b style="color:#ff8ea6">[IN TRASH: check in:anywhere]</b>' : ''}</div>
+            <div class="jd-draft">${esc(mv.draft)}</div>
+            <div class="jd-actions">
+              <button type="button" class="jd-btn primary" data-copy-move="${idx}">Copy Draft</button>
+              <a class="jd-btn gold" href="${esc(mv.gmailUrl)}" target="_blank" rel="noopener noreferrer">Open Gmail Web</a>
+              <button type="button" class="jd-btn mint" data-close-thread="${esc(mv.id)}">Mark Done / Closed</button>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="jd-item" data-move-idx="${idx}">
+          <div class="jd-item-head">
+            <div>
+              <div class="jd-title">${esc(mv.title)}</div>
+              <div class="jd-org">${esc(mv.org || 'Direct Company')}</div>
+            </div>
+            ${mv.pay ? `<div class="jd-pay">${esc(mv.pay)}</div>` : ''}
+          </div>
+          <div class="jd-badges">
+            <span class="jd-badge pink">${esc(mv.lane)}</span>
+            <span class="jd-badge mint">TOP OPPORTUNITY</span>
+          </div>
+          <div class="jd-body">${esc(mv.whyNow)}</div>
+          <div class="jd-draft">${esc(mv.draft)}</div>
+          <div class="jd-actions">
+            <button type="button" class="jd-btn primary" data-copy-move="${idx}">Copy Draft</button>
+            ${mv.link ? `<a class="jd-btn gold" href="${esc(mv.link)}" target="_blank" rel="noopener noreferrer">Company Site</a>` : ''}
+            <a class="jd-btn" href="${esc(mv.gmailUrl)}" target="_blank" rel="noopener noreferrer">Gmail Web</a>
+            <button type="button" class="jd-btn mint" data-mark-applied="${esc(mv.id)}">Mark Applied</button>
+          </div>
+        </div>`;
+    }).join('') : `<div class="empty">No owed human threads or fresh moves right now.</div>`;
+
+    return `
+      <div class="card">
+        <div class="jd-goal">$2,600/MO CAMERA MONEY</div>
+        <div class="jd-subnote">Booked = paid + sent labor only. Drafts and reimbursements excluded. Streak: ${m.streak}/${STREAK_TARGET} months.</div>
+        <div class="jd-barwrap">
+          <div class="jd-barlabel">
+            <span>${esc(m.monthLabel)} BOOKED &nbsp;<b>${fmtMoney(m.booked)}</b> / ${fmtMoney(MONTHLY_GOAL)}</span>
+            <span>${pct(m.booked, MONTHLY_GOAL)}%</span>
+          </div>
+          <div class="jd-bar"><i style="width:${pct(m.booked, MONTHLY_GOAL)}%"></i></div>
+        </div>
+        <div class="jd-barwrap">
+          <div class="jd-barlabel">
+            <span>ALL-TIME LABOR COLLECTED &nbsp;<b>${fmtMoney(m.allTimeLabor)}</b></span>
+            <span>${esc(m.monthLabel)} paid: ${fmtMoney(m.collected)}</span>
+          </div>
+          <div class="jd-bar"><i class="gold" style="width:${pct(m.allTimeLabor, 5000)}%"></i></div>
+        </div>
+        <div class="jd-barwrap">
+          <div class="jd-barlabel">
+            <span>WEEKLY HUMANS &nbsp;<b>${humans.count}/${humans.target}</b></span>
+            <span>${esc(humans.windowStart)} to ${esc(humans.windowEnd)}</span>
+          </div>
+          <div class="jd-bar"><i class="mint" style="width:${pct(humans.count, humans.target)}%"></i></div>
+          ${humans.names.length ? `<div class="jd-subnote" style="margin-top:6px">Talked to: ${humans.names.map(esc).join(' &middot; ')}</div>` : ''}
+        </div>
+        <div class="jd-stats">
+          <div class="jd-stat pink"><b>${activeOpps}</b><span>Active Opps</span></div>
+          <div class="jd-stat mint"><b>${interviews}</b><span>Interviews</span></div>
+          <div class="jd-stat gold"><b>${owedThreads}</b><span>Replies Owed</span></div>
+          <div class="jd-stat"><b>${upcomingRooms}</b><span>Rooms Up</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">Today's Top 3 Moves</h2>
+        <div class="jd-subnote">Max 3 moves. Tombstones filtered. Zero thank-you states. Gmail web compose keeps links clean.</div>
+        ${movesHtml}
+      </div>`;
+  }
+
+  function renderPipelineTab() {
+    let tombHidden = 0;
+    const nonTomb = [];
+    for (const o of state.opportunities) {
+      if (isOppTombstoned(o)) { tombHidden += 1; continue; }
+      nonTomb.push(o);
+    }
+
+    const laneCounts = { ALL: nonTomb.length };
+    for (const l of LANES.slice(1)) {
+      laneCounts[l] = nonTomb.filter(o => o.lane === l).length;
+    }
+
+    const q = state.search.trim().toLowerCase();
+    const filtered = nonTomb.filter(o => {
+      if (state.lane !== 'ALL' && o.lane !== state.lane) return false;
+      const st = String(o.status || 'new').toLowerCase();
+      if (state.statusFilter === 'ACTIVE') {
+        if (['rejected', 'dead', 'archived'].includes(st)) return false;
+      } else if (state.statusFilter !== 'ALL' && st !== state.statusFilter) {
+        return false;
+      }
+      if (q) {
+        const hay = `${o.title} ${o.org_name} ${o.location} ${o.pay_text} ${o.cat} ${o.tldr} ${o.why} ${o.notes}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const laneChips = LANES.map(l => `
+      <button type="button" class="jd-chip ${state.lane === l ? 'on' : ''}" data-lane="${l}">
+        ${l === 'ALL' ? 'ALL' : l.replace(/_/g, ' ')} (${laneCounts[l] || 0})
+      </button>`).join('');
+
+    const cards = filtered.length ? filtered.map(o => {
+      const link = safeUrl(o.canonical_url || o.url);
+      const pay = o.pay_text || (o.pay_hourly ? `$${o.pay_hourly}/hr` : '');
+      const scamV = String(o.scam_verdict || 'UNKNOWN').toUpperCase();
+      const scamCls = scamV === 'CLEAR' || scamV === 'LOW' ? 'mint' : (scamV === 'BLOCK' || scamV === 'HIGH' || Number(o.scam_risk || 0) >= 60 ? 'bad' : 'gold');
+      const liveV = String(o.liveness_status || 'UNKNOWN').toUpperCase();
+      const liveCls = liveV === 'LIVE' || liveV === 'OK' ? 'mint' : (liveV === 'DEAD' || liveV === '404' ? 'bad' : '');
+      const st = String(o.status || 'new').toLowerCase();
+
+      const stBtns = STATUS_BUTTONS.map(s => {
+        let onCls = '';
+        if (st === s) {
+          onCls = s === 'interview' ? 'on-mint' : (s === 'applied' ? 'on-gold' : (s === 'rejected' || s === 'dead' ? 'on-bad' : 'on'));
+        }
+        return `<button type="button" class="jd-stbtn ${onCls}" data-opp-id="${esc(o.id)}" data-set-status="${s}">${s}</button>`;
+      }).join('');
+
+      return `
+        <div class="jd-item" id="opp-${esc(o.id)}">
+          <div class="jd-item-head">
+            <div>
+              <div class="jd-title">${esc(o.title)}</div>
+              <div class="jd-org">${esc(o.org_name || 'Direct Company')}${o.location ? ' &middot; ' + esc(o.location) : ''}</div>
+            </div>
+            ${pay ? `<div class="jd-pay">${esc(pay)}</div>` : ''}
+          </div>
+          <div class="jd-badges">
+            <span class="jd-badge pink">${esc(o.lane)}</span>
+            <span class="jd-badge ${scamCls}">SCAM: ${esc(scamV)}${Number(o.scam_risk || 0) > 0 ? ' (' + Number(o.scam_risk) + ')' : ''}</span>
+            <span class="jd-badge ${liveCls}">FRESH: ${esc(liveV)}${Number(o.repost_count || 0) > 1 ? ' x' + Number(o.repost_count) : ''}</span>
+            ${o.is_remote ? '<span class="jd-badge gold">REMOTE</span>' : ''}
+            ${o.resume_variant ? `<span class="jd-badge">${esc(o.resume_variant)}</span>` : ''}
+          </div>
+          ${(o.tldr || o.why) ? `<div class="jd-body">${esc(o.tldr || o.why)}</div>` : ''}
+          ${link ? `<div class="jd-actions"><a class="jd-btn gold" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Direct Company Link &rarr;</a></div>` : ''}
+          <div class="jd-stbar">
+            ${stBtns}
+            <span class="jd-saved" data-save-msg="${esc(o.id)}"></span>
+          </div>
+        </div>`;
+    }).join('') : `<div class="empty">No opportunities match these filters.</div>`;
+
+    return `
+      <div class="card">
+        <h2 class="sec">Pipeline</h2>
+        <div class="jd-subnote">${filtered.length} shown of ${nonTomb.length} clean opps.${tombHidden ? ` ${tombHidden} tombstoned hidden.` : ''} Tap any status to save live.</div>
+        <div class="jd-chips">${laneChips}</div>
+        <div class="jd-controls">
+          <input type="search" id="pipeSearch" placeholder="Search title, company, location, pay..." value="${esc(state.search)}">
+          <select id="pipeStatus" aria-label="Status filter">
+            <option value="ACTIVE" ${state.statusFilter === 'ACTIVE' ? 'selected' : ''}>Active Only</option>
+            <option value="ALL" ${state.statusFilter === 'ALL' ? 'selected' : ''}>All Statuses</option>
+            <option value="new" ${state.statusFilter === 'new' ? 'selected' : ''}>new</option>
+            <option value="interested" ${state.statusFilter === 'interested' ? 'selected' : ''}>interested</option>
+            <option value="applied" ${state.statusFilter === 'applied' ? 'selected' : ''}>applied</option>
+            <option value="interview" ${state.statusFilter === 'interview' ? 'selected' : ''}>interview</option>
+            <option value="offer" ${state.statusFilter === 'offer' ? 'selected' : ''}>offer</option>
+            <option value="rejected" ${state.statusFilter === 'rejected' ? 'selected' : ''}>rejected</option>
+            <option value="dead" ${state.statusFilter === 'dead' ? 'selected' : ''}>dead</option>
+          </select>
+        </div>
+        ${cards}
+      </div>`;
+  }
+
+  function renderRoomsTab() {
+    const todayIso = localDateIso();
+    let tombHidden = 0;
+    const clean = [];
+    for (const ev of state.roomEvents) {
+      if (isRoomTombstoned(ev)) { tombHidden += 1; continue; }
+      clean.push(ev);
+    }
+    clean.sort((a, b) => String(a.event_date || '9999-12-31').localeCompare(String(b.event_date || '9999-12-31')));
+
+    const upcoming = clean.filter(e => !e.event_date || String(e.event_date).slice(0, 10) >= todayIso);
+    const past = clean.filter(e => e.event_date && String(e.event_date).slice(0, 10) < todayIso);
+    const list = state.showPastRooms ? upcoming.concat(past) : upcoming;
+
+    const roomCards = list.length ? list.map(ev => {
+      const link = safeUrl(ev.url);
+      const dStr = String(ev.event_date || 'TBD').slice(0, 10);
+      const isPast = ev.event_date && dStr < todayIso;
+      const isToday = dStr === todayIso;
+      const adUrl = ev.organizer ? buildMetaAdLibraryUrl(ev.organizer) : buildMetaAdLibraryUrl(ev.title);
+      return `
+        <div class="jd-item" style="${isPast ? 'opacity:.62' : ''}">
+          <div class="jd-item-head">
+            <div>
+              <div class="jd-title">${esc(ev.title)}</div>
+              <div class="jd-org">${esc(ev.organizer || 'SA / Austin Room')}${ev.venue ? ' &middot; ' + esc(ev.venue) : ''}</div>
+            </div>
+            <span class="jd-badge ${isToday ? 'pink' : (isPast ? '' : 'mint')}">${esc(dStr)}</span>
+          </div>
+          <div class="jd-badges">
+            ${ev.worth ? `<span class="jd-badge gold">WORTH: ${esc(ev.worth)}</span>` : ''}
+            ${ev.status ? `<span class="jd-badge">${esc(ev.status)}</span>` : ''}
+          </div>
+          ${ev.notes ? `<div class="jd-body">${esc(ev.notes)}</div>` : ''}
+          <div class="jd-actions">
+            ${link ? `<a class="jd-btn primary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Event Details &rarr;</a>` : ''}
+            ${adUrl ? `<a class="jd-btn gold" href="${esc(adUrl)}" target="_blank" rel="noopener noreferrer">Meta Ad Library</a>` : ''}
+          </div>
+        </div>`;
+    }).join('') : `<div class="empty">No upcoming SA/Austin rooms synced yet.</div>`;
+
+    return `
+      <div class="card">
+        <h2 class="sec">Meta Ad Library Lookup</h2>
+        <div class="jd-subnote">Check if any San Antonio or Austin business is paying for ads before you pitch them.</div>
+        <div class="jd-adbox">
+          <input type="text" id="adQueryInput" placeholder="Business name (e.g. Thrift at the Warehouse)" value="${esc(state.adQuery)}">
+          <button type="button" class="jd-btn primary" id="openAdLibBtn">Open Ad Library</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="jd-item-head">
+          <div>
+            <h2 class="sec">SA / Austin Rooms</h2>
+            <div class="jd-subnote">${upcoming.length} upcoming${past.length ? `, ${past.length} past` : ''}.${tombHidden ? ` ${tombHidden} tombstoned hidden.` : ''}</div>
+          </div>
+          ${past.length ? `<button type="button" class="jd-chip ${state.showPastRooms ? 'on' : ''}" id="togglePastRooms">${state.showPastRooms ? 'Hide Past' : 'Show Past'}</button>` : ''}
+        </div>
+        ${roomCards}
+      </div>`;
+  }
+
+  function renderMoneyTab() {
+    const conv = computeLaneConversions();
+    const laneRows = conv.lanes.map(l => `
+      <tr>
+        <td><b>${esc(l.lane.replace(/_/g, ' '))}</b></td>
+        <td class="jd-num">${l.total}</td>
+        <td class="jd-num">${l.applied}</td>
+        <td class="jd-num" style="color:#9fe8bd">${l.interview}</td>
+        <td class="jd-num" style="color:#e8c35a">${l.offer}</td>
+        <td class="jd-num">${rateStr(l.interview, l.applied)}</td>
+      </tr>`).join('');
+
+    const invRows = state.invoices.length ? state.invoices.map(inv => {
+      const st = String(inv.status || 'draft').toLowerCase();
+      const cls = st === 'paid' ? 'mint' : (st === 'sent' ? 'gold' : '');
+      const reimb = isReimbursement(inv);
+      const dt = inv.paid_date || inv.sent_date || inv.issued || '';
+      return `
+        <tr>
+          <td>
+            <div style="font-weight:600">${esc(inv.number)}</div>
+            <div class="jd-subnote">${esc(dt)}</div>
+          </td>
+          <td>
+            <div>${esc(inv.client || inv.company || 'Client')}</div>
+            <div class="jd-subnote">${esc(inv.project)}${reimb ? ' [reimbursement]' : ''}</div>
+          </td>
+          <td class="jd-num">
+            <div><b>${fmtMoneyExact(inv.total)}</b></div>
+            ${Number(inv.balance_due || 0) > 0 ? `<div class="jd-subnote">due ${fmtMoneyExact(inv.balance_due)}</div>` : ''}
+          </td>
+          <td class="jd-num"><span class="jd-badge ${cls}">${esc(st)}</span></td>
+        </tr>`;
+    }).join('') : `<tr><td colspan="4" class="empty">No invoices mirrored yet.</td></tr>`;
+
+    const accBySlug = {};
+    for (const a of state.quoteAcceptances) {
+      if (!accBySlug[a.slug]) accBySlug[a.slug] = [];
+      accBySlug[a.slug].push(a);
+    }
+
+    const quoteItems = state.quotes.length ? state.quotes.map(q => {
+      const st = String(q.status || 'draft').toLowerCase();
+      const cls = st === 'accepted' ? 'mint' : (st === 'sent' || st === 'viewed' ? 'gold' : '');
+      const accs = accBySlug[q.slug] || [];
+      return `
+        <div class="jd-item">
+          <div class="jd-item-head">
+            <div>
+              <div class="jd-title">${esc(q.client_name)} &middot; ${esc(q.tier_name || q.slug)}</div>
+              <div class="jd-org">slug: ${esc(q.slug)}${q.invoice_number ? ' &middot; inv ' + esc(q.invoice_number) : ''}</div>
+            </div>
+            <span class="jd-badge ${cls}">${esc(st)}</span>
+          </div>
+          <div class="jd-badges">
+            <span class="jd-badge mint">TOTAL ${fmtMoneyExact(q.total_amount)}</span>
+            <span class="jd-badge gold">DEPOSIT ${fmtMoneyExact(q.deposit_amount)}</span>
+            ${q.accepted_name ? `<span class="jd-badge pink">SIGNED: ${esc(q.accepted_name)}</span>` : ''}
+          </div>
+          ${accs.length ? `<div class="jd-subnote" style="margin-top:8px">Acceptances: ${accs.map(a => `${esc(a.accepted_name)} (${esc(String(a.accepted_at || '').slice(0, 16).replace('T', ' '))})`).join(' &middot; ')}</div>` : ''}
+        </div>`;
+    }).join('') : `<div class="empty">No Smart File quotes yet.</div>`;
+
+    const orphanAccs = state.quoteAcceptances.filter(a => !state.quotes.some(q => q.slug === a.slug));
+    const orphanAccHtml = orphanAccs.length ? `
+      <div class="jd-subnote" style="margin-top:12px">Unmatched acceptances: ${orphanAccs.map(a => `${esc(a.slug)} by ${esc(a.accepted_name)} (${esc(String(a.accepted_at || '').slice(0, 10))})`).join(' &middot; ')}</div>` : '';
+
+    const podAgg = {};
+    for (const ev of state.pitchEvents) {
+      const slug = ev.slug || 'unknown';
+      if (!podAgg[slug]) podAgg[slug] = { slug, events: 0, views: 0, seconds: 0, clips: new Set(), lastAt: ev.created_at };
+      const b = podAgg[slug];
+      b.events += 1;
+      if (String(ev.event_type || '').toLowerCase().includes('view') || String(ev.event_type || '').toLowerCase().includes('open')) b.views += 1;
+      b.seconds += Number(ev.seconds_watched || 0);
+      if (ev.clip_id) b.clips.add(ev.clip_id);
+      if (ev.created_at && (!b.lastAt || ev.created_at > b.lastAt)) b.lastAt = ev.created_at;
+    }
+    const podRows = Object.values(podAgg).sort((a, b) => String(b.lastAt || '').localeCompare(String(a.lastAt || '')));
+    const podHtml = podRows.length ? `
+      <div class="jd-tblwrap">
+        <table class="jd-tbl">
+          <thead><tr><th>Pod Slug</th><th class="jd-num">Events</th><th class="jd-num">Clips</th><th class="jd-num">Watch Sec</th><th class="jd-num">Last Seen</th></tr></thead>
+          <tbody>
+            ${podRows.map(p => `
+              <tr>
+                <td><b>${esc(p.slug)}</b></td>
+                <td class="jd-num">${p.events}</td>
+                <td class="jd-num">${p.clips.size}</td>
+                <td class="jd-num" style="color:#9fe8bd">${Math.round(p.seconds)}s</td>
+                <td class="jd-num">${esc(String(p.lastAt || '').slice(0, 10))}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>` : `<div class="empty">No Mini-Pod pitch telemetry recorded yet.</div>`;
+
+    return `
+      <div class="card">
+        <h2 class="sec">Conversion By Lane</h2>
+        <div class="jd-subnote">Real pipeline conversion (tombstones excluded). Human-attached: ${conv.hvC.human.interview}/${conv.hvC.human.applied} (${rateStr(conv.hvC.human.interview, conv.hvC.human.applied)}) vs Cold: ${conv.hvC.cold.interview}/${conv.hvC.cold.applied} (${rateStr(conv.hvC.cold.interview, conv.hvC.cold.applied)}).</div>
+        <div class="jd-tblwrap">
+          <table class="jd-tbl">
+            <thead><tr><th>Lane</th><th class="jd-num">Total</th><th class="jd-num">Applied</th><th class="jd-num">Int</th><th class="jd-num">Offer</th><th class="jd-num">App &rarr; Int</th></tr></thead>
+            <tbody>${laneRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">Invoices Mirror</h2>
+        <div class="jd-subnote">Live from jd_invoices_mirror (${state.invoices.length} invoices).</div>
+        <div class="jd-tblwrap">
+          <table class="jd-tbl">
+            <thead><tr><th>Invoice</th><th>Client / Project</th><th class="jd-num">Amount</th><th class="jd-num">Status</th></tr></thead>
+            <tbody>${invRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec">Smart File Bookings</h2>
+        <div class="jd-subnote">${state.quotes.length} quotes &middot; ${state.quoteAcceptances.length} live acceptances.</div>
+        ${quoteItems}
+        ${orphanAccHtml}
+      </div>
+
+      <div class="card">
+        <h2 class="sec">Mini-Pod Telemetry</h2>
+        <div class="jd-subnote">${state.pitchEvents.length} total pitch events across ${podRows.length} pods.</div>
+        ${podHtml}
+      </div>`;
+  }
+
+  function bindHandlers() {
+    panel.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.onclick = () => {
+        state.tab = btn.dataset.tab;
+        render();
+      };
+    });
+
+    const top3 = state.tab === 'now' ? computeTop3Moves() : [];
+
+    panel.querySelectorAll('[data-copy-move]').forEach(btn => {
+      btn.onclick = async () => {
+        const mv = top3[Number(btn.dataset.copyMove)];
+        if (!mv) return;
+        const ok = await copyText(mv.draft);
+        showToast(ok ? 'Draft copied to clipboard' : 'Copy failed', ok ? 'good' : 'bad');
+      };
+    });
+
+    panel.querySelectorAll('[data-close-thread]').forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.closeThread;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        const { error } = await c.from('jd_threads').update({ state: 'CLOSED' }).eq('id', id);
+        if (error) {
+          btn.disabled = false;
+          btn.textContent = 'Mark Done / Closed';
+          showToast('Save failed: ' + error.message, 'bad');
+          return;
+        }
+        const row = state.threads.find(t => String(t.id) === String(id));
+        if (row) row.state = 'CLOSED';
+        showToast('Thread marked CLOSED', 'good');
+        render();
+      };
+    });
+
+    panel.querySelectorAll('[data-mark-applied]').forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.markApplied;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        await updateOppStatus(id, 'applied');
+      };
+    });
+
+    panel.querySelectorAll('[data-lane]').forEach(btn => {
+      btn.onclick = () => {
+        state.lane = btn.dataset.lane;
+        render();
+      };
+    });
+
+    const pipeSearch = document.getElementById('pipeSearch');
+    if (pipeSearch) {
+      pipeSearch.oninput = e => {
+        state.search = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById('pipeSearch');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      };
+    }
+
+    const pipeStatus = document.getElementById('pipeStatus');
+    if (pipeStatus) {
+      pipeStatus.onchange = e => {
+        state.statusFilter = e.target.value;
+        render();
+      };
+    }
+
+    panel.querySelectorAll('[data-set-status]').forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.oppId;
+        const newSt = btn.dataset.setStatus;
+        btn.disabled = true;
+        await updateOppStatus(id, newSt);
+      };
+    });
+
+    const adInput = document.getElementById('adQueryInput');
+    const openAdBtn = document.getElementById('openAdLibBtn');
+    if (adInput && openAdBtn) {
+      adInput.oninput = e => { state.adQuery = e.target.value; };
+      const openLookup = () => {
+        const q = adInput.value.trim();
+        if (!q) { showToast('Type a business name first', 'bad'); adInput.focus(); return; }
+        window.open(buildMetaAdLibraryUrl(q), '_blank', 'noopener,noreferrer');
+      };
+      openAdBtn.onclick = openLookup;
+      adInput.onkeydown = e => { if (e.key === 'Enter') openLookup(); };
+    }
+
+    const togglePast = document.getElementById('togglePastRooms');
+    if (togglePast) {
+      togglePast.onclick = () => {
+        state.showPastRooms = !state.showPastRooms;
+        render();
+      };
+    }
+  }
+
+  async function updateOppStatus(id, newStatus) {
+    const opp = state.opportunities.find(o => String(o.id) === String(id));
+    if (!opp) return;
+    const prevStatus = opp.status;
+    const hist = Array.isArray(opp.status_history_json) ? opp.status_history_json.slice() : [];
+    hist.push({ status: newStatus, from: prevStatus, at: new Date().toISOString(), source: 'desk_web' });
+
+    const msgEl = panel.querySelector(`[data-save-msg="${CSS.escape(String(id))}"]`);
+    if (msgEl) { msgEl.textContent = 'saving...'; msgEl.className = 'jd-saved'; }
+
+    const { error } = await c.from('jd_opportunities')
+      .update({ status: newStatus, status_history_json: hist })
+      .eq('id', id);
+
+    if (error) {
+      if (msgEl) { msgEl.textContent = 'save failed'; msgEl.className = 'jd-saved err'; }
+      showToast('Save failed: ' + error.message, 'bad');
+      render();
+      return;
+    }
+
+    opp.status = newStatus;
+    opp.status_history_json = hist;
+    showToast(`Saved: ${opp.org_name || opp.title} -> ${newStatus}`, 'good');
+    render();
+    const afterMsg = panel.querySelector(`[data-save-msg="${CSS.escape(String(id))}"]`);
+    if (afterMsg) afterMsg.textContent = 'saved';
+  }
+
+  function render() {
+    const bodyHtml = state.tab === 'now'
+      ? renderNowTab()
+      : state.tab === 'pipeline'
+      ? renderPipelineTab()
+      : state.tab === 'rooms'
+      ? renderRoomsTab()
+      : renderMoneyTab();
+
+    const errBanner = state.errors.length
+      ? `<div class="jd-warn"><b>Some tables did not load:</b> ${state.errors.map(esc).join(' | ')}</div>`
+      : '';
+
+    const ts = state.loadedAt ? state.loadedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+
+    panel.innerHTML = `
+      <div class="jd-tabs" role="tablist">
+        <button type="button" class="jd-tab ${state.tab === 'now' ? 'on' : ''}" data-tab="now"><b>NOW</b><span>Top 3</span></button>
+        <button type="button" class="jd-tab ${state.tab === 'pipeline' ? 'on' : ''}" data-tab="pipeline"><b>PIPELINE</b><span>${state.opportunities.filter(o => !isOppTombstoned(o)).length}</span></button>
+        <button type="button" class="jd-tab ${state.tab === 'rooms' ? 'on' : ''}" data-tab="rooms"><b>ROOMS</b><span>SA / ATX</span></button>
+        <button type="button" class="jd-tab ${state.tab === 'money' ? 'on' : ''}" data-tab="money"><b>MONEY</b><span>Telemetry</span></button>
+      </div>
+      ${errBanner}
+      ${bodyHtml}
+      <div class="jd-upd">Live Supabase sync ${ts ? 'at ' + esc(ts) : ''} &middot; signed in as ${esc(me.user.email)}</div>`;
+
+    bindHandlers();
+  }
+
+  refreshBtn.onclick = loadAll;
+  await loadAll();
+})();
+</script>
+</body>
+</html>
