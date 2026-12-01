@@ -3714,30 +3714,34 @@
 
 /* ---- COVEN PUBLIC TEASER LIVE COUNTS (Sprint 11/30): reads street/coven-teaser.json and keeps tonight/flyers/screenings fresh ---- */
 (() => {
-  const T = {"counts":{"tonight":28,"upcoming":817,"flyers":549,"screenings":291,"total":1114},"by_day":{"2026-11-30":28,"2026-12-01":28,"2026-12-02":24,"2026-12-03":22,"2026-12-04":37,"2026-12-05":44,"2026-12-06":28,"2026-12-07":18,"2026-12-08":15,"2026-12-09":15,"2026-12-10":15,"2026-12-11":36,"2026-12-12":46,"2026-12-13":33,"2026-12-14":14,"2026-12-15":14,"2026-12-16":19,"2026-12-17":14,"2026-12-18":25,"2026-12-19":33,"2026-12-20":11,"2026-12-21":9,"2026-12-22":15,"2026-12-23":10,"2026-12-24":4,"2026-12-25":5,"2026-12-26":9,"2026-12-27":5,"2026-12-28":9,"2026-12-29":11,"2026-12-30":16,"2026-12-31":17,"2027-01-01":7,"2027-01-02":3,"2027-01-03":1,"2027-01-04":1,"2027-01-06":2,"2027-01-07":2,"2027-01-08":3,"2027-01-09":4,"2027-01-10":5,"2027-01-12":2,"2027-01-13":3,"2027-01-14":1,"2027-01-15":4,"2027-01-16":5,"2027-01-17":5,"2027-01-19":1,"2027-01-20":6,"2027-01-21":1,"2027-01-22":7,"2027-01-23":6,"2027-01-24":1,"2027-01-26":1,"2027-01-28":4,"2027-01-29":9,"2027-01-30":7,"2027-01-31":2,"2027-02-02":1,"2027-02-03":3,"2027-02-04":3,"2027-02-05":6,"2027-02-06":10,"2027-02-07":3,"2027-02-09":3,"2027-02-10":3,"2027-02-11":8,"2027-02-12":8,"2027-02-13":8,"2027-02-14":4,"2027-02-15":1,"2027-02-16":3,"2027-02-17":4,"2027-02-18":6,"2027-02-19":8,"2027-02-20":9,"2027-02-21":4},"by_day_film":{"2026-11-30":19,"2026-12-01":16,"2026-12-02":11,"2026-12-03":8,"2026-12-04":6,"2026-12-05":10,"2026-12-06":7,"2026-12-07":16,"2026-12-08":8,"2026-12-09":7,"2026-12-10":2,"2026-12-11":10,"2026-12-12":17,"2026-12-13":16,"2026-12-14":13,"2026-12-15":11,"2026-12-16":11,"2026-12-17":5,"2026-12-18":6,"2026-12-19":9,"2026-12-20":5,"2026-12-21":9,"2026-12-22":10,"2026-12-23":8,"2026-12-24":4,"2026-12-25":4,"2026-12-26":7,"2026-12-27":3,"2026-12-28":7,"2026-12-29":6,"2026-12-30":6,"2026-12-31":5,"2027-01-01":5,"2027-01-02":1,"2027-01-03":1,"2027-01-10":2}};
-  if (!T || !T.counts) return;
-  const p2 = n => String(n).padStart(2, '0');
-  const d = new Date(), iso = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
-  const byDay = T.by_day || {}, byFilm = T.by_day_film || {};
-  const hasDay = Object.prototype.hasOwnProperty.call(byDay, iso);
-  const tonight = hasDay ? byDay[iso] : (T.counts.tonight || 0);
-  const flyers = T.counts.flyers || 0;
-  let screenings = T.counts.screenings || 0;
-  if (Object.keys(byFilm).length) {
-    const rem = Object.keys(byFilm).filter(k => k >= iso).reduce((a, k) => a + (byFilm[k] || 0), 0);
-    if (rem > 0) screenings = rem;
-  }
-  const summary = tonight + ' TONIGHT \u00b7 ' + flyers + ' FLYERS \u00b7 ' + screenings + ' SCREENINGS';
-  document.querySelectorAll('[data-cvn-line]').forEach(el => { el.textContent = summary; });
-  document.querySelectorAll('.mp-row[data-id="door"] .mp-new').forEach(el => { el.hidden = false; });
-  document.querySelectorAll('[data-cvn-counts]').forEach(el => {
-    el.innerHTML = '<b>' + tonight + '</b> TONIGHT <i>&middot;</i> <b>' + flyers + '</b> FLYERS <i>&middot;</i> <b>' + screenings + '</b> SCREENINGS';
-  });
-  const li = document.querySelector('.dk-tonight li[data-dk="fly"]');
-  if (li) {
-    li.hidden = false;
-    const nEl = li.querySelector('[data-dk="fly-n"]'), tEl = li.querySelector('[data-dk="fly-t"]');
-    if (nEl) nEl.textContent = String(tonight);
-    if (tEl) tEl.textContent = 'tonight \u00b7 ' + flyers + ' flyers \u00b7 ' + screenings + ' screenings';
-  }
+  const FALLBACK = {"counts":{"tonight":27,"upcoming":746,"flyers":339,"screenings":244,"total":990},"by_day":{"2026-12-01":27,"2026-12-02":31,"2026-12-03":30,"2026-12-04":59,"2026-12-05":75,"2026-12-06":34,"2026-12-07":21,"2026-12-08":17,"2026-12-09":10,"2026-12-10":8,"2026-12-11":21,"2026-12-12":35,"2026-12-13":23,"2026-12-14":15,"2026-12-15":11,"2026-12-16":12,"2026-12-17":6,"2026-12-18":12,"2026-12-19":25,"2026-12-20":6,"2026-12-21":9,"2026-12-22":12,"2026-12-23":9,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":8,"2026-12-29":6,"2026-12-30":8,"2026-12-31":11,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1},"by_day_film":{"2026-12-01":16,"2026-12-02":10,"2026-12-03":5,"2026-12-04":4,"2026-12-05":7,"2026-12-06":6,"2026-12-07":17,"2026-12-08":8,"2026-12-09":9,"2026-12-10":3,"2026-12-11":7,"2026-12-12":12,"2026-12-13":14,"2026-12-14":15,"2026-12-15":10,"2026-12-16":11,"2026-12-17":3,"2026-12-18":4,"2026-12-19":6,"2026-12-20":3,"2026-12-21":9,"2026-12-22":10,"2026-12-23":8,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":7,"2026-12-29":5,"2026-12-30":6,"2026-12-31":4,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1}};
+  const apply = (T) => {
+    if (!T || !T.counts) return;
+    const p2 = n => String(n).padStart(2, '0');
+    const d = new Date(), iso = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    const byDay = T.by_day || {}, byFilm = T.by_day_film || {};
+    const hasDay = Object.prototype.hasOwnProperty.call(byDay, iso);
+    const tonight = hasDay ? byDay[iso] : (T.counts.tonight || 0);
+    const flyers = T.counts.flyers || 0;
+    let screenings = T.counts.screenings || 0;
+    if (Object.keys(byFilm).length) {
+      const rem = Object.keys(byFilm).filter(k => k >= iso).reduce((a, k) => a + (byFilm[k] || 0), 0);
+      if (rem > 0) screenings = rem;
+    }
+    const summary = tonight + ' TONIGHT \u00b7 ' + flyers + ' FLYERS \u00b7 ' + screenings + ' SCREENINGS';
+    document.querySelectorAll('[data-cvn-line]').forEach(el => { el.textContent = summary; });
+    document.querySelectorAll('.mp-row[data-id="door"] .mp-new').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('[data-cvn-counts]').forEach(el => {
+      el.innerHTML = '<b>' + tonight + '</b> TONIGHT <i>&middot;</i> <b>' + flyers + '</b> FLYERS <i>&middot;</i> <b>' + screenings + '</b> SCREENINGS';
+    });
+    const li = document.querySelector('.dk-tonight li[data-dk="fly"]');
+    if (li) {
+      li.hidden = false;
+      const nEl = li.querySelector('[data-dk="fly-n"]'), tEl = li.querySelector('[data-dk="fly-t"]');
+      if (nEl) nEl.textContent = String(tonight);
+      if (tEl) tEl.textContent = 'tonight \u00b7 ' + flyers + ' flyers \u00b7 ' + screenings + ' screenings';
+    }
+  };
+  apply(FALLBACK);
+  fetch('street/coven-teaser.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j) apply(j); }).catch(() => {});
 })();
