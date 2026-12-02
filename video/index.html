@@ -462,10 +462,11 @@ lbe.addEventListener('click', e => { if (e.target === lbe) endHide(); });
 /* ---- a link straight to one piece: video/#<slug> (10/4) ----
    The homepage's tape rail sends every card here by its slug, so a tap on a cut opens THAT cut
    instead of dropping somebody at the top of fifty six. Slugs are ours (video.json, or <night>-NN);
-   one that matches nothing is ignored and the page is just the tape. */
+   one that matches nothing is ignored and the page is just the tape.
+   12/1: video/?v=<slug> does the same, because LinkedIn and some apps drop the #part of a link. */
 function fromHash(){
   let s = '';
-  try { s = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { return; }
+  try { s = decodeURIComponent((location.hash || '').slice(1)) || (new URLSearchParams(location.search).get('v') || ''); } catch (e) { return; }
   if (!s || s.length > 96) return;
   const i = ITEMS.findIndex(m => m.slug === s);
   if (i < 0) return;
