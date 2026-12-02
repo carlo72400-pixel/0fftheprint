@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "title": "House Of Horror Closed",
+      "kicker": "THE FILM",
+      "dek": "Robert Eggers told a Mexico City room he needs a break from monster horror after Werwulf hits Dec 25. Next up is Shakespeare. Here is the 11-year receipt.",
+      "date": "12.02.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/house-of-horror-closed/thumb.jpg",
+      "link": "word/house-of-horror-closed/",
+      "num": "0TP-059"
+    },
+    {
       "title": "Thirty-Three Years, One Memo",
       "kicker": "THE SCANDAL",
       "dek": "Jensen Huang told his staff he cheated. US officials say the woman was recruited by China's spy agency. China calls it a smear. By Thursday he was out.",
