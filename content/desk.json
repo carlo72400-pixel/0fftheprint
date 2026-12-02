@@ -1,6 +1,48 @@
 {
   "items": [
     {
+      "title": "Five Nights On St. Mary's",
+      "kicker": "THE CALENDAR",
+      "dek": "Paper Tiger stacks five straight nights of punk, hardcore and underground rap starting Dec 4, Krampus lucha hits El Luchador Dec 5, and Frost Children hit Austin Dec 12.",
+      "date": "12.02.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/five-nights-on-st-marys/thumb.jpg",
+      "link": "word/five-nights-on-st-marys/",
+      "num": "0TP-062"
+    },
+    {
+      "title": "Analog Horror Left YouTube",
+      "kicker": "THE FILM",
+      "dek": "Kris Straub's Local 58 just hit Shudder with all three seasons, the exact same week Kane Parsons' Backrooms landed on the Oscar Best Visual Effects shortlist.",
+      "date": "12.02.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/local-58-left-youtube/thumb.jpg",
+      "link": "word/local-58-left-youtube/",
+      "num": "0TP-061"
+    },
+    {
+      "title": "Out Of Time Saturday",
+      "kicker": "THE SHOP",
+      "dek": "Fortnite ends Chapter 7 and OG Season X at 1 PM Texas time Saturday to launch Infinite Season 1. First Person View is confirmed, and Toronto's billboard points at Drake.",
+      "date": "12.02.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/out-of-time-saturday/thumb.jpg",
+      "link": "word/out-of-time-saturday/",
+      "num": "0TP-060"
+    },
+    {
       "title": "House Of Horror Closed",
       "kicker": "THE FILM",
       "dek": "Robert Eggers told a Mexico City room he needs a break from monster horror after Werwulf hits Dec 25. Next up is Shakespeare. Here is the 11-year receipt.",
