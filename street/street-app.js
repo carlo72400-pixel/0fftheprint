@@ -3714,34 +3714,30 @@
 
 /* ---- COVEN PUBLIC TEASER LIVE COUNTS (Sprint 11/30): reads street/coven-teaser.json and keeps tonight/flyers/screenings fresh ---- */
 (() => {
-  const FALLBACK = {"counts":{"tonight":27,"upcoming":746,"flyers":339,"screenings":244,"total":990},"by_day":{"2026-12-01":27,"2026-12-02":31,"2026-12-03":30,"2026-12-04":59,"2026-12-05":75,"2026-12-06":34,"2026-12-07":21,"2026-12-08":17,"2026-12-09":10,"2026-12-10":8,"2026-12-11":21,"2026-12-12":35,"2026-12-13":23,"2026-12-14":15,"2026-12-15":11,"2026-12-16":12,"2026-12-17":6,"2026-12-18":12,"2026-12-19":25,"2026-12-20":6,"2026-12-21":9,"2026-12-22":12,"2026-12-23":9,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":8,"2026-12-29":6,"2026-12-30":8,"2026-12-31":11,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1},"by_day_film":{"2026-12-01":16,"2026-12-02":10,"2026-12-03":5,"2026-12-04":4,"2026-12-05":7,"2026-12-06":6,"2026-12-07":17,"2026-12-08":8,"2026-12-09":9,"2026-12-10":3,"2026-12-11":7,"2026-12-12":12,"2026-12-13":14,"2026-12-14":15,"2026-12-15":10,"2026-12-16":11,"2026-12-17":3,"2026-12-18":4,"2026-12-19":6,"2026-12-20":3,"2026-12-21":9,"2026-12-22":10,"2026-12-23":8,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":7,"2026-12-29":5,"2026-12-30":6,"2026-12-31":4,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1}};
-  const apply = (T) => {
-    if (!T || !T.counts) return;
-    const p2 = n => String(n).padStart(2, '0');
-    const d = new Date(), iso = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
-    const byDay = T.by_day || {}, byFilm = T.by_day_film || {};
-    const hasDay = Object.prototype.hasOwnProperty.call(byDay, iso);
-    const tonight = hasDay ? byDay[iso] : (T.counts.tonight || 0);
-    const flyers = T.counts.flyers || 0;
-    let screenings = T.counts.screenings || 0;
-    if (Object.keys(byFilm).length) {
-      const rem = Object.keys(byFilm).filter(k => k >= iso).reduce((a, k) => a + (byFilm[k] || 0), 0);
-      if (rem > 0) screenings = rem;
-    }
-    const summary = tonight + ' TONIGHT \u00b7 ' + flyers + ' FLYERS \u00b7 ' + screenings + ' SCREENINGS';
-    document.querySelectorAll('[data-cvn-line]').forEach(el => { el.textContent = summary; });
-    document.querySelectorAll('.mp-row[data-id="door"] .mp-new').forEach(el => { el.hidden = false; });
-    document.querySelectorAll('[data-cvn-counts]').forEach(el => {
-      el.innerHTML = '<b>' + tonight + '</b> TONIGHT <i>&middot;</i> <b>' + flyers + '</b> FLYERS <i>&middot;</i> <b>' + screenings + '</b> SCREENINGS';
-    });
-    const li = document.querySelector('.dk-tonight li[data-dk="fly"]');
-    if (li) {
-      li.hidden = false;
-      const nEl = li.querySelector('[data-dk="fly-n"]'), tEl = li.querySelector('[data-dk="fly-t"]');
-      if (nEl) nEl.textContent = String(tonight);
-      if (tEl) tEl.textContent = 'tonight \u00b7 ' + flyers + ' flyers \u00b7 ' + screenings + ' screenings';
-    }
-  };
-  apply(FALLBACK);
-  fetch('street/coven-teaser.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j) apply(j); }).catch(() => {});
+  const T = {"counts":{"tonight":27,"upcoming":746,"flyers":339,"screenings":244,"total":990},"by_day":{"2026-12-01":27,"2026-12-02":31,"2026-12-03":30,"2026-12-04":59,"2026-12-05":75,"2026-12-06":34,"2026-12-07":21,"2026-12-08":17,"2026-12-09":10,"2026-12-10":8,"2026-12-11":21,"2026-12-12":35,"2026-12-13":23,"2026-12-14":15,"2026-12-15":11,"2026-12-16":12,"2026-12-17":6,"2026-12-18":12,"2026-12-19":25,"2026-12-20":6,"2026-12-21":9,"2026-12-22":12,"2026-12-23":9,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":8,"2026-12-29":6,"2026-12-30":8,"2026-12-31":11,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1},"by_day_film":{"2026-12-01":16,"2026-12-02":10,"2026-12-03":5,"2026-12-04":4,"2026-12-05":7,"2026-12-06":6,"2026-12-07":17,"2026-12-08":8,"2026-12-09":9,"2026-12-10":3,"2026-12-11":7,"2026-12-12":12,"2026-12-13":14,"2026-12-14":15,"2026-12-15":10,"2026-12-16":11,"2026-12-17":3,"2026-12-18":4,"2026-12-19":6,"2026-12-20":3,"2026-12-21":9,"2026-12-22":10,"2026-12-23":8,"2026-12-24":4,"2026-12-25":2,"2026-12-26":4,"2026-12-27":1,"2026-12-28":7,"2026-12-29":5,"2026-12-30":6,"2026-12-31":4,"2027-01-01":5,"2027-01-02":1,"2027-01-03":2,"2027-01-05":1,"2027-01-09":1,"2027-01-10":2,"2027-01-28":1,"2027-01-29":1}};
+  if (!T || !T.counts) return;
+  const p2 = n => String(n).padStart(2, '0');
+  const d = new Date(), iso = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const byDay = T.by_day || {}, byFilm = T.by_day_film || {};
+  const hasDay = Object.prototype.hasOwnProperty.call(byDay, iso);
+  const tonight = hasDay ? byDay[iso] : (T.counts.tonight || 0);
+  const flyers = T.counts.flyers || 0;
+  let screenings = T.counts.screenings || 0;
+  if (Object.keys(byFilm).length) {
+    const rem = Object.keys(byFilm).filter(k => k >= iso).reduce((a, k) => a + (byFilm[k] || 0), 0);
+    if (rem > 0) screenings = rem;
+  }
+  const summary = tonight + ' TONIGHT \u00b7 ' + flyers + ' FLYERS \u00b7 ' + screenings + ' SCREENINGS';
+  document.querySelectorAll('[data-cvn-line]').forEach(el => { el.textContent = summary; });
+  document.querySelectorAll('.mp-row[data-id="door"] .mp-new').forEach(el => { el.hidden = false; });
+  document.querySelectorAll('[data-cvn-counts]').forEach(el => {
+    el.innerHTML = '<b>' + tonight + '</b> TONIGHT <i>&middot;</i> <b>' + flyers + '</b> FLYERS <i>&middot;</i> <b>' + screenings + '</b> SCREENINGS';
+  });
+  const li = document.querySelector('.dk-tonight li[data-dk="fly"]');
+  if (li) {
+    li.hidden = false;
+    const nEl = li.querySelector('[data-dk="fly-n"]'), tEl = li.querySelector('[data-dk="fly-t"]');
+    if (nEl) nEl.textContent = String(tonight);
+    if (tEl) tEl.textContent = 'tonight \u00b7 ' + flyers + ' flyers \u00b7 ' + screenings + ' screenings';
+  }
 })();

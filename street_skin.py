@@ -60,7 +60,7 @@ RULES = [
 ]
 INLINE = ("kit/index.html",)                          # an offline app: the key's rules ride in the page, no shared files
 GLOBS = ["events/index.html", "events/*/index.html", "word/index.html", "word/*/index.html",
-         "video/index.html", "ink/index.html", "dates/index.html", "join/index.html", "reset/index.html", "my/index.html",
+         "video/index.html", "dates/index.html", "join/index.html", "reset/index.html", "my/index.html",
          "compose/index.html", "take/index.html", "reliquary/index.html", "font/index.html",
          "wallpapers/index.html", "yorune/index.html", "yorune/*/index.html", "work/index.html", "press/index.html", "credits/index.html", "404.html", "kit/index.html", "ad/index.html",
          "kit/vlog/index.html"]
