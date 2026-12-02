@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<script>if (/[?&]og\b/.test(location.search)) document.documentElement.classList.add('og');</script>
+<title>Barely Improved Studio · redesign concept</title>
+<meta name="description" content="A redesign concept for Barely Improved Studio: the 365 Project count, the wall of every page, the shop. A mockup by 0FF THE PRINT, not the live site.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barely Improved Studio · a redesign concept">
+<meta property="og:description" content="Day 242 of 365. The count, the wall, the ink. A mockup by 0FF THE PRINT.">
+<meta property="og:url" content="https://0fftheprint.com/barelyimproved/">
+<meta property="og:image" content="https://0fftheprint.com/barelyimproved/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://barelyimprovedstudio.com">
+<link rel="preload" href="../assets/fonts/saira-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=700" imagesrcset="https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=500 500w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=700 700w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=900 900w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=1300 1300w" imagesizes="(min-width: 900px) 40vw, 92vw" fetchpriority="high">
+<style>
+/* Barely Improved Studio, redesign concept (0FF THE PRINT, 12/1/2026).
+   His brand stays: the red logo, his red, black. The bones move: the newest page and the day count lead,
+   one wall with a link per page, an itemized tab, merch on a person, no empty shelves.
+   Every drawing, photo and product loads from barelyimprovedstudio.com (his own CDN); nothing of his is copied here. */
+@font-face { font-family: "Saira Condensed"; font-weight: 900; font-display: swap; src: url("../assets/fonts/saira-condensed-900.woff2") format("woff2"); }
+@font-face { font-family: "Saira Condensed"; font-weight: 700; font-display: swap; src: url("../assets/fonts/saira-condensed-700.woff2") format("woff2"); }
+/* the site's inter-*.woff2 and jetbrains-mono-*.woff2 are one variable file each under several names: load each once */
+@font-face { font-family: "Inter"; font-weight: 400 800; font-display: swap; src: url("../assets/fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 800; font-display: swap; src: url("../assets/fonts/jetbrains-mono-500.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --ink: #000; --card: #0b0b0b; --line: #262626;
+  --paper: #f3efe6; --dim: #a39e94; --mute: #8a857c;
+  --red: #e50101; --red-hi: #ff2d2d;
+  --f-head: "Saira Condensed", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --pad: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--ink); }
+html.lock { overflow: hidden; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 16px/1.55 var(--f-body); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--red-hi); outline-offset: 3px; }
+.mono { font-family: var(--f-mono); }
+
+/* the concept ribbon: honest about what this page is */
+.concept { display: flex; align-items: center; gap: 8px 12px; padding: 6px var(--pad); background: #140000; border-bottom: 1px solid #3d0b0b; font: 500 13px/1.35 var(--f-body); color: #f1dcd8; }
+.c-tag { font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: #fff; padding: 6px 8px; }
+.c-tag { flex: none; }
+.c-txt { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-btn, .c-live { flex: none; }
+.c-btn, .c-live { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; font: 700 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; background: none; border: 1px solid #6a1d1d; color: #fff; cursor: pointer; text-decoration: none; }
+.c-btn[aria-expanded="true"] { background: #fff; color: #000; border-color: #fff; }
+@media (max-width: 699px) { .c-wide { display: none; } .concept { gap: 8px 10px; } .c-txt { font-size: 12.5px; } .c-btn { padding: 0 10px; } }
+.why { background: #0e0000; border-bottom: 1px solid #3d0b0b; padding: 18px var(--pad) 26px; }
+.why ol { margin: 0 auto; max-width: var(--max); padding-left: 1.4em; display: grid; gap: 10px; color: #eadfdb; font-size: 15px; line-height: 1.5; }
+.why b { color: #fff; }
+.why p { margin: 14px auto 0; max-width: var(--max); font-size: 13px; color: var(--mute); }
+
+/* header: logo + four words, no hidden menu */
+.top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px var(--pad); background: #000; border-bottom: 1px solid #151515; }
+.brand { display: block; flex: none; }
+.brand img { height: 46px; width: auto; mix-blend-mode: lighten; }
+.nav { display: flex; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 9px; font: 700 16px/1 var(--f-head); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: var(--paper); }
+.nav a:hover { color: var(--red-hi); }
+.nav .n-wide { display: none; }
+@media (min-width: 760px) { .nav a { padding: 0 14px; font-size: 17px; } .nav .n-wide { display: inline-flex; } .brand img { height: 52px; } }
+
+/* hero: the count and the newest page */
+.hero { display: grid; gap: 14px; max-width: var(--max); margin: 0 auto; padding: 16px var(--pad) 64px;
+  grid-template-areas: "kick" "count" "page" "lede" "tally" "cta"; }
+.kick { grid-area: kick; margin: 0; display: flex; align-items: center; gap: 10px; font: 700 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.kick i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(229,1,1,.2); }
+.count { grid-area: count; margin: 0; display: flex; align-items: flex-start; gap: .06em; font: 900 clamp(84px, 26vw, 150px)/.8 var(--f-head); letter-spacing: -.01em; color: #fff; }
+.c-day { font-size: .25em; line-height: 1; letter-spacing: .12em; color: var(--red-hi); margin-top: .12em; }
+.c-of { align-self: flex-end; font-size: .32em; line-height: 1; color: #8d887f; margin-bottom: .04em; }
+.h-page { grid-area: page; margin: 0; width: 100%; max-width: 560px; justify-self: center; }
+.page-btn { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 0 0 1px #1f1f1f, 0 34px 90px -30px rgba(229,1,1,.35); }
+.page-btn img { width: 100%; aspect-ratio: 3091 / 4000; object-fit: cover; }
+.h-page figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font: 700 12px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.h-page figcaption b { color: var(--red-hi); }
+.lede { grid-area: lede; margin: 6px 0 0; max-width: 28ch; font: 500 clamp(19px, 2.1vw, 25px)/1.38 var(--f-body); color: var(--paper); }
+.tally-wrap { grid-area: tally; margin-top: 6px; }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 6px; }
+.tally svg { width: 23px; height: 27px; overflow: visible; }
+.tally path { fill: none; stroke-linecap: round; stroke-width: 2.5; }
+.tally .d { stroke: var(--paper); }
+.tally .t { stroke: var(--red-hi); stroke-width: 3.2; }
+.tally .r { stroke: #2c2c2c; }
+.tally-cap { margin: 12px 0 0; font: 700 13px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.tally-cap b { color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .tally.armed path.d, .tally.armed path.t { stroke-dasharray: 40; stroke-dashoffset: 40; }
+  .tally.armed.go path.d, .tally.armed.go path.t { stroke-dashoffset: 0; transition: stroke-dashoffset .26s cubic-bezier(.3,.7,.2,1) var(--dl, 0s); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.cta { grid-area: cta; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; font: 700 19px/1 var(--f-head); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn.red { background: var(--red); color: #fff; }
+.btn.red:hover { background: #ff1010; }
+.btn.line { background: transparent; color: var(--paper); border-color: #5e5951; }
+.btn.line:hover { border-color: var(--paper); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); column-gap: clamp(36px, 5vw, 84px); row-gap: 18px;
+    grid-template-rows: 1fr auto auto auto auto auto 1fr;
+    grid-template-areas: ". page" "kick page" "count page" "lede page" "tally page" "cta page" ". page";
+    min-height: calc(100svh - 118px); padding-top: 28px; padding-bottom: 72px; }
+  .count { font-size: clamp(110px, 12.5vw, 200px); }
+  .h-page { align-self: center; max-width: min(100%, calc((100svh - 200px) * .7728)); }
+  .tally svg { width: 25px; height: 29px; }
+}
+
+/* sections */
+.sec { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 9vw, 124px) var(--pad); scroll-margin-top: 56px; border-top: 1px solid #141414; }
+.pg { margin: 0 0 12px; font: 700 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red-hi); }
+h2 { margin: 0; font: 900 clamp(48px, 9vw, 104px)/.86 var(--f-head); text-transform: uppercase; letter-spacing: -.005em; color: #fff; }
+.sub { margin: 14px 0 0; max-width: 46ch; font-size: 17px; color: var(--dim); }
+.sec-head { margin-bottom: 26px; }
+
+/* the wall */
+.wall-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip { min-height: 44px; padding: 0 16px; background: #0b0b0b; border: 1px solid #3b3832; color: var(--paper); font: 700 13px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--paper); color: #000; border-color: var(--paper); }
+.chip:hover { border-color: var(--paper); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tile { position: relative; display: block; padding: 0; border: 0; background: #e8e4da; aspect-ratio: 3091 / 4000; overflow: hidden; cursor: zoom-in; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile .no { position: absolute; left: 0; bottom: 0; padding: 5px 7px 4px; background: #000; color: #fff; font: 700 12px/1 var(--f-mono); letter-spacing: .04em; }
+.tile:hover .no, .tile:focus-visible .no { background: var(--red); }
+.wall-more { display: flex; justify-content: center; margin-top: 22px; }
+
+/* the tab: an itemized receipt */
+.tab-in { display: grid; gap: 36px; }
+@media (min-width: 900px) { .tab-in { grid-template-columns: 1fr minmax(360px, 430px); align-items: center; } }
+.receipt { --s: 9px; width: 100%; max-width: 430px; justify-self: center; background: var(--paper); color: #141414; padding: 26px 22px 40px; font: 500 15px/1.5 var(--f-mono);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--s)) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--s)) 100%; }
+.r-head { margin: 0 0 14px; text-align: center; font-weight: 700; letter-spacing: .08em; line-height: 1.55; }
+.r-head img { width: 150px; margin: 0 auto 10px; filter: invert(1) hue-rotate(180deg) saturate(1.4); mix-blend-mode: multiply; }
+.r-list { list-style: none; margin: 0; padding: 14px 0; border-top: 1px dashed #8a8a8a; border-bottom: 1px dashed #8a8a8a; }
+.r-list li { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; text-transform: uppercase; }
+.r-list li span { white-space: nowrap; }
+.r-list li i { flex: 1; min-width: 12px; border-bottom: 2px dotted #9a9a9a; transform: translateY(-4px); }
+.r-list li b { white-space: nowrap; }
+.r-list li.z b { color: #b40000; }
+.r-total { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 0; font-weight: 700; font-size: 17px; text-transform: uppercase; }
+.r-total b { color: #b40000; }
+.r-foot { margin: 16px 0 0; text-align: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #444; }
+
+/* shop */
+.prods { display: grid; gap: 14px; }
+.prod { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; text-decoration: none; }
+.p-img { aspect-ratio: 1; background: #111; overflow: hidden; }
+.p-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.prod:hover .p-img img { transform: scale(1.03); }
+.p-name { margin: 0 0 8px; font: 700 23px/1.02 var(--f-head); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+.p-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font: 500 16px/1 var(--f-body); }
+.p-tag { padding: 5px 7px; border: 1px solid #6a1d1d; font: 700 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red-hi); }
+.p-go { display: block; margin-top: 10px; font: 700 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+@media (min-width: 700px) {
+  .prods { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .prod { grid-template-columns: 1fr; gap: 0; align-items: start; }
+  .p-name { margin-top: 14px; }
+}
+.restock { margin: 26px 0 0; padding: 16px 18px; border: 1px dashed #3a3731; font-size: 16px; color: var(--dim); }
+.restock b { color: var(--paper); }
+.restock a { color: var(--paper); text-underline-offset: 3px; }
+
+/* film + journal */
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+@media (min-width: 900px) { .films { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; } }
+.film { display: grid; align-content: start; gap: 6px; text-decoration: none; }
+.f-img { aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+.f-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.05); transition: filter .2s; }
+.film:hover .f-img img { filter: none; }
+.f-no { margin-top: 4px; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; color: var(--red-hi); }
+.f-t { font: 700 18px/1.08 var(--f-head); letter-spacing: .02em; text-transform: uppercase; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.f-m { font: 500 13px/1.2 var(--f-body); color: var(--dim); }
+.field-foot { display: grid; gap: 14px; margin-top: 30px; }
+@media (min-width: 900px) { .field-foot { grid-template-columns: 1fr auto; align-items: stretch; } }
+.journal { display: grid; gap: 8px; padding: 22px; background: var(--card); border: 1px solid var(--line); text-decoration: none; }
+.j-k { font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.j-t { font: 900 clamp(28px, 4vw, 44px)/.95 var(--f-head); text-transform: uppercase; color: #fff; }
+.j-go { margin-top: 4px; font: 700 14px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+.yt { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 22px; border: 1px solid var(--line); text-decoration: none; font: 700 18px/1 var(--f-head); letter-spacing: .1em; text-transform: uppercase; }
+.yt:hover { border-color: var(--paper); }
+
+/* redd */
+.redd { display: grid; gap: 30px; align-items: center; }
+@media (min-width: 900px) { .redd { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; } }
+.r-photo { margin: 0; }
+.r-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.r-photo figcaption { margin-top: 8px; font: 500 12px/1.3 var(--f-mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.big { margin: 20px 0; font: 700 clamp(22px, 2.6vw, 31px)/1.25 var(--f-body); color: #fff; max-width: 26ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.facts li { padding: 9px 10px; border: 1px solid #34312c; font: 700 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* more artists */
+.band-in { display: grid; gap: 16px; padding: clamp(24px, 4.5vw, 56px); border: 2px solid var(--red); background: radial-gradient(130% 140% at 100% 0%, #2c0000 0%, #090000 45%, #000 70%); }
+.band-in h2 { font-size: clamp(44px, 7vw, 88px); }
+.band-in p { margin: 0; max-width: 52ch; font-size: 17px; color: #e6ddd9; }
+.band-in .btn { justify-self: start; }
+
+/* sundays + tip */
+.duo { display: grid; gap: 16px; }
+@media (min-width: 900px) { .duo { grid-template-columns: 1.25fr .75fr; } }
+.card { padding: clamp(22px, 3vw, 38px); background: var(--card); border: 1px solid var(--line); }
+.card h2 { font-size: clamp(42px, 5.4vw, 66px); }
+.card > p { color: var(--dim); font-size: 17px; margin: 12px 0 0; }
+label { display: block; margin: 22px 0 8px; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--paper); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+input[type="email"] { flex: 1 1 220px; min-height: 52px; padding: 0 14px; font: 500 16px/1 var(--f-body); color: #fff; background: #000; border: 1px solid #4d4943; border-radius: 0; }
+input[type="email"]:focus { border-color: var(--paper); outline: none; box-shadow: 0 0 0 3px rgba(255,45,45,.5); }
+.note { min-height: 1.5em; margin: 12px 0 0; font-size: 14px; color: var(--paper); }
+.card .btn.line { margin-top: 22px; }
+
+/* the sign-off */
+.end { max-width: var(--max); margin: 0 auto; padding: clamp(72px, 10vw, 140px) var(--pad) 36px; border-top: 1px solid #141414; }
+.motto { margin: 0; max-width: 13ch; font: 900 clamp(52px, 11vw, 150px)/.84 var(--f-head); text-transform: uppercase; color: #fff; }
+.motto span { color: var(--red); }
+.end-logo { width: min(460px, 86%); margin: 52px 0 18px; mix-blend-mode: lighten; }
+.end-nav { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.end-nav a { min-height: 44px; display: inline-flex; align-items: center; font: 700 17px/1 var(--f-head); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: var(--paper); }
+.end-nav a:hover { color: var(--red-hi); }
+.credit { margin: 30px 0 0; max-width: 72ch; font-size: 13px; line-height: 1.55; color: var(--mute); }
+.credit a { color: var(--dim); }
+
+/* the viewer */
+.lb { position: fixed; inset: 0; z-index: 9500; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); background: #000; }
+.lb-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lb-txt { flex: 1; min-width: 0; }
+.lb-k { margin: 0 0 4px; font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red-hi); }
+.lb-t { margin: 0; font: 900 clamp(22px, 3.2vw, 34px)/1 var(--f-head); text-transform: uppercase; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-x, .lb-nav { min-height: 48px; padding: 0 14px; background: #111; border: 1px solid #3a3a3a; color: #fff; font: 700 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.lb-x:hover, .lb-nav:hover { border-color: #fff; }
+.lb-stage { display: flex; align-items: center; justify-content: center; min-height: 0; touch-action: pan-y; }
+.lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #fff; outline: 1px solid #2a2a2a; }
+.lb-bot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.lb-nav { min-width: 84px; }
+.lb-mid { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; text-align: center; }
+.lb-iss { font: 500 12px/1.35 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+
+/* og card mode (?og): the 1200x630 link preview */
+html.og .concept, html.og .why, html.og .top, html.og main > :not(.hero), html.og .end, html.og .cta, html.og .h-page figcaption { display: none !important; }
+html.og body { width: 1200px; height: 630px; overflow: hidden; }
+html.og .hero { width: 1200px; height: 630px; min-height: 0; max-width: none; padding: 40px 64px; grid-template-columns: 1fr 380px; grid-template-rows: auto auto auto auto 1fr; row-gap: 14px;
+  grid-template-areas: "logo page" "kick page" "count page" "lede page" "tally page"; }
+html.og .og-logo { display: block !important; grid-area: logo; width: 200px; mix-blend-mode: lighten; }
+html.og .count { font-size: 190px; }
+html.og .lede { font-size: 22px; max-width: 32ch; }
+html.og .h-page { align-self: center; max-width: 380px; }
+html.og .tally svg { width: 21px; height: 24px; }
+html.og .tally { gap: 5px; }
+html.og .og-tag { display: block !important; position: absolute; right: 64px; bottom: 20px; font: 700 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.og-logo, .og-tag { display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="concept" role="note">
+  <span class="c-tag">Mockup</span>
+  <span class="c-txt">Not the live site.<span class="c-wide"> A redesign idea for Barely Improved Studio by 0FF THE PRINT.</span></span>
+  <button class="c-btn" type="button" aria-expanded="false" aria-controls="why">What changed</button>
+  <a class="c-live c-wide" href="https://barelyimprovedstudio.com/" rel="noopener">Live site ↗</a>
+</div>
+<div id="why" class="why" hidden>
+  <ol>
+    <li><b>Art first.</b> The newest page and the day count are the first screen. On the live home, a phone scrolls past the logo twice and 77 words before the first drawing.</li>
+    <li><b>The count leads.</b> Day 242, a tally of every day, and the itemized tab (pens, ink, hours). That story was buried on the gallery page.</li>
+    <li><b>One wall, one name.</b> Three buttons on the live home (Enter the 365 Gallery, Explore the 365 Project, Explore the 365 Gallery) open the same page. Here it's the wall, and every page gets its own link to drop in a story, like this one: <a href="#p089">#p089</a>.</li>
+    <li><b>No empty shelves.</b> Stickers, prints and 365 Issues say restocking instead of opening three "no products found" pages.</li>
+    <li><b>Merch on a person.</b> The beanie on Redd, the tee back that carries the drawing.</li>
+    <li><b>Calmer.</b> No checkerboard between every section, one email signup instead of two, one type system instead of three.</li>
+    <li><b>Lighter.</b> <span id="why-weight">Measured the same way on a phone over a slow connection: the live home pulls about 2.1 MB in 179 requests before you scroll; this page about 370 KB in 12. The rest of the wall loads as you reach it.</span></li>
+    <li><b>Same brand.</b> His logo, his red, his black. Only the bones moved.</li>
+  </ol>
+  <p>Every drawing, photo and product on this page loads straight from barelyimprovedstudio.com. Buttons that would buy, tip or apply open the live site.</p>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Barely Improved Studio, back to the top"><img src="https://barelyimprovedstudio.com/cdn/shop/files/Untitled_-_May_25_2026_12.45.43_da0a37f2-f24c-417d-b3f8-1e4e010b132a.jpg?width=320" width="98" height="52" alt="Barely Improved Studio"></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#wall">Wall</a><a href="#shop">Shop</a><a href="#field">Film</a><a class="n-wide" href="#field-journal">Journal</a><a href="#redd">About</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-count">
+    <img class="og-logo" src="https://barelyimprovedstudio.com/cdn/shop/files/Untitled_-_May_25_2026_12.45.43_da0a37f2-f24c-417d-b3f8-1e4e010b132a.jpg?width=600" width="300" height="160" alt="">
+    <p class="kick"><i></i>The 365 Project · in ink, every day</p>
+    <h1 id="h-count" class="count" aria-label="Day 242 of 365"><span class="c-day">Day</span><span class="c-num">242</span><span class="c-of">/365</span></h1>
+    <figure class="h-page">
+      <button class="page-btn" type="button" data-n="240" aria-label="Open the newest page, number 240">
+        <img src="https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=900" srcset="https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=500 500w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=700 700w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=900 900w, https://barelyimprovedstudio.com/cdn/shop/files/240.png?width=1300 1300w" sizes="(min-width: 900px) 40vw, 92vw" width="773" height="1000" fetchpriority="high" decoding="async" alt="Drawing 240 of 365: a raven on a birch branch over a grave marker">
+      </button>
+      <figcaption><span>Newest page</span><b>No. 240</b></figcaption>
+    </figure>
+    <p class="lede">One ink drawing every day for a year. Black Pilot G2. No erasing. No references.</p>
+    <div class="tally-wrap">
+      <div id="tally" class="tally" role="img" aria-label="Tally marks: 242 of 365 days drawn"></div>
+      <p class="tally-cap"><b>242 down.</b> 123 to go.</p>
+    </div>
+    <div class="cta"><a class="btn red" href="#wall">See the wall</a><a class="btn line" href="#shop">Shop the studio</a></div>
+    <span class="og-tag">A redesign concept · 0FF THE PRINT</span>
+  </section>
+
+  <section id="wall" class="sec" aria-labelledby="h-wall">
+    <div class="sec-head">
+      <p class="pg">Page 02</p>
+      <h2 id="h-wall">The wall</h2>
+      <p class="sub">Every page so far. Tap one to open it. Each page has its own link, so a story can point straight at it.</p>
+    </div>
+    <div class="wall-tools" role="group" aria-label="Wall order">
+      <button class="chip" type="button" data-order="new" aria-pressed="true">Newest first</button>
+      <button class="chip" type="button" data-order="old" aria-pressed="false">From day one</button>
+      <button class="chip" type="button" id="rand">Random page</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="wall-more"><button id="more" class="btn line" type="button">Show all 240 pages</button></div>
+  </section>
+
+  <section id="tab" class="sec" aria-labelledby="h-tab">
+    <div class="tab-in">
+      <div class="sec-head">
+        <p class="pg">Page 03</p>
+        <h2 id="h-tab">The tab</h2>
+        <p class="sub">What a year of ink costs so far, itemized. Every number comes from the studio's own count, as of Dec 1.</p>
+      </div>
+      <div class="receipt">
+        <div class="r-head">BARELY IMPROVED STUDIO<br>THE 365 PROJECT · ITEMIZED<br>OPENED 03.27.2026</div>
+        <ul class="r-list">
+          <li><span>Drawings</span><i></i><b>242</b></li>
+          <li><span>Pilot G2 pens</span><i></i><b>163+</b></li>
+          <li><span>Ink</span><i></i><b>211.9 ml</b></li>
+          <li><span>Hours at the desk</span><i></i><b>≈ 1,331</b></li>
+          <li><span>Supplies</span><i></i><b>$827.78</b></li>
+          <li class="z"><span>Erasers used</span><i></i><b>0</b></li>
+          <li class="z"><span>References used</span><i></i><b>0</b></li>
+        </ul>
+        <p class="r-total"><span>Balance due</span><b>123 days</b></p>
+        <p class="r-foot">Pens drained for the cause.<br>No refunds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="sec" aria-labelledby="h-shop">
+    <div class="sec-head">
+      <p class="pg">Page 04</p>
+      <h2 id="h-shop">Wear the ink</h2>
+      <p class="sub">Made to order: printed or stitched when you buy it.</p>
+    </div>
+    <div class="prods">
+      <a class="prod" href="https://barelyimprovedstudio.com/products/men-s-premium-heavyweight-tee" rel="noopener">
+        <div class="p-img"><img src="https://barelyimprovedstudio.com/cdn/shop/files/Untitled_-_November_16_2026_18.55.03.png?width=700" width="700" height="700" loading="lazy" decoding="async" alt="Nothing Left But The Spirits tee, back print: Last Call Club"></div>
+        <div><p class="p-name">Nothing Left But The Spirits Tee</p><p class="p-meta"><span>From $32</span><span class="p-tag">Made to order</span></p><span class="p-go">Get it →</span></div>
+      </a>
+      <a class="prod" href="https://barelyimprovedstudio.com/products/sine-fine-heavyweight" rel="noopener">
+        <div class="p-img"><img src="https://barelyimprovedstudio.com/cdn/shop/files/Untitled_-_November_16_2026_18.28.17.jpg?width=700" width="700" height="700" loading="lazy" decoding="async" alt="The Palimpsest: Sine Fine tee on a figure with a drawn striped head"></div>
+        <div><p class="p-name">The Palimpsest: Sine Fine Tee</p><p class="p-meta"><span>From $32</span><span class="p-tag">Made to order</span></p><span class="p-go">Get it →</span></div>
+      </a>
+      <a class="prod" href="https://barelyimprovedstudio.com/products/barelyimprover-embroidered-knit-beanie" rel="noopener">
+        <div class="p-img"><img src="https://barelyimprovedstudio.com/cdn/shop/files/IMG_2109.jpg?width=700" width="700" height="933" loading="lazy" decoding="async" alt="Redd wearing the black BarelyImprover beanie"></div>
+        <div><p class="p-name">BarelyImprover Embroidered Beanie</p><p class="p-meta"><span>$19</span><span class="p-tag">Made to order</span></p><span class="p-go">Get it →</span></div>
+      </a>
+    </div>
+    <p class="restock"><b>Restocking:</b> stickers, prints and 365 Issues (one day's drawing as a numbered print). <a href="#sundays">The Sunday email hears first.</a></p>
+  </section>
+
+  <section id="field" class="sec" aria-labelledby="h-field">
+    <div class="sec-head">
+      <p class="pg">Page 05</p>
+      <h2 id="h-field">From the field</h2>
+      <p class="sub">Films and notes off the desk: road trips, skate edits, old friends.</p>
+    </div>
+    <div class="films" id="films"></div>
+    <div class="field-foot" id="field-journal">
+      <a class="journal" href="https://barelyimprovedstudio.com/blogs/journal" rel="noopener"><span class="j-k">Journal · Nov 20, 2026</span><span class="j-t">Thoughts on God and his creation at the park.</span><span class="j-go">Read the entry →</span></a>
+      <a class="yt" href="https://www.youtube.com/@BarelyImprovedStudioFilm" rel="noopener">All films on YouTube ↗</a>
+    </div>
+  </section>
+
+  <section id="redd" class="sec redd" aria-labelledby="h-redd">
+    <figure class="r-photo">
+      <img src="https://barelyimprovedstudio.com/cdn/shop/files/IMG_2647.jpg?width=900" width="900" height="1125" loading="lazy" decoding="async" alt="Redd kneeling in a garden in front of tall sunflowers">
+    </figure>
+    <div>
+      <p class="pg">Page 06</p>
+      <h2 id="h-redd">Just call me Redd.</h2>
+      <p class="big">A skeleton can be funny. A monster can be lonely. Something grotesque can reveal something gentle.</p>
+      <ul class="facts"><li>Founder, Barely Improved Studio</li><li>USMC vet</li><li>Ink daily since 03.27.2026</li></ul>
+      <div class="links"><a class="btn line" href="https://barelyimprovedstudio.com/pages/about" rel="noopener">More about Redd</a><a class="btn line" href="https://www.instagram.com/barelyimproved/" rel="noopener">@barelyimproved</a></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-band">
+    <div class="band-in">
+      <p class="pg">Page 07</p>
+      <h2 id="h-band">Built for more than one artist.</h2>
+      <p>The Artist Showcase gives independent artists in any medium another place to be seen. Applications are open and the first features are being picked now.</p>
+      <a class="btn red" href="https://barelyimprovedstudio.com/pages/artist-showcase" rel="noopener">Apply to be featured</a>
+    </div>
+  </section>
+
+  <section id="sundays" class="sec duo" aria-label="Email and tips">
+    <form class="card" id="sunform" novalidate>
+      <p class="pg">Page 08</p>
+      <h2>The week in ink</h2>
+      <p>The week's seven pages in your inbox every Sunday. Nothing else.</p>
+      <label for="em">Email</label>
+      <div class="row"><input id="em" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com"><button class="btn red" type="submit">Send me Sundays</button></div>
+      <p class="note" id="sunnote" role="status"></p>
+    </form>
+    <div class="card">
+      <p class="pg">Page 09</p>
+      <h2>Leave a little ink</h2>
+      <p>A one-time tip, any amount. It buys pens, paper and scans.</p>
+      <a class="btn line" href="https://barelyimprovedstudio.com/pages/support-the-studio" rel="noopener">Tip the studio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <p class="motto">Don't let improving distract you from <span>living.</span></p>
+  <img class="end-logo" src="https://barelyimprovedstudio.com/cdn/shop/files/Untitled_-_May_25_2026_12.45.43_da0a37f2-f24c-417d-b3f8-1e4e010b132a.jpg?width=1000" width="920" height="491" loading="lazy" decoding="async" alt="Barely Improved Studio">
+  <nav class="end-nav" aria-label="Footer">
+    <a href="#wall">Wall</a><a href="#shop">Shop</a><a href="#field">Film</a><a href="https://barelyimprovedstudio.com/blogs/journal" rel="noopener">Journal</a><a href="#redd">About</a><a href="https://barelyimprovedstudio.com/pages/contact" rel="noopener">Contact</a><a href="https://www.instagram.com/barelyimproved/" rel="noopener">Instagram</a>
+  </nav>
+  <p class="credit">Concept mockup by <a href="https://0fftheprint.com/">0FF THE PRINT</a>, made for Redd. Not the live site: that's <a href="https://barelyimprovedstudio.com/">barelyimprovedstudio.com</a>. Every drawing, photo and product here belongs to Barely Improved Studio and loads straight from it.</p>
+</footer>
+
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t" hidden>
+  <div class="lb-top">
+    <div class="lb-txt"><p class="lb-k">Day <span id="lb-n">240</span> of 365</p><p id="lb-t" class="lb-t">Untitled</p></div>
+    <button class="lb-x" id="lb-x" type="button">Close ✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" width="773" height="1000" alt=""></div>
+  <div class="lb-bot">
+    <button id="lb-prev" class="lb-nav" type="button">‹ <span></span></button>
+    <div class="lb-mid"><button id="lb-copy" class="chip" type="button">Copy link</button><span class="lb-iss" id="lb-iss"></span></div>
+    <button id="lb-next" class="lb-nav" type="button"><span></span> ›</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CDN = "https://barelyimprovedstudio.com/cdn/shop/files/";
+  var LAST = 240, DAY = 242, TOTAL = 365, FIRST = 24;
+  var ODD = { 68: "68_18020b6a-d5ca-41f3-80bd-a84a4cce1cd9.png", 150: "150_5805614b-5b48-4c03-a91d-748baf94eff4.png" };
+  /* titles as the gallery lists them (only days 1 to 109 carry one so far) */
+  var T = ["Dragon and Martini","Energy Bugs","Sweet Love and Forbidden Desire","Conglomerate Abomination","Octopus","Buddies or Enemies?","Plague Doctors Apprentice","Psychotic Tendencies","Roger the Robot","Abstract Hare","Bite Club","Your Answer Is Held Within","Panther","Real Degen Fun","Sinner","American Cheesecake","Lucky Chunky Bunny","Death Is Suprised","Covid-19 Clowns for Day 19","Do Not Be Afraid","Papas Little Boy","Ascension","The Dragon and the Sparrow","All Demons Use Drugs","Jesus of Nazareth","No Friend of Hope","Illusion of Comfort","I Love Rock N Roll","Of No Use","Ordinary Joe’d","Gutter Sludge","Rot.","Scorpio","2 Steps Ahead of the Mortals","Bats in Twilight","Duality in Morality and Mortality","Lycanthrope","Guardian of the Veil","Pond Patrol","The Pain of Change","The Guide","The Doorway","The Pursuit","The Offering","The Wound","The Watcher","The Buried Thing","The Animal Self","The Mask","The Omen","Nervous Norm: Do You Need Your Vape?","Fair Winds and Traveling Seas, With Women in Captivity","Jungle Book","Give Me Gummy","All I Really Want Is a Your Circus","Swan","Seraphim V2","Desert Dwellings","My Face Was Smooth Before","The Barely Improved Gargoyle","Roja' of Chireminster","Mummy?","La Llorona","Bridge Troll","Succubus","The Creature of Doom Lagoon","Fair Maiden, Thy Siren, Thy Love, To the Depths for Thee","Dracula","Brains or a 9-5?","Forced or Created Love?","Pair of Crows in Twilight","Webbed","Bombs Bursting in Air","Bob Gass","Light the Way","The Razor Is Tucked","Puzzling Is the Mind","Crusader Chica'","Jeweled Gentile","Alchemy of Restraint","Blue Velvet Vines","End of the Line Meta-Man","Ants in His Pants","Rolled Up and In","Crucifix-a-Gram Damnation","Embracing the Fire","Pro-Creayyshuhn","Lobotomize Me, Baby","Introduction to Rook","Remove the Matrix","When Death Gives You Lemons","7 Grams to Start the Day","Connected","Big Boi Is Little Boi","Cosmic Cane","The Only Daughter","Can I Pet That D-owwg?!","Victus Initiation","Gnash","100 Paper Airplanes","Where Is the Worm Mother?!","Little Man Soup","Wrong Master","Cheddar Please!","Timmy Turned","Feeby Fairy","PB and Juliet","Hypno-Rock Pigeon","Jack-in-da-Crack"];
+  var FILMS = [
+    ["RaAYODKGw_0", "Northern Michigan Road Trip: Part I", "Oct 2026 · 18 min"],
+    ["Q4r4pKfPm6I", "Northern Michigan Road Trip: Part II", "Oct 2026 · 18 min"],
+    ["1bKt0JLFVw0", "36 Hours in Canada: 18 on a Bus", "Oct 2026 · 8 min"],
+    ["VKYtAwhMWuQ", "10 Months in an Uncharted State", "Oct 2026 · 8:44"],
+    ["ojNXwXP8Gmk", "A Good Way to Enjoy Halloween", "Oct 2026 · 4 min"],
+    ["onMAqV__NPA", "Re-connecting with Mr. Cortez", "Nov 2026 · 22 min"],
+    ["H7LqbsaQrtg", "Been 5 Years Since I've Seen These Boys", "Nov 2026 · Skate edit"],
+    ["s-HXaQ0L7zU", "Phoenix Skate Edit", "Nov 2026 · 3 min"]
+  ];
+
+  function $(s) { return document.querySelector(s); }
+  function pad(n) { return String(n).padStart(3, "0"); }
+  function file(n) { return ODD[n] || n + ".png"; }
+  function url(n, w) { return CDN + file(n) + "?width=" + w; }
+  function title(n) { return T[n - 1] || ""; }
+  function set(n, ws) { return ws.map(function (w) { return url(n, w) + " " + w + "w"; }).join(", "); }
+
+  /* concept panel */
+  var cbtn = $(".c-btn"), why = $("#why");
+  cbtn.addEventListener("click", function () { var o = why.hidden; why.hidden = !o; cbtn.setAttribute("aria-expanded", String(o)); });
+
+  /* the tally: 365 marks in fives, inked by hand-ish */
+  (function tally() {
+    var seed = 240;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var wrap = $("#tally"), html = "", groups = TOTAL / 5;
+    for (var g = 0; g < groups; g++) {
+      var s = '<svg viewBox="0 0 30 34" aria-hidden="true" focusable="false"><g filter="url(#rough)">';
+      for (var k = 0; k < 5; k++) {
+        var day = g * 5 + k + 1, st = day < DAY ? "d" : day === DAY ? "t" : "r";
+        var dl = st === "r" ? "" : ' style="--dl:' + (Math.min(g, 48) * 15 + k * 22 + (st === "t" ? 260 : 0)) + 'ms"';
+        if (k < 4) {
+          var x = 4.5 + k * 6.4 + (rnd() - .5) * 1.4, top = 3 + rnd() * 2.6, bot = 31 - rnd() * 2.6, lean = (rnd() - .5) * 2.4;
+          s += '<path class="' + st + '"' + dl + ' d="M' + x.toFixed(1) + " " + top.toFixed(1) + " L" + (x + lean).toFixed(1) + " " + bot.toFixed(1) + '"/>';
+        } else {
+          s += '<path class="' + st + '"' + dl + ' d="M1 ' + (25 + rnd() * 3).toFixed(1) + " L29.5 " + (8 + rnd() * 3).toFixed(1) + '"/>';
+        }
+      }
+      html += s + "</g></svg>";
+    }
+    wrap.innerHTML = html;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || document.hidden || !("IntersectionObserver" in window) || document.documentElement.classList.contains("og")) return;
+    wrap.classList.add("armed");
+    /* the marks ink in once, about a second; if anything stalls, they simply show */
+    var bail = setTimeout(function () { wrap.classList.remove("armed"); }, 4000);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        requestAnimationFrame(function () { wrap.classList.add("go"); });
+        clearTimeout(bail);
+        setTimeout(function () { wrap.classList.remove("armed"); wrap.classList.remove("go"); }, 1600);
+      });
+    }, { threshold: .3 });
+    io.observe(wrap);
+  })();
+
+  /* the wall */
+  var grid = $("#grid"), more = $("#more"), order = "new", all = false;
+  /* tiles get their image only when they come near the screen, so the newest page up top loads first on a slow phone */
+  var near = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var im = e.target.querySelector("img"); near.unobserve(e.target);
+      im.srcset = im.dataset.srcset; im.src = im.dataset.src;
+    });
+  }, { rootMargin: "350px 0px" }) : null;
+  function nums() { var a = []; for (var i = 1; i <= LAST; i++) a.push(i); return order === "new" ? a.reverse() : a; }
+  function render() {
+    var list = nums(), shown = all ? list : list.slice(0, FIRST), frag = document.createDocumentFragment();
+    shown.forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tile"; b.dataset.n = n;
+      b.setAttribute("aria-label", "Open page " + n + (title(n) ? ": " + title(n) : ""));
+      var im = document.createElement("img");
+      im.alt = ""; im.width = 309; im.height = 400; im.decoding = "async";
+      im.sizes = "(min-width: 1100px) 200px, (min-width: 700px) 20vw, 33vw";
+      im.dataset.srcset = set(n, [200, 300, 450]); im.dataset.src = url(n, 300);
+      if (!near) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; }
+      var no = document.createElement("span"); no.className = "no"; no.textContent = pad(n);
+      b.appendChild(im); b.appendChild(no); frag.appendChild(b);
+      if (near) near.observe(b);
+    });
+    grid.replaceChildren(frag);
+    more.hidden = all;
+  }
+  document.querySelectorAll("[data-order]").forEach(function (c) {
+    c.addEventListener("click", function () {
+      order = c.dataset.order;
+      document.querySelectorAll("[data-order]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+      render();
+    });
+  });
+  more.addEventListener("click", function () { all = true; render(); });
+  grid.addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (t) open(+t.dataset.n); });
+  $(".page-btn").addEventListener("click", function () { open(240); });
+  $("#rand").addEventListener("click", function () { open(1 + Math.floor(Math.random() * LAST)); });
+  render();
+
+  /* films */
+  $("#films").innerHTML = FILMS.map(function (f, i) {
+    return '<a class="film" href="https://www.youtube.com/watch?v=' + f[0] + '" rel="noopener"><span class="f-img"><img src="https://i.ytimg.com/vi/' + f[0] + '/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""></span><span class="f-no">' + pad(i + 1) + '</span><span class="f-t">' + f[1] + '</span><span class="f-m">' + f[2] + "</span></a>";
+  }).join("");
+
+  /* the viewer */
+  var lb = $("#lb"), lbImg = $("#lb-img"), cur = 0, back = null;
+  function open(n) {
+    if (!(n >= 1 && n <= LAST)) return;
+    cur = n;
+    var p = n > 1 ? n - 1 : LAST, q = n < LAST ? n + 1 : 1;
+    $("#lb-n").textContent = pad(n);
+    $("#lb-t").textContent = title(n) || "Untitled · page " + n;
+    lbImg.removeAttribute("src");
+    lbImg.sizes = "min(94vw, calc((100svh - 170px) * .7728))";
+    lbImg.srcset = set(n, [700, 1000, 1400]); lbImg.src = url(n, 1000);
+    lbImg.alt = "Drawing " + n + " of 365" + (title(n) ? ": " + title(n) : "");
+    $("#lb-prev span").textContent = pad(p); $("#lb-prev").setAttribute("aria-label", "Previous page, " + p);
+    $("#lb-next span").textContent = pad(q); $("#lb-next").setAttribute("aria-label", "Next page, " + q);
+    $("#lb-iss").textContent = "365 Issue No. " + pad(n) + " · print coming";
+    $("#lb-copy").textContent = "Copy link";
+    if (lb.hidden) { back = document.activeElement; lb.hidden = false; document.documentElement.classList.add("lock"); $("#lb-x").focus(); }
+    history.replaceState(null, "", "#p" + pad(n));
+    [p, q].forEach(function (k) { var im = new Image(); im.src = url(k, 1000); });
+  }
+  function close() {
+    lb.hidden = true; document.documentElement.classList.remove("lock");
+    history.replaceState(null, "", location.pathname + location.search);
+    if (back && back.focus) back.focus();
+  }
+  function step(d) { var n = cur + d; if (n < 1) n = LAST; if (n > LAST) n = 1; open(n); }
+  $("#lb-x").addEventListener("click", close);
+  $("#lb-prev").addEventListener("click", function () { step(-1); });
+  $("#lb-next").addEventListener("click", function () { step(1); });
+  $("#lb-copy").addEventListener("click", function () {
+    var link = location.origin + location.pathname + "#p" + pad(cur), btn = this;
+    function done() { btn.textContent = "Link copied"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, fallback); else fallback();
+    function fallback() { var t = document.createElement("textarea"); t.value = link; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.id === "lb-stage") close(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "Tab") {
+      var f = Array.prototype.slice.call(lb.querySelectorAll("button")).filter(function (b) { return b.offsetParent !== null; });
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  var sx = null, sy = null;
+  $("#lb-stage").addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  $("#lb-stage").addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  });
+  function fromHash() { var m = /^#p(\d{1,3})$/.exec(location.hash); if (m) open(+m[1]); }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  /* the email card is a demo here: nothing is sent or kept */
+  $("#sunform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("#sunnote").textContent = "Concept page, so nothing was sent or saved. On the live site this joins the Sunday list.";
+  });
+})();
+</script>
+</body>
+</html>
