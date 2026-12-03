@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ALTAR Beta · Free Beat, Vocal &amp; DJ DAW for Mac · 0FF THE PRINT</title>
+<meta name="description" content="ALTAR is a free, 100% local beat, vocal, mixer, and 4-deck DJ studio for Apple Silicon Macs. No accounts, no subscriptions, real macOS AU plugins, live key-locked vocal booth, and wireless iPhone/iPad companion.">
+<link rel="canonical" href="https://0fftheprint.com/altar/">
+<meta name="theme-color" content="#08060a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0FF THE PRINT">
+<meta property="og:title" content="ALTAR Beta · Free Mac DAW by VAMPPSYCH">
+<meta property="og:description" content="Beatmaker, live key-locked vocal booth, Pro-Tools-style AU mixer, and 4-deck synced DJ rig in one local Mac app. Zero accounts. 134 MB DMG.">
+<meta property="og:url" content="https://0fftheprint.com/altar/">
+<meta property="og:image" content="https://0fftheprint.com/altar/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ALTAR Beta DAW timeline on macOS with drums, 808, melody, and FX tracks in dark obsidian and crimson.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Saira Condensed";src:url(../assets/fonts/saira-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Saira Condensed";src:url(../assets/fonts/saira-condensed-900.woff2) format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter-400.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#070508;
+  --panel:#0e0a11;
+  --panel-2:#140e18;
+  --line:rgba(255,255,255,.11);
+  --line-red:rgba(227,24,55,.48);
+  --red:#e31837;
+  --red-hi:#ff2a4b;
+  --cyan:#72e6ff;
+  --green:#3ee898;
+  --bone:#f2eae5;
+  --mute:#a69ba0;
+  --f-disp:"Saira Condensed",Impact,"Arial Narrow",sans-serif;
+  --f-ui:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  --f-mono:"JetBrains Mono",Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--bone);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;
+  overflow-x:clip;
+  font:15px/1.55 var(--f-ui);
+  color:var(--bone);
+  background:
+    radial-gradient(900px 460px at 85% -60px,rgba(227,24,55,.22),transparent 65%),
+    radial-gradient(640px 380px at 10% 18%,rgba(114,230,255,.07),transparent 60%),
+    var(--bg);
+}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
+.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div{min-width:0}
+
+/* Top bar */
+.topbar{
+  border-bottom:1px solid var(--line);
+  background:rgba(7,5,8,.92);
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(10px);
+}
+.topbar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:54px;padding:6px 0;
+}
+.home-link{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  text-decoration:none;font:700 12px/1 var(--f-mono);letter-spacing:.14em;
+  color:var(--mute);text-transform:uppercase;
+}
+.home-link:hover{color:var(--bone)}
+.status-pill{
+  font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 10px;border:1px solid rgba(62,232,152,.38);
+  background:rgba(12,26,20,.85);color:var(--green);
+}
+
+/* Hero */
+.hero{padding:34px 0 28px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.brand-row{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.app-icon{
+  width:76px;height:76px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 34px rgba(0,0,0,.7),0 0 24px rgba(227,24,55,.22);
+  flex:0 0 76px;
+}
+.kicker{
+  font:700 11px/1.2 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cyan);margin:0 0 6px;
+}
+h1{
+  margin:0;font:900 clamp(54px,9vw,84px)/.88 var(--f-disp);
+  letter-spacing:.03em;text-transform:uppercase;color:var(--bone);
+}
+.lead{
+  margin:14px 0 20px;font-size:16px;line-height:1.58;color:#d8cfd3;max-width:56ch;
+}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-dl{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:12px 22px;text-decoration:none;
+  background:linear-gradient(180deg,var(--red-hi),#ad0e28);
+  border:1px solid #ff6b84;color:#fff;
+  font:900 18px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 10px 30px rgba(227,24,55,.35);
+  transition:transform .08s ease,filter .12s ease;
+}
+.btn-dl:hover{filter:brightness(1.08)}
+.btn-dl:active{transform:translateY(1px)}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 16px;text-decoration:none;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--bone);
+  font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.btn-sec:hover{border-color:var(--red)}
+
+.meta-strip{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.chip{
+  font:600 11px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;
+  padding:6px 9px;background:var(--panel);border:1px solid var(--line);color:var(--mute);
+}
+.chip strong{color:var(--bone);font-weight:700}
+
+/* Spec box on hero right */
+.spec-card{
+  background:var(--panel);border:1px solid var(--line-red);
+  padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);
+}
+.spec-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);
+  font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-hi);
+}
+.spec-list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.spec-list li{
+  display:flex;justify-content:space-between;gap:12px;
+  font-size:13px;border-bottom:1px dashed rgba(255,255,255,.07);padding-bottom:7px;
+}
+.spec-list li:last-child{border-bottom:0;padding-bottom:0}
+.spec-list span{color:var(--mute);font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase}
+.spec-list strong{color:var(--bone);text-align:right;font-weight:600}
+
+/* Live screenshot viewer */
+.sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-k{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi);margin:0 0 4px}
+h2{margin:0;font:900 clamp(28px,5vw,40px)/.95 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
+
+.room-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.room-tab{
+  min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);
+  font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+}
+.room-tab[aria-selected="true"]{
+  background:rgba(227,24,55,.18);border-color:var(--red);color:var(--bone);
+}
+.stage{
+  position:relative;background:#040306;border:1px solid var(--line);
+  overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);
+}
+.stage img{width:100%;height:auto;cursor:zoom-in}
+.stage-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 14px;background:var(--panel);border-top:1px solid var(--line);
+  font:500 12.5px/1.4 var(--f-mono);color:#cfc5ca;
+}
+.stage-bar b{color:var(--cyan)}
+
+/* Feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{
+  background:var(--panel);border:1px solid var(--line);padding:16px;
+}
+.feat-num{font:700 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--red-hi);margin-bottom:6px}
+.feat h3{margin:0 0 6px;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
+.feat p{margin:0;font-size:13.5px;line-height:1.52;color:#cbc1c6}
+
+/* Install & Gatekeeper */
+.install-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{
+  background:var(--panel);border:1px solid var(--line);padding:14px 16px;
+  display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
+}
+.step-n{
+  width:34px;height:34px;display:grid;place-items:center;
+  background:rgba(227,24,55,.18);border:1px solid var(--red);
+  font:900 18px/1 var(--f-disp);color:#fff;
+}
+.steps h3{margin:0 0 4px;font:700 14px/1.3 var(--f-ui);color:var(--bone)}
+.steps p{margin:0;font-size:13.5px;color:#c8bec3}
+
+.cmd-box{
+  background:#050408;border:1px solid rgba(114,230,255,.32);padding:14px;
+}
+.cmd-label{
+  font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:8px;
+}
+.cmd-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#0c0a12;border:1px solid var(--line);padding:10px 12px;
+  margin-bottom:12px;
+}
+.cmd-row code{
+  font:600 12px/1.4 var(--f-mono);color:var(--bone);word-break:break-all;
+}
+.btn-copy{
+  flex:0 0 auto;min-height:36px;padding:6px 11px;background:var(--panel-2);
+  border:1px solid var(--line);font:700 11px/1 var(--f-mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--cyan);
+}
+.btn-copy:hover{border-color:var(--cyan)}
+.sha-note{margin:0;font-size:12.5px;color:var(--mute);line-height:1.5}
+
+/* Footer */
+footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px}
+.foot-links a{
+  display:inline-flex;align-items:center;min-height:44px;text-decoration:none;
+  font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bone);
+}
+.foot-links a:hover{color:var(--red-hi)}
+
+/* Lightbox (z > 9000 for street-skin safety) */
+.lb{
+  position:fixed;inset:0;z-index:9100;display:none;align-items:center;justify-content:center;
+  background:rgba(4,3,6,.94);padding:16px;
+}
+.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:90vh;border:1px solid var(--line-red)}
+.lb-x{
+  position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
+  background:var(--panel);border:1px solid var(--red);color:#fff;
+  font:700 20px/1 var(--f-mono);
+}
+
+@media (max-width:900px){
+  .hero-grid,.install-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .feat-grid{grid-template-columns:1fr}
+  .btn-dl,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
+  .status-pill{display:none}
+  .spec-list li{flex-direction:column;gap:2px}
+  .spec-list strong{text-align:left}
+  .cmd-row{flex-direction:column;align-items:stretch}
+  .btn-copy{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="home-link" href="../">&larr; 0FF THE PRINT</a>
+    <span class="status-pill">BETA v0.2 · 161/161 VERIFIED</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="brand-row">
+          <img class="app-icon" src="icon.png" width="76" height="76" alt="ALTAR app icon">
+          <div>
+            <p class="kicker">VAMPPSYCH // MACOS STUDIO BETA</p>
+            <h1>ALTAR</h1>
+          </div>
+        </div>
+        <p class="lead">
+          A free, 100% local beat, vocal, mixer, and 4-deck DJ DAW for Apple Silicon Macs. Built to move like a video editor: drag loops straight onto the timeline, blade cuts, punch in with live key-locked Auto-Tune or DI guitar chains, mix with real macOS AU plugins, and export masters checked by THE EYE.
+        </p>
+        <div class="cta-row">
+          <a class="btn-dl" href="https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-v0.2-beta/ALTAR_Beta.dmg" download>
+            DOWNLOAD ALTAR BETA (.DMG · 134 MB)
+          </a>
+          <a class="btn-sec" href="#install">INSTALL NOTE (MAC)</a>
+        </div>
+        <div class="meta-strip">
+          <span class="chip"><strong>MACOS 12+</strong> APPLE SILICON (M1+)</span>
+          <span class="chip"><strong>ZERO</strong> ACCOUNTS OR CLOUD</span>
+          <span class="chip"><strong>NO TERMINAL</strong> SELF-CONTAINED</span>
+          <span class="chip"><strong>46</strong> ORIGINAL KIT SOUNDS</span>
+        </div>
+      </div>
+
+      <aside class="spec-card" aria-label="Release specs">
+        <div class="spec-head">
+          <span>RELEASE MANIFEST</span>
+          <span>2026-12-03</span>
+        </div>
+        <ul class="spec-list">
+          <li><span>PACKAGE</span><strong>ALTAR_Beta.dmg (134 MB)</strong></li>
+          <li><span>ARCHITECTURE</span><strong>Apple Silicon (arm64 / M1+)</strong></li>
+          <li><span>RUNTIME</span><strong>Bundled Python 3.12 + Swift AVAudioEngine</strong></li>
+          <li><span>PLUGINS</span><strong>Real macOS AUv2 / AUv3 + offline print</strong></li>
+          <li><span>SKINS</span><strong>Cyber Cathedral · Opium Monolith · Tokyo Velvet</strong></li>
+          <li><span>HANDOFF</span><strong>1-file .altar &amp; .fang39 collab bundles</strong></li>
+          <li><span>MOBILE</span><strong>Opt-in local Wi-Fi iPhone / iPad companion</strong></li>
+          <li><span>PRICE</span><strong>Free beta (send feedback zip inside app)</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Live app screenshots">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">REAL SCREENS · ZERO MOCKUPS</p>
+        <h2>INSIDE ALL 6 ROOMS</h2>
+      </div>
+      <div class="room-tabs" role="tablist" aria-label="ALTAR rooms">
+        <button class="room-tab" role="tab" aria-selected="true" data-shot="arrange">01 ARRANGE</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-shot="booth">03 VOCAL BOOTH</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-shot="mixer">04 MIXER</button>
+        <button class="room-tab" role="tab" aria-selected="false" data-shot="djdeck">05 4-DECK DJ</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <img id="stageImg" src="shots/arrange.jpg" width="1440" height="900" alt="ALTAR Room 01 Arrange timeline showing 3-band colored waveforms, sections, FX lane, and Media Vault kits.">
+      <div class="stage-bar">
+        <span id="stageCap"><b>01 ARRANGE:</b> DaVinci-style timeline with 3-band waveforms, blade cuts, drag-and-drop Media Vault, and recorded FX lanes.</span>
+        <span>CLICK IMAGE TO ZOOM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Core features">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">BUILT FOR REAL SESSIONS</p>
+        <h2>WHAT IS IN BETA v0.2</h2>
+      </div>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="feat-num">01 // TIMELINE &amp; BEAT LAB</div>
+        <h3>SUMMON, CHOP, RESAMPLE</h3>
+        <p>Prompt a vibe or match a reference track, build drums on the 16-step Catacomb rack, chop samples across 16 MPC pads, or resample 2 bars of your live mix straight back onto pads.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-num">02 // VOCAL &amp; DI BOOTH</div>
+        <h3>LIVE KEY-LOCK + 2 VOX + DI</h3>
+        <p>Low-latency vocal monitor with 8 chains (Opium, 2hollis, GBC Emo, DIY Cassette, Emo/Screamo), dual lead + feature tracks, cyber-vocal FX, and 6 DI guitar/bass chains with 3/4, 6/8, or free time.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-num">03 // MIXER &amp; THE EYE</div>
+        <h3>4 MASTER RULERS + AU HOSTS</h3>
+        <p>Load any macOS Audio Unit on tracks, group buses, aux sends, or master. Target Streaming (-14), Tape Indie (-11), Club DJ (-8), or Rave Wall (-5.5 LUFS) with built-in BS.1770 metering and CDJ AIFF export.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-num">04 // 4-DECK DJ RIG</div>
+        <h3>SYNCED DECKS + SNARE GUN XY</h3>
+        <p>Native 4-deck Swift DJ engine with Camelot key readout, 3-band EQ kills, crossfader, live Snare Gun XY roll/filter pad, 1-click bootleg acapella flips, and direct stereo set recording.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-num">05 // COLLAB &amp; COMPANION</div>
+        <h3>1-FILE BUNDLES + PHONE MODE</h3>
+        <p>Pack a full session with frozen stems and lyrics into one .altar file to text a collaborator, or flip on the token-gated Wi-Fi companion to run Booth, Pads, and XY FX from your iPhone or iPad.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-num">06 // ZERO LOCK-IN</div>
+        <h3>100% LOCAL ON YOUR MAC</h3>
+        <p>No login, no telemetry, no cloud storage traps, and no external Python or ffmpeg install needed. Your projects live in ~/Library/Application Support/ALTAR so deleting the app never touches your music.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="install" aria-label="Install instructions">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">UNSIGNED BETA · READ BEFORE FIRST LAUNCH</p>
+        <h2>HOW TO INSTALL ON MAC</h2>
+      </div>
+    </div>
+    <div class="install-grid">
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <div>
+            <h3>Drag ALTAR into Applications</h3>
+            <p>Open <code>ALTAR_Beta.dmg</code> and drag <strong>ALTAR.app</strong> onto the Applications folder icon. Requires an Apple Silicon Mac (M1, M2, M3, or M4) on macOS 12+.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <div>
+            <h3>Right-click &gt; Open &gt; Open (first launch only)</h3>
+            <p>This beta is not notarized on the App Store yet, so macOS Gatekeeper asks once. Right-click <strong>ALTAR.app</strong> in Applications, pick <strong>Open</strong>, and click <strong>Open</strong> again.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <div>
+            <h3>Allow Microphone &amp; press Space</h3>
+            <p>Say yes to the microphone prompt if you want to record vocals or DI instruments. Press <strong>Space</strong> to play the built-in 148 BPM demo beat right away.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="cmd-box">
+        <div class="cmd-label">IF MACOS SAYS "APP IS DAMAGED" (GATEKEEPER QUARANTINE)</div>
+        <div class="cmd-row">
+          <code id="cmdXattr">xattr -cr /Applications/ALTAR.app</code>
+          <button class="btn-copy" type="button" data-copy="cmdXattr">COPY</button>
+        </div>
+
+        <div class="cmd-label">SHA-256 CHECKSUM (ALTAR_Beta.dmg)</div>
+        <div class="cmd-row">
+          <code id="cmdSha">a898bef677a6079c0853bc82f70ca97a1fd90bf8ebac77b5a70b814ed6da09dd</code>
+          <button class="btn-copy" type="button" data-copy="cmdSha">COPY</button>
+        </div>
+
+        <p class="sha-note">
+          Found a bug or want a feature? Open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and DM the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>. The zip never contains your audio or takes.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-in">
+    <span>Built by Gianni Ortiz (VAMPPSYCH) · 0FF THE PRINT · San Antonio, TX</span>
+    <nav class="foot-links" aria-label="Site links">
+      <a href="../">HOME</a>
+      <a href="../portfolio/">PORTFOLIO</a>
+      <a href="../font/">FREE FONT</a>
+      <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.2-beta" target="_blank" rel="noopener">RELEASE NOTES</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot zoom">
+  <button class="lb-x" id="lbX" type="button" aria-label="Close">&times;</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  const SHOTS = {
+    arrange: {
+      src: 'shots/arrange.jpg',
+      alt: 'ALTAR Room 01 Arrange timeline with 3-band colored waveforms, sections, FX lane, and Media Vault.',
+      cap: '<b>01 ARRANGE:</b> DaVinci-style timeline with 3-band waveforms, blade cuts, drag-and-drop Media Vault, and recorded FX lanes.'
+    },
+    booth: {
+      src: 'shots/booth.jpg',
+      alt: 'ALTAR Room 03 Vocal Booth with live key-locked pitch reticle, 8 vocal presets, DI instrument mode, and lyrics pad.',
+      cap: '<b>03 VOCAL BOOTH:</b> Key-locked pitch HUD, 8 vocal chains (incl. Cassette Indie &amp; Emo/Screamo), DI instrument mode, and Vox 2 feature track.'
+    },
+    mixer: {
+      src: 'shots/mixer.jpg',
+      alt: 'ALTAR Room 04 Console Mixer with per-track AU inserts, Master Ruler LUFS target bar, and THE EYE mix audit.',
+      cap: '<b>04 CONSOLE MIXER:</b> Real macOS AU inserts, Master Ruler (-14 / -11 / -8 / -5.5 LUFS), Mono Sub lock, CDJ AIFF export, and THE EYE audit.'
+    },
+    djdeck: {
+      src: 'shots/djdeck.jpg',
+      alt: 'ALTAR Room 05 4-Deck DJ Performance Deck with synced waveforms, Camelot keys, EQ kills, and Snare Gun XY pad.',
+      cap: '<b>05 4-DECK DJ:</b> Native 4-deck Swift mixer with Camelot keys, BPM sync, 3-band EQ kills, crossfader, and live Snare Gun XY filter/roll pad.'
+    }
+  };
+
+  const img = document.getElementById('stageImg');
+  const cap = document.getElementById('stageCap');
+  const tabs = document.querySelectorAll('.room-tab');
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = SHOTS[btn.dataset.shot];
+      if (!s) return;
+      tabs.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      img.src = s.src;
+      img.alt = s.alt;
+      cap.innerHTML = s.cap;
+    });
+  });
+
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const closeLb = () => lb.classList.remove('open');
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+  });
+  document.getElementById('lbX').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+  document.querySelectorAll('.btn-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        const old = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch (_) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
