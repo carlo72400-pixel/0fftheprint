@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>ALTAR Beta · Free Beat, Vocal &amp; DJ DAW for Mac · 0FF THE PRINT</title>
-<meta name="description" content="ALTAR is a free, 100% local beat, vocal, mixer, and 4-deck DJ studio for Apple Silicon Macs. Full field manual, signal-flow diagrams, LUFS master chart, keyboard shortcuts, and 134 MB DMG download.">
+<meta name="description" content="ALTAR is a free, 100% local beat, vocal, mixer, and 4-deck DJ studio for Apple Silicon Macs (macOS 14+). Full field manual, Photoshop-rendered infographics, keyboard shortcuts, and 134 MB DMG download.">
 <link rel="canonical" href="https://0fftheprint.com/altar/">
-<meta name="theme-color" content="#08060a">
+<meta name="theme-color" content="#0b0610">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="0FF THE PRINT">
 <meta property="og:title" content="ALTAR Beta · Free Mac DAW by VAMPPSYCH">
@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://0fftheprint.com/altar/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ALTAR Beta DAW timeline on macOS with drums, 808, melody, and FX tracks in dark obsidian and crimson.">
+<meta property="og:image:alt" content="ALTAR Beta DAW collage with live Arrange timeline in a dark glass Windows Media Player frame, oxblood vinyl, goth cassette, and No Internet popup.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -27,18 +27,20 @@
 @font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{
-  --bg:#070508;
-  --panel:#0e0a11;
-  --panel-2:#140e18;
-  --line:rgba(255,255,255,.11);
-  --line-red:rgba(227,24,55,.48);
+  --bg:#0b0610;
+  --panel:rgba(15,11,20,.92);
+  --panel-2:rgba(22,16,30,.95);
+  --line:rgba(190,240,255,.16);
+  --line-red:rgba(227,24,55,.55);
+  --fe-rim:rgba(190,240,255,.72);
+  --fe-glow:rgba(0,220,255,.24);
   --red:#e31837;
   --red-hi:#ff2a4b;
   --cyan:#72e6ff;
   --green:#3ee898;
   --amber:#f7b955;
-  --bone:#f2eae5;
-  --mute:#a69ba0;
+  --bone:#f3fbff;
+  --mute:#a9a2b2;
   --f-disp:"Saira Condensed",Impact,"Arial Narrow",sans-serif;
   --f-ui:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
   --f-mono:"JetBrains Mono",Menlo,monospace;
@@ -47,13 +49,16 @@
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--bone);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
 body{
-  margin:0;overflow-x:clip;
+  margin:0;overflow-x:clip;position:relative;
   font:15px/1.55 var(--f-ui);
   color:var(--bone);
-  background:
-    radial-gradient(900px 460px at 85% -60px,rgba(227,24,55,.22),transparent 65%),
-    radial-gradient(640px 380px at 10% 18%,rgba(114,230,255,.07),transparent 60%),
-    var(--bg);
+  background:var(--bg);
+}
+/* 0FF THE PRINT pixel night sky backdrop matching the street + Frutiger-Evil inner pages */
+.fe-sky{
+  position:absolute;left:0;right:0;top:0;height:min(78vw,680px);z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(11,6,16,0) 24%,rgba(11,6,16,.74) 68%,#0b0610 100%),url("../street/m/sky-night.webp") center top/cover no-repeat;
+  image-rendering:pixelated;
 }
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -61,169 +66,183 @@ img{display:block;max-width:100%;height:auto}
 code{font-family:var(--f-mono);font-size:.9em;color:var(--cyan)}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
-.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div,.wf-grid > *,.kbd-grid > *,.faq-grid > *{min-width:0}
+.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div,.wf-grid > *,.kbd-grid > *,.faq-grid > *,.fb-grid > *{min-width:0}
 
-/* Top bar */
+/* Top bar: Frutiger-Evil black glass Aero bar matching 0fftheprint.com */
 .topbar{
-  border-bottom:1px solid var(--line);
-  background:rgba(7,5,8,.94);
+  background:linear-gradient(#1c1e27,#0c0c12);
+  box-shadow:0 1px 0 rgba(190,240,255,.28),0 8px 20px rgba(0,0,0,.55);
   position:sticky;top:0;z-index:40;
-  backdrop-filter:blur(10px);
 }
 .topbar-in{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  min-height:54px;padding:6px 0;
+  min-height:56px;padding:6px 0;
 }
 .home-link{
-  display:inline-flex;align-items:center;gap:8px;min-height:44px;
-  text-decoration:none;font:700 12px/1 var(--f-mono);letter-spacing:.14em;
-  color:var(--mute);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;
+  border-radius:999px;text-decoration:none;
+  background:linear-gradient(#41454f 0%,#262830 49%,#0c0c12 50%,#17171f 100%);
+  box-shadow:0 0 0 1.5px var(--fe-rim),0 0 12px var(--fe-glow),0 3px 8px rgba(0,0,0,.5);
+  font:700 12px/1 var(--f-mono);letter-spacing:.1em;color:#f3fbff;text-transform:uppercase;
 }
-.home-link:hover{color:var(--bone)}
+.home-link:hover{filter:brightness(1.12)}
 .top-nav{display:flex;align-items:center;gap:14px}
 .top-nav a{
   display:inline-flex;align-items:center;min-height:40px;text-decoration:none;
-  font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+  font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#c9d6e4;
 }
-.top-nav a:hover{color:var(--bone)}
+.top-nav a:hover{color:#fff;text-shadow:0 0 10px rgba(114,230,255,.5)}
 .status-pill{
-  font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
-  padding:7px 10px;border:1px solid rgba(62,232,152,.38);
-  background:rgba(12,26,20,.85);color:var(--green);
+  font:700 11px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 11px;border-radius:999px;border:1px solid rgba(62,232,152,.5);
+  background:rgba(10,28,20,.88);color:var(--green);
 }
 
-/* Hero */
-.hero{padding:34px 0 28px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.brand-row{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+/* Barbed wire real-prop divider */
+.wire-div{
+  width:100%;height:26px;margin:0;opacity:.62;pointer-events:none;
+  background:url("props/barbed-wire.webp") center/auto 24px repeat-x;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.8));
+}
+
+/* Hero Banner Plate (Photoshop-rendered real found-asset collage!) */
+.hero-art-wrap{
+  padding:22px 0 0;
+}
+.hero-plate-frame{
+  position:relative;border:1px solid var(--line-red);background:#070508;
+  box-shadow:0 24px 70px rgba(0,0,0,.78),0 0 36px rgba(227,24,55,.16);
+  overflow:hidden;
+}
+.hero-plate-frame img{width:100%;height:auto;cursor:zoom-in}
+.plate-zoom-tag{
+  position:absolute;right:12px;bottom:10px;padding:5px 9px;
+  background:rgba(8,6,12,.86);border:1px solid rgba(190,240,255,.35);
+  font:700 10.5px/1 var(--f-mono);letter-spacing:.1em;color:var(--cyan);pointer-events:none;
+}
+
+/* Hero Action Deck */
+.hero{padding:24px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .app-icon{
-  width:76px;height:76px;border-radius:18px;
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 12px 34px rgba(0,0,0,.7),0 0 24px rgba(227,24,55,.22);
-  flex:0 0 76px;
+  width:64px;height:64px;border-radius:15px;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 28px rgba(0,0,0,.7),0 0 22px rgba(227,24,55,.28);
+  flex:0 0 64px;
 }
 .kicker{
   font:700 11px/1.2 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--cyan);margin:0 0 6px;
+  color:var(--cyan);margin:0 0 4px;
 }
 h1{
-  margin:0;font:900 clamp(54px,9vw,84px)/.88 var(--f-disp);
-  letter-spacing:.03em;text-transform:uppercase;color:var(--bone);
+  margin:0;font:900 clamp(44px,7vw,66px)/.92 var(--f-disp);
+  letter-spacing:.03em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffffff 0%,#d6dce6 44%,#2a0712 49%,#8b102c 54%,#e31837 80%,#ff7398 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(227,24,55,.35));
 }
-.lead{margin:14px 0 20px;font-size:16px;line-height:1.58;color:#d8cfd3;max-width:56ch}
+.lead{margin:10px 0 18px;font-size:15.5px;line-height:1.58;color:#dde5ef;max-width:58ch}
 
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn-dl{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:52px;padding:12px 22px;text-decoration:none;
-  background:linear-gradient(180deg,var(--red-hi),#ad0e28);
-  border:1px solid #ff6b84;color:#fff;
+  background:linear-gradient(180deg,#ff3858 0%,#d91636 49%,#990a22 50%,#b8102c 100%);
+  border:1px solid #ff8aa0;color:#fff;
   font:900 18px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;
-  box-shadow:0 10px 30px rgba(227,24,55,.35);
+  box-shadow:0 0 0 1px rgba(0,0,0,.7),0 10px 30px rgba(227,24,55,.4);
   transition:transform .08s ease,filter .12s ease;
 }
-.btn-dl:hover{filter:brightness(1.08)}
+.btn-dl:hover{filter:brightness(1.1)}
 .btn-dl:active{transform:translateY(1px)}
 .btn-sec{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:52px;padding:12px 16px;text-decoration:none;
-  background:var(--panel-2);border:1px solid var(--line);color:var(--bone);
+  background:linear-gradient(#2c2f3a 0%,#1a1c24 49%,#0e0f15 50%,#151720 100%);
+  border:1px solid rgba(190,240,255,.38);color:#f3fbff;
   font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
 }
-.btn-sec:hover{border-color:var(--red)}
+.btn-sec:hover{border-color:var(--cyan);box-shadow:0 0 14px var(--fe-glow)}
 
-.meta-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{
   font:600 11px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;
   padding:6px 9px;background:var(--panel);border:1px solid var(--line);color:var(--mute);
 }
 .chip strong{color:var(--bone);font-weight:700}
 
-/* Spec card */
+/* Spec card with real pinned vinyl prop */
 .spec-card{
-  background:var(--panel);border:1px solid var(--line-red);
-  padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);
+  position:relative;background:var(--panel);border:1px solid var(--line-red);
+  padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.spec-vinyl{
+  position:absolute;top:-22px;right:-16px;width:66px;height:auto;pointer-events:none;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.85));transform:rotate(12deg);
 }
 .spec-head{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);
   font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-hi);
+  padding-right:52px;
 }
 .spec-list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
 .spec-list li{
   display:flex;justify-content:space-between;gap:12px;
-  font-size:13px;border-bottom:1px dashed rgba(255,255,255,.07);padding-bottom:7px;
+  font-size:13px;border-bottom:1px dashed rgba(190,240,255,.1);padding-bottom:7px;
 }
 .spec-list li:last-child{border-bottom:0;padding-bottom:0}
 .spec-list span{color:var(--mute);font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase}
 .spec-list strong{color:var(--bone);text-align:right;font-weight:600}
 
 /* Sections */
-.sec{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec{padding:36px 0;position:relative}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sec-k{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi);margin:0 0 4px}
-h2{margin:0;font:900 clamp(28px,5vw,42px)/.95 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
-.sec-sub{margin:6px 0 0;color:#bfb4ba;font-size:14px;max-width:66ch}
+h2{margin:0;font:900 clamp(28px,5vw,42px)/.95 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:#f3fbff}
+.sec-sub{margin:6px 0 0;color:#c7ceda;font-size:14px;max-width:66ch}
 
-/* Screenshot viewer */
+/* Screenshot viewer framed with real found masking tape corners */
 .room-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .room-tab{
   min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);
   font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
 }
 .room-tab[aria-selected="true"]{
-  background:rgba(227,24,55,.18);border-color:var(--red);color:var(--bone);
+  background:rgba(227,24,55,.22);border-color:var(--red);color:#fff;
+  box-shadow:0 0 14px rgba(227,24,55,.28);
 }
 .stage{
   position:relative;background:#040306;border:1px solid var(--line);
-  overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);
+  box-shadow:0 24px 60px rgba(0,0,0,.72);
 }
-.stage img{width:100%;height:auto;cursor:zoom-in}
+.stage-tape{
+  position:absolute;width:110px;top:-14px;z-index:5;pointer-events:none;opacity:.86;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.7));
+}
+.stage-tape.l{left:-16px;transform:rotate(-24deg)}
+.stage-tape.r{right:-16px;transform:rotate(22deg)}
+.stage img.shot{width:100%;height:auto;cursor:zoom-in}
 .stage-bar{
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
   padding:11px 14px;background:var(--panel);border-top:1px solid var(--line);
-  font:500 12.5px/1.4 var(--f-mono);color:#cfc5ca;
+  font:500 12.5px/1.4 var(--f-mono);color:#d7e0ea;
 }
 .stage-bar b{color:var(--cyan)}
 
-/* Infographic 1: Signal Flow Architecture SVG */
-.diagram-box{
-  background:var(--panel);border:1px solid var(--line);padding:18px;
-  overflow-x:auto;
+/* Photoshop-rendered Infographic Plates */
+.art-plate{
+  position:relative;background:#06040a;border:1px solid var(--line);
+  box-shadow:0 22px 60px rgba(0,0,0,.72);overflow:hidden;
 }
-.diagram-box svg{width:100%;min-width:740px;height:auto;display:block}
-.diagram-note{
-  margin:12px 0 0;font:500 12px/1.5 var(--f-mono);color:var(--mute);
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+.art-plate img{width:100%;height:auto;cursor:zoom-in}
+.art-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 14px;background:var(--panel);border-top:1px solid var(--line);
+  font:500 12px/1.4 var(--f-mono);color:var(--mute);
 }
-
-/* Infographic 2: Master Ruler LUFS visual chart */
-.lufs-board{
-  background:var(--panel);border:1px solid var(--line);padding:18px;
-  display:grid;gap:14px;
-}
-.lufs-scale{
-  display:flex;justify-content:space-between;font:600 10.5px/1 var(--f-mono);
-  color:var(--mute);padding:0 2px 6px;border-bottom:1px solid var(--line);
-}
-.lufs-row{display:grid;grid-template-columns:200px 1fr 190px;gap:14px;align-items:center}
-.lufs-name strong{display:block;font:900 20px/1 var(--f-disp);letter-spacing:.05em;text-transform:uppercase}
-.lufs-name span{font:500 11.5px/1.3 var(--f-mono);color:var(--mute)}
-.lufs-track{
-  position:relative;height:28px;background:#07050a;border:1px solid rgba(255,255,255,.14);
-}
-.lufs-zone{
-  position:absolute;top:2px;bottom:2px;background:rgba(62,232,152,.22);
-  border-left:2px solid var(--green);border-right:2px solid var(--green);
-}
-.lufs-pin{
-  position:absolute;top:-3px;bottom:-3px;width:4px;background:var(--red-hi);
-  box-shadow:0 0 10px var(--red-hi);
-}
-.lufs-pin-lbl{
-  position:absolute;top:5px;font:700 11px/1 var(--f-mono);color:#fff;white-space:nowrap;
-}
-.lufs-chain{font:500 12px/1.35 var(--f-mono);color:#cfc5ca;text-align:right}
+.art-bar strong{color:var(--cyan)}
 
 /* Interactive Playbook / Field Manual */
 .wf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -231,7 +250,7 @@ h2{margin:0;font:900 clamp(28px,5vw,42px)/.95 var(--f-disp);letter-spacing:.04em
   min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);
   font:700 11.5px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
 }
-.wf-tab[aria-selected="true"]{background:rgba(114,230,255,.12);border-color:var(--cyan);color:var(--bone)}
+.wf-tab[aria-selected="true"]{background:rgba(114,230,255,.14);border-color:var(--cyan);color:#fff}
 .wf-panel{display:none}
 .wf-panel.active{display:block}
 .wf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -240,20 +259,27 @@ h2{margin:0;font:900 clamp(28px,5vw,42px)/.95 var(--f-disp);letter-spacing:.04em
 }
 .wf-num{font:700 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--cyan);margin-bottom:6px}
 .wf-step h3{margin:0 0 6px;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
-.wf-step p{margin:0;font-size:13.5px;line-height:1.54;color:#cbc1c6}
+.wf-step p{margin:0;font-size:13.5px;line-height:1.54;color:#d0cbd4}
+
+.prop-badge-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;
+  padding:10px 14px;background:rgba(12,9,18,.78);border:1px dashed rgba(190,240,255,.22);
+}
+.prop-badge-row img{height:44px;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.75))}
+.prop-badge-row span{font:500 12.5px/1.4 var(--f-mono);color:#c8d3e0}
 
 /* Shortcuts & Controls */
 .kbd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.kbd-card{background:var(--panel);border:1px solid var(--line);padding:16px}
+.kbd-card{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative}
 .kbd-card h3{
   margin:0 0 10px;font:900 20px/1 var(--f-disp);letter-spacing:.05em;text-transform:uppercase;
   color:var(--red-hi);
 }
 .kbd-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.kbd-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#d2c8cd}
+.kbd-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#d5d0dc}
 kbd{
-  display:inline-block;padding:3px 7px;background:#19131f;border:1px solid rgba(255,255,255,.22);
-  border-bottom-width:2px;font:700 11px/1.1 var(--f-mono);color:var(--bone);white-space:nowrap;
+  display:inline-block;padding:3px 7px;background:#191522;border:1px solid rgba(190,240,255,.28);
+  border-bottom-width:2px;font:700 11px/1.1 var(--f-mono);color:#f3fbff;white-space:nowrap;
 }
 
 /* Install & Gatekeeper */
@@ -265,22 +291,22 @@ kbd{
 }
 .step-n{
   width:34px;height:34px;display:grid;place-items:center;
-  background:rgba(227,24,55,.18);border:1px solid var(--red);
+  background:rgba(227,24,55,.2);border:1px solid var(--red);
   font:900 18px/1 var(--f-disp);color:#fff;
 }
-.steps h3{margin:0 0 4px;font:700 14px/1.3 var(--f-ui);color:var(--bone)}
-.steps p{margin:0;font-size:13.5px;color:#c8bec3}
+.steps h3{margin:0 0 4px;font:700 14px/1.3 var(--f-ui);color:#f3fbff}
+.steps p{margin:0;font-size:13.5px;color:#ccc6d2}
 
-.cmd-box{background:#050408;border:1px solid rgba(114,230,255,.32);padding:14px}
+.cmd-box{background:rgba(7,6,12,.94);border:1px solid rgba(114,230,255,.35);padding:14px}
 .cmd-label{
   font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--cyan);margin-bottom:8px;
 }
 .cmd-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:#0c0a12;border:1px solid var(--line);padding:10px 12px;margin-bottom:12px;
+  background:#0d0b15;border:1px solid var(--line);padding:10px 12px;margin-bottom:12px;
 }
-.cmd-row code{font:600 12px/1.4 var(--f-mono);color:var(--bone);word-break:break-all}
+.cmd-row code{font:600 12px/1.4 var(--f-mono);color:#f3fbff;word-break:break-all}
 .btn-copy{
   flex:0 0 auto;min-height:36px;padding:6px 11px;background:var(--panel-2);
   border:1px solid var(--line);font:700 11px/1 var(--f-mono);letter-spacing:.08em;
@@ -292,8 +318,8 @@ kbd{
 /* Troubleshooting / FAQ */
 .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .faq{background:var(--panel);border:1px solid var(--line);padding:16px}
-.faq h3{margin:0 0 6px;font:700 14.5px/1.3 var(--f-ui);color:var(--bone)}
-.faq p{margin:0;font-size:13.5px;line-height:1.54;color:#c8bec3}
+.faq h3{margin:0 0 6px;font:700 14.5px/1.3 var(--f-ui);color:#f3fbff}
+.faq p{margin:0;font-size:13.5px;line-height:1.54;color:#ccc6d2}
 .faq .tag-warn{color:var(--amber);font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:block}
 
 /* Feedback section */
@@ -301,24 +327,25 @@ kbd{
 .fb-form{background:var(--panel);border:1px solid var(--line-red);padding:18px;display:grid;gap:12px}
 .fb-types{display:flex;flex-wrap:wrap;gap:8px}
 .fb-type{
-  min-height:40px;padding:7px 12px;background:#09060d;border:1px solid var(--line);
+  min-height:40px;padding:7px 12px;background:#0a0810;border:1px solid var(--line);
   font:700 11.5px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
 }
-.fb-type[aria-pressed="true"]{background:rgba(227,24,55,.22);border-color:var(--red);color:#fff}
+.fb-type[aria-pressed="true"]{background:rgba(227,24,55,.24);border-color:var(--red);color:#fff}
 .fb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fb-field{display:grid;gap:5px}
 .fb-field label{font:700 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
 .fb-field input,.fb-field select,.fb-field textarea{
-  width:100%;padding:10px 11px;background:#07050a;border:1px solid rgba(255,255,255,.18);
-  color:var(--bone);font:14px/1.4 var(--f-ui);
+  width:100%;padding:10px 11px;background:#09070f;border:1px solid rgba(190,240,255,.28);
+  color:#f3fbff;font:14px/1.4 var(--f-ui);
 }
 .fb-field textarea{min-height:110px;resize:vertical}
 .fb-field input:focus,.fb-field select:focus,.fb-field textarea:focus{outline:none;border-color:var(--cyan)}
 .fb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .fb-status{font:600 12px/1.4 var(--f-mono);color:var(--green);min-height:18px}
 .fb-side{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:12px}
-.fb-side h3{margin:0;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:var(--bone)}
-.fb-side p{margin:0;font-size:13.5px;line-height:1.54;color:#cbc1c6}
+.fb-side h3{margin:0;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:#f3fbff}
+.fb-side p{margin:0;font-size:13.5px;line-height:1.54;color:#d0cbd4}
+.fb-sticker{width:140px;margin-top:4px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.78));transform:rotate(-2deg)}
 
 /* Footer */
 footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
@@ -326,14 +353,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 .foot-links{display:flex;flex-wrap:wrap;gap:16px}
 .foot-links a{
   display:inline-flex;align-items:center;min-height:44px;text-decoration:none;
-  font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bone);
+  font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#f3fbff;
 }
 .foot-links a:hover{color:var(--red-hi)}
 
 /* Lightbox (z > 9000 for street-skin safety) */
 .lb{
   position:fixed;inset:0;z-index:9100;display:none;align-items:center;justify-content:center;
-  background:rgba(4,3,6,.94);padding:16px;
+  background:rgba(4,3,8,.95);padding:16px;
 }
 .lb.open{display:flex}
 .lb img{max-width:96vw;max-height:90vh;border:1px solid var(--line-red)}
@@ -346,14 +373,13 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 @media (max-width:920px){
   .hero-grid,.install-grid,.faq-grid,.fb-grid{grid-template-columns:1fr}
   .wf-grid,.kbd-grid{grid-template-columns:repeat(2,1fr)}
-  .lufs-row{grid-template-columns:1fr;gap:6px}
-  .lufs-chain{text-align:left}
   .top-nav{display:none}
+  .spec-vinyl{top:-14px;right:8px;width:54px}
 }
 @media (max-width:600px){
   .wf-grid,.kbd-grid,.fb-row{grid-template-columns:1fr}
   .btn-dl,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
-  .status-pill{display:none}
+  .status-pill,.stage-tape{display:none}
   .spec-list li{flex-direction:column;gap:2px}
   .spec-list strong{text-align:left}
   .cmd-row{flex-direction:column;align-items:stretch}
@@ -362,6 +388,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
+<div class="fe-sky" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -369,8 +396,8 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     <nav class="top-nav" aria-label="Page sections">
       <a href="#rooms">ROOMS</a>
       <a href="#architecture">HOW IT WORKS</a>
+      <a href="#mastering">MASTERING</a>
       <a href="#playbook">MANUAL</a>
-      <a href="#shortcuts">KEYS</a>
       <a href="#install">INSTALL</a>
       <a href="#feedback">FEEDBACK</a>
     </nav>
@@ -379,11 +406,20 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 </header>
 
 <main class="wrap">
+  <!-- PHOTOSHOP-FINISHED FOUND-ASSET HERO COLLAGE -->
+  <div class="hero-art-wrap">
+    <div class="hero-plate-frame">
+      <img class="zoomable" src="art/hero-plate.jpg" width="1600" height="900" alt="ALTAR Beta found-asset studio collage showing live ALTAR Arrange timeline inside a dark glass Windows Media Player window, oxblood vinyl, red cassette, silver scissors, and No Internet popup.">
+      <span class="plate-zoom-tag">CLICK PLATE TO ZOOM</span>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD & MANIFEST DECK -->
   <section class="hero">
     <div class="hero-grid">
       <div>
         <div class="brand-row">
-          <img class="app-icon" src="icon.png" width="76" height="76" alt="ALTAR app icon">
+          <img class="app-icon" src="icon.png" width="64" height="64" alt="ALTAR app icon">
           <div>
             <p class="kicker">VAMPPSYCH // MACOS STUDIO BETA</p>
             <h1>ALTAR</h1>
@@ -397,7 +433,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
             DOWNLOAD ALTAR BETA (.DMG · 134 MB)
           </a>
           <a class="btn-sec" href="#install">INSTALL &amp; GATEKEEPER</a>
-          <a class="btn-sec" href="#playbook">READ THE MANUAL</a>
+          <a class="btn-sec" href="#playbook">FIELD MANUAL</a>
         </div>
         <div class="meta-strip">
           <span class="chip"><strong>MACOS 14+</strong> APPLE SILICON (M1+)</span>
@@ -408,6 +444,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       </div>
 
       <aside class="spec-card" aria-label="Release specs">
+        <img class="spec-vinyl" src="props/vinyl-altar.webp" width="66" height="66" alt="" aria-hidden="true">
         <div class="spec-head">
           <span>RELEASE MANIFEST</span>
           <span>2026-12-03</span>
@@ -426,7 +463,9 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     </div>
   </section>
 
-  <!-- LIVE SCREENSHOTS -->
+  <div class="wire-div" aria-hidden="true"></div>
+
+  <!-- LIVE SCREENSHOTS TAPED DOWN -->
   <section class="sec" id="rooms" aria-label="Live app screenshots">
     <div class="sec-head">
       <div>
@@ -443,7 +482,9 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     </div>
 
     <div class="stage">
-      <img id="stageImg" src="shots/arrange.jpg" width="1440" height="900" alt="ALTAR Room 01 Arrange timeline showing 3-band colored waveforms, sections, FX lane, and Media Vault kits.">
+      <img class="stage-tape l" src="props/masking-tape.webp" alt="" aria-hidden="true">
+      <img class="stage-tape r" src="props/masking-tape.webp" alt="" aria-hidden="true">
+      <img class="shot zoomable" id="stageImg" src="shots/arrange.jpg" width="1440" height="900" alt="ALTAR Room 01 Arrange timeline showing 3-band colored waveforms, sections, FX lane, and Media Vault kits.">
       <div class="stage-bar">
         <span id="stageCap"><b>01 ARRANGE:</b> DaVinci-style timeline with 3-band waveforms, blade cuts, drag-and-drop Media Vault, and recorded FX lanes.</span>
         <span>CLICK IMAGE TO ZOOM</span>
@@ -451,180 +492,47 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     </div>
   </section>
 
-  <!-- INFOGRAPHIC 1: HOW ALTAR WORKS (SIGNAL FLOW) -->
+  <div class="wire-div" aria-hidden="true"></div>
+
+  <!-- INFOGRAPHIC 1: PHOTOSHOP-RENDERED SIGNAL FLOW PLATE -->
   <section class="sec" id="architecture" aria-label="How ALTAR works infographic">
     <div class="sec-head">
       <div>
         <p class="sec-k">INFOGRAPHIC 01 // STUDIO SIGNAL FLOW</p>
         <h2>HOW EVERYTHING CONNECTS</h2>
-        <p class="sec-sub">No hidden cloud servers. Swift handles real-time audio, AU plugins, live booth monitoring, and 4-deck DJ playback on CoreAudio. The bundled Python engine handles DSP, stem splitting, mastering, and project saves on 127.0.0.1.</p>
+        <p class="sec-sub">Real hardware collage rendered in Photoshop: Swift drives real-time CoreAudio playback, AU plugins, live booth monitoring, and 4-deck DJ decks while bundled Python 3.12 handles DSP, stem splits, mastering, and saves locally on 127.0.0.1.</p>
       </div>
     </div>
 
-    <div class="diagram-box">
-      <svg viewBox="0 0 1040 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALTAR 6-room signal flow diagram from input to master export">
-        <defs>
-          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0,1 L9,5 L0,9 z" fill="#e31837"/>
-          </marker>
-          <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0,1 L9,5 L0,9 z" fill="#72e6ff"/>
-          </marker>
-          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0,1 L9,5 L0,9 z" fill="#3ee898"/>
-          </marker>
-        </defs>
-
-        <!-- Background grid lines -->
-        <rect x="0" y="0" width="1040" height="310" fill="#09060c"/>
-        <line x1="0" y1="155" x2="1040" y2="155" stroke="rgba(255,255,255,.05)" stroke-dasharray="4 6"/>
-
-        <!-- STAGE 1: SOURCES -->
-        <rect x="16" y="22" width="196" height="114" fill="#120c16" stroke="#72e6ff" stroke-width="1.5"/>
-        <text x="28" y="42" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">01 // CREATE &amp; CAPTURE</text>
-        <text x="28" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">BEAT LAB &amp; BOOTH</text>
-        <text x="28" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Vibe / Reference Beat</text>
-        <text x="28" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 16-Pad Chop + Resample</text>
-        <text x="28" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Live Auto-Tune / DI Mic</text>
-
-        <!-- STAGE 2: ARRANGE -->
-        <rect x="256" y="22" width="204" height="114" fill="#120c16" stroke="#e31837" stroke-width="1.5"/>
-        <text x="268" y="42" fill="#ff2a4b" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">02 // TIMELINE NLE</text>
-        <text x="268" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">ARRANGE &amp; RACK</text>
-        <text x="268" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Drag Loops + Blade Cut</text>
-        <text x="268" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Vox 1 + Vox 2 + DI Tracks</text>
-        <text x="268" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 3/4, 6/8, Free-Time Grid</text>
-
-        <!-- STAGE 3: MIXER -->
-        <rect x="504" y="22" width="214" height="114" fill="#120c16" stroke="#e31837" stroke-width="1.5"/>
-        <text x="516" y="42" fill="#ff2a4b" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">03 // CONSOLE + AU HOST</text>
-        <text x="516" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">MIXER + THE EYE</text>
-        <text x="516" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Real macOS AUv2/AUv3</text>
-        <text x="516" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 4 LUFS Master Rulers</text>
-        <text x="516" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- BS.1770 Audit (No FFmpeg)</text>
-
-        <!-- STAGE 4: DELIVERY -->
-        <rect x="762" y="22" width="262" height="114" fill="#101815" stroke="#3ee898" stroke-width="1.5"/>
-        <text x="774" y="42" fill="#3ee898" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">04 // RELEASE &amp; HANDOFF</text>
-        <text x="774" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">EXPORT &amp; COLLAB</text>
-        <text x="774" y="84" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- Master WAV + Phone .M4A</text>
-        <text x="774" y="100" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- CDJ AIFF (BPM - Key - Title)</text>
-        <text x="774" y="116" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- 1-File .altar Bundle + Stems</text>
-
-        <!-- Main top arrows -->
-        <line x1="212" y1="79" x2="252" y2="79" stroke="#e31837" stroke-width="2" marker-end="url(#arrRed)"/>
-        <line x1="460" y1="79" x2="500" y2="79" stroke="#e31837" stroke-width="2" marker-end="url(#arrRed)"/>
-        <line x1="718" y1="79" x2="758" y2="79" stroke="#3ee898" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-        <!-- LOWER ROW: PARALLEL PERFORMANCE & COMPANION -->
-        <!-- 4-DECK DJ -->
-        <rect x="16" y="178" width="320" height="108" fill="#120c16" stroke="rgba(114,230,255,.55)" stroke-width="1.5"/>
-        <text x="28" y="198" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">LIVE PERFORMANCE // ROOM 05</text>
-        <text x="28" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">4-DECK SYNCED DJ + SNARE GUN XY</text>
-        <text x="28" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 4 Independent Decks, Camelot Keys, EQ Kills</text>
-        <text x="28" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Bootleg Acapella Flip + Live Stereo Set Rec</text>
-        <text x="28" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Direct CoreAudio engine inside ALTAR.app</text>
-
-        <!-- COREAUDIO / PYTHON SPLIT -->
-        <rect x="366" y="178" width="318" height="108" fill="#0d0a12" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
-        <text x="378" y="198" fill="#f7b955" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">UNDER THE HOOD // 100% LOCAL</text>
-        <text x="378" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">SWIFT AUDIO + BUNDLED PYTHON</text>
-        <text x="378" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Swift AVAudioEngine: playback, mic, AU, DJ</text>
-        <text x="378" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Python 3.12 + NumPy: 97 local API routes</text>
-        <text x="378" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Zero telemetry, zero outbound sockets</text>
-
-        <!-- WIRELESS MOBILE COMPANION -->
-        <rect x="714" y="178" width="310" height="108" fill="#120c16" stroke="rgba(114,230,255,.55)" stroke-width="1.5"/>
-        <text x="726" y="198" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">OPT-IN WI-FI REMOTE // QR PAIRING</text>
-        <text x="726" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">iPHONE &amp; iPAD COMPANION</text>
-        <text x="726" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Off by default; 10-char token per session</text>
-        <text x="726" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Remote Vocal Booth, Lyrics, 16 Pads, XY FX</text>
-        <text x="726" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Runs in Safari over your studio Wi-Fi</text>
-
-        <!-- Connector lines from lower row into engine -->
-        <line x1="176" y1="178" x2="176" y2="140" stroke="#72e6ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrCyan)"/>
-        <line x1="868" y1="178" x2="611" y2="140" stroke="#72e6ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrCyan)"/>
-      </svg>
-      <div class="diagram-note">
-        <span>TIP: Resample-to-Pad loops your current Room 04 mix + FX straight back into Room 02's 16 MPC pads in one click.</span>
-        <span>SCROLL RIGHT ON PHONE TO INSPECT FULL DIAGRAM</span>
+    <div class="art-plate">
+      <img class="zoomable" src="art/infographic-signal-flow.jpg" width="1600" height="920" alt="ALTAR 6-room Studio Signal Flow infographic showing Beat Lab and Booth to Arrange Timeline to Console Mixer and THE EYE to Export, plus 4-Deck DJ, Dual Engine, and iPhone Companion.">
+      <div class="art-bar">
+        <span><strong>TAP OR CLICK TO ZOOM FULL SIZE</strong> · 1-Click Resample loops your Mixer + FX straight back onto Room 02's 16 MPC pads.</span>
+        <span>LAYERED IN PHOTOSHOP 2027</span>
       </div>
     </div>
   </section>
 
-  <!-- INFOGRAPHIC 2: MASTER RULER & LUFS TARGET CHART -->
+  <!-- INFOGRAPHIC 2: PHOTOSHOP-RENDERED LUFS MASTER RULER PLATE -->
   <section class="sec" id="mastering" aria-label="Master Ruler LUFS chart">
     <div class="sec-head">
       <div>
         <p class="sec-k">INFOGRAPHIC 02 // ROOM 04 MASTER RULER &amp; THE EYE</p>
         <h2>PICK YOUR LOUDNESS TARGET</h2>
-        <p class="sec-sub">Different genres break if you force them through one limiter. Pick the ruler that matches where the track is going, and THE EYE audits your bounce against that exact window.</p>
+        <p class="sec-sub">Different genres break if you force them through one limiter. Pick the ruler that matches where the track is going, and THE EYE audits your bounce against that exact green window with built-in BS.1770 metering (no FFmpeg required).</p>
       </div>
     </div>
 
-    <div class="lufs-board">
-      <div class="lufs-scale">
-        <span>-20 LUFS (QUIET)</span>
-        <span>-14 LUFS (STREAMING)</span>
-        <span>-11 LUFS (TAPE)</span>
-        <span>-8 LUFS (CLUB)</span>
-        <span>-5.5 LUFS (RAVE)</span>
-        <span>0 dBFS</span>
-      </div>
-
-      <div class="lufs-row">
-        <div class="lufs-name">
-          <strong>STREAMING (-14)</strong>
-          <span>Spotify · Apple Music · Clean</span>
-        </div>
-        <div class="lufs-track">
-          <div class="lufs-zone" style="left:10%;width:40%"></div>
-          <div class="lufs-pin" style="left:30%"></div>
-          <span class="lufs-pin-lbl" style="left:33%">-14.0 LUFS · -1.0 dBTP</span>
-        </div>
-        <div class="lufs-chain">Clean limiter · open dynamics</div>
-      </div>
-
-      <div class="lufs-row">
-        <div class="lufs-name">
-          <strong>TAPE / INDIE (-11)</strong>
-          <span>Live Band · Emo · Bedroom</span>
-        </div>
-        <div class="lufs-track">
-          <div class="lufs-zone" style="left:35%;width:22.5%"></div>
-          <div class="lufs-pin" style="left:45%"></div>
-          <span class="lufs-pin-lbl" style="left:48%">-11.0 LUFS · -1.0 dBTP</span>
-        </div>
-        <div class="lufs-chain">Soft tape sat · 12 kHz roll-off</div>
-      </div>
-
-      <div class="lufs-row">
-        <div class="lufs-name">
-          <strong>CLUB / DJ (-8)</strong>
-          <span>House · Techno · SoundCloud</span>
-        </div>
-        <div class="lufs-track">
-          <div class="lufs-zone" style="left:50%;width:17.5%"></div>
-          <div class="lufs-pin" style="left:60%"></div>
-          <span class="lufs-pin-lbl" style="left:63%">-8.0 LUFS · -0.5 dBTP</span>
-        </div>
-        <div class="lufs-chain">Split-band clip · Mono Sub &lt;120Hz</div>
-      </div>
-
-      <div class="lufs-row">
-        <div class="lufs-name">
-          <strong>RAVE WALL (-5.5)</strong>
-          <span>Hard Techno · Rage · Hyperpop</span>
-        </div>
-        <div class="lufs-track">
-          <div class="lufs-zone" style="left:62.5%;width:20%"></div>
-          <div class="lufs-pin" style="left:72.5%"></div>
-          <span class="lufs-pin-lbl" style="left:38%">-5.5 LUFS · -0.3 dBTP &rarr;</span>
-        </div>
-        <div class="lufs-chain">3-band soft clipper · DC-trimmed</div>
+    <div class="art-plate">
+      <img class="zoomable" src="art/infographic-master-ruler.jpg" width="1600" height="760" alt="ALTAR Master Ruler LUFS comparison chart over an analog reel-to-reel VU tape deck: Streaming -14 LUFS, Tape Indie -11 LUFS, Club DJ -8 LUFS with Mono Sub under 120Hz, and Rave Wall -5.5 LUFS.">
+      <div class="art-bar">
+        <span><strong>GREEN WINDOW = THE EYE PASS ZONE</strong> · Zero false OVER_LOUD flags on loud underground club or rave masters.</span>
+        <span>CLICK TO ZOOM</span>
       </div>
     </div>
   </section>
+
+  <div class="wire-div" aria-hidden="true"></div>
 
   <!-- INTERACTIVE FIELD MANUAL -->
   <section class="sec" id="playbook" aria-label="Step-by-step field manual">
@@ -669,7 +577,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         <article class="wf-step">
           <div class="wf-num">STEP 01</div>
           <h3>PLUG WIRED HEADPHONES</h3>
-          <p>Open <strong>03 VOCAL BOOTH</strong>. Wired headphones or a USB interface unlock live &lt;8 ms monitoring. On Bluetooth or MacBook speakers, ALTAR automatically enters dry-safe mode so you never get feedback squeals.</p>
+          <p>Open <strong>03 VOCAL BOOTH</strong>. Wired headphones or a USB interface unlock live monitoring. On Bluetooth or MacBook speakers, ALTAR automatically enters dry-safe mode so you never get feedback squeals.</p>
         </article>
         <article class="wf-step">
           <div class="wf-num">STEP 02</div>
@@ -743,6 +651,13 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         </article>
       </div>
     </div>
+
+    <div class="prop-badge-row">
+      <img src="props/cassette-red.webp" alt="" aria-hidden="true">
+      <img src="props/scissors.webp" alt="" aria-hidden="true">
+      <img src="props/no-internet.webp" alt="" aria-hidden="true">
+      <span>EVERY KIT SOUND IN ALTAR IS ORIGINAL SYNTHESIS FROM OUR LAB. ZERO SUBSCRIPTIONS, ZERO INTERNET REQUIRED, ZERO CLOUD LOCK-IN.</span>
+    </div>
   </section>
 
   <!-- KEYBOARD SHORTCUTS -->
@@ -791,6 +706,8 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     </div>
   </section>
 
+  <div class="wire-div" aria-hidden="true"></div>
+
   <!-- INSTALL & GATEKEEPER -->
   <section class="sec" id="install" aria-label="Install instructions">
     <div class="sec-head">
@@ -838,7 +755,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         </div>
 
         <p class="sha-note">
-          Found a bug or want a feature? Open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and send the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>. The zip never contains your audio or takes.
+          Found a bug or want a feature? Use the form below, or open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and send the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>.
         </p>
       </div>
     </div>
@@ -849,7 +766,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     <div class="sec-head">
       <div>
         <p class="sec-k">NO SURPRISES</p>
-        <h2>QUICK TROUBLESHOOTING &amp; BETA LIMITS</h2>
+        <h2>AUDIO ROUTING &amp; BETA LIMITS</h2>
       </div>
     </div>
     <div class="faq-grid">
@@ -861,7 +778,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       <article class="faq">
         <span class="tag-warn">AUDIO MONITOR</span>
         <h3>Why does it say "Bluetooth / low-rate audio detected: dry-safe mode"?</h3>
-        <p>Bluetooth headphones and built-in MacBook speakers cause feedback loops or high latency on live mic monitoring. Plug in wired headphones or a USB audio interface to unlock live &lt;8 ms Auto-Tune and DI monitoring.</p>
+        <p>Bluetooth headphones and built-in MacBook speakers cause feedback loops or high latency on live mic monitoring. Plug in wired headphones or a USB audio interface to unlock live Auto-Tune and DI monitoring.</p>
       </article>
       <article class="faq">
         <span class="tag-warn">PRIVACY &amp; STORAGE</span>
@@ -869,17 +786,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         <p>Every project, take, and custom preset saves locally in <code>~/Library/Application Support/ALTAR</code>. Replacing or deleting <code>ALTAR.app</code> never deletes your music. Nothing ever leaves your Mac.</p>
       </article>
       <article class="faq">
-        <span class="tag-warn">WI-FI COMPANION</span>
-        <h3>macOS asked about incoming network connections when I tapped MOBILE.</h3>
-        <p>Normal. Companion Mode opens a local port on your studio Wi-Fi only while toggled ON so your iPhone or iPad can pair via QR code. Turn it off anytime to close the LAN listener completely.</p>
-      </article>
-      <article class="faq">
         <span class="tag-warn">KNOWN BETA LIMITS</span>
         <h3>What is still in progress?</h3>
-        <p>Apple Silicon Macs only (no Intel/Windows yet). Bootleg acapella separation uses a fast local DSP splitter (centre-panned 808s can bleed slightly on dense mixes). Standalone native iOS app is planned for Phase 3.</p>
+        <p>Apple Silicon Macs on macOS 14+ only (no Intel/Windows yet). Bootleg acapella separation uses a fast local DSP splitter (centre-panned 808s can bleed slightly on dense mixes). Standalone native iOS app is planned for Phase 3.</p>
       </article>
     </div>
   </section>
+
+  <div class="wire-div" aria-hidden="true"></div>
 
   <!-- USER FEEDBACK & FEATURE REQUESTS -->
   <section class="sec" id="feedback" aria-label="Beta feedback and feature requests">
@@ -954,6 +868,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         <p>Want to send full logs without typing? Inside ALTAR, open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong>.</p>
         <p>It saves a small zip onto your Desktop with your ratings, notes, app log, and audio device info. It <strong>never</strong> includes your audio, stems, or vocal takes.</p>
         <p>Email the zip to <a href="mailto:offtheprintcollective@gmail.com?subject=ALTAR%20Beta%20Feedback%20Zip"><code>offtheprintcollective@gmail.com</code></a> or drop it in a DM to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener"><code>@vamppsych</code></a>.</p>
+        <img class="fb-sticker" src="props/no-internet.webp" alt="" aria-hidden="true">
       </aside>
     </div>
   </section>
@@ -966,12 +881,13 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       <a href="../">HOME</a>
       <a href="../portfolio/">PORTFOLIO</a>
       <a href="../font/">FREE FONT</a>
+      <a href="SOURCES.txt">ASSET CREDITS</a>
       <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.2-beta" target="_blank" rel="noopener">RELEASE NOTES</a>
     </nav>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot zoom">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image zoom">
   <button class="lb-x" id="lbX" type="button" aria-label="Close">&times;</button>
   <img id="lbImg" src="" alt="">
 </div>
@@ -1028,10 +944,12 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
   const lb = document.getElementById('lb');
   const lbImg = document.getElementById('lbImg');
   const closeLb = () => lb.classList.remove('open');
-  img.addEventListener('click', () => {
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lb.classList.add('open');
+  document.querySelectorAll('.zoomable').forEach((el) => {
+    el.addEventListener('click', () => {
+      lbImg.src = el.src;
+      lbImg.alt = el.alt || '';
+      lb.classList.add('open');
+    });
   });
   document.getElementById('lbX').addEventListener('click', closeLb);
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
@@ -1067,7 +985,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     const subject = `[ALTAR Beta v0.2] ${fbType}: ${room}`;
     const body = [
       `Type: ${fbType}`,
-      `Build: ALTAR Beta v0.2 (macOS Apple Silicon)`,
+      `Build: ALTAR Beta v0.2 (macOS 14+ Apple Silicon)`,
       `Mac: ${chip}`,
       `Room: ${room}`,
       `From: ${handle}`,

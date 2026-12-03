@@ -1,0 +1,27 @@
+ALTAR /altar/ Page Found-Asset Sources & Credits (2026-12-03)
+All plates assembled in code as full-canvas RGBA stacks, rendered as layered PSDs in Adobe Photoshop 2027, and scrubbed via meta_clean.py.
+Zero new AI-generated art was used for this page; app screenshots are real captures from ALTAR.app.
+
+=== WIKIMEDIA COMMONS (CC0 / PUBLIC DOMAIN / CC BY) ===
+- metal_tex_0.jpg: File:Clementine - Clementine Dark-Brushed-Metal-metal-texture.jpg | License: Public domain | https://commons.wikimedia.org/wiki/File:Clementine_-_Clementine_Dark-Brushed-Metal-metal-texture.jpg
+- synth_rack_0.jpg: File:IPEM studio synthesizer (ca.1960-1980) - MIM Brussels (2015-05-30 07.36.09 by chibicode).jpg | License: CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:IPEM_studio_synthesizer_(ca.1960-1980)_-_MIM_Brussels_(2015-05-30_07.36.09_by_chibicode).jpg
+- vu_meter_0.jpg: File:2017 Magnetofon szpulowy Aria M 2408 SD.jpg | License: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2017_Magnetofon_szpulowy_Aria_M_2408_SD.jpg
+- vu_meter_1.jpg: File:Amplificatore Augusta Audio Control Center 340 con lettore cassette CD 8010 fine anni '70.jpg | License: CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Amplificatore_Augusta_Audio_Control_Center_340_con_lettore_cassette_CD_8010_fine_anni_%2770.jpg
+
+=== TUMBLR TRANSPARENT PNG FINDS ===
+- cd_png__f0be24d6.png (query: "cd png") | https://64.media.tumblr.com/f8a6a61d765bd03c5d672eb7878513e5/6ff5111a94472426-43/s2048x3072/53dfae58d6f88cf1a5a1240d4c9eff9b53dc7ab7.pnj
+- cd_png__5b695b41.png (query: "cd png") | https://64.media.tumblr.com/2aef9d07d926551c83e3eaf6a9373710/6ff5111a94472426-a5/s2048x3072/5a63629b37fcdca5748caa174f79e16d4102c761.pnj
+- cassette_tape_png__f6e3fddb.png (query: "cassette tape png") | https://64.media.tumblr.com/f45048290c7864685a6e7c5f5781aa77/6a35388f8171bef7-1c/s2048x3072/bf7e608764a55d279471a0177ec390667b3f1556.pnj
+- gothic_frame_png__5905df0e.png (query: "gothic frame png") | https://64.media.tumblr.com/0651c5c62ac51b41f2b12aecaa3835e3/10c34a4c8ff72fc9-11/s2048x3072/64b9e32d5a51755ce9db432de9cd76ccd59afee9.pnj
+- gothic_frame_png__8372327a.png (query: "gothic frame png") | https://64.media.tumblr.com/553ea34bab465903429fc10df15959cc/fff3f7a0cbd15afa-09/s2048x3072/33d9a3c93b76ac84308f996967ecec567ff319cc.pnj
+- gothic_frame_png__cd915a87.png (query: "gothic frame png") | https://64.media.tumblr.com/c6bf3ce6a54303a5cd8421135157c1c8/fff3f7a0cbd15afa-0c/s2048x3072/09f2d75b027396159b53296b1756cb5d27cf309c.pnj
+- masking_tape_png__4fb18343.png (query: "masking tape png") | https://64.media.tumblr.com/34c2067a5155978e4e7254481e8f29b3/3b3d24d863bfa392-ea/s2048x3072/d0e5b807ba08a6cb952fe1b08a3742d646ccba86.pnj
+- y2k_chrome_png__3c6784e8.png (query: "y2k chrome png") | https://64.media.tumblr.com/3238d47234dacdcd20d224b649e01a02/109d868d5d22113a-0b/s2048x3072/8c4fd063f5c2f7b5179ead74637f76220510f1f3.pnj
+- y2k_chrome_png__d8399146.png (query: "y2k chrome png") | https://64.media.tumblr.com/2648dc3c758b8f39c31dc08428cd74be/109d868d5d22113a-a2/s2048x3072/d9bcf30cac01ced1b92a907197dc5f34b9d900de.pnj
+- barbed_wire_png__67850de0.png (query: "barbed wire png") | https://64.media.tumblr.com/ba4aa09f68de7639d143746268651e18/8c9d2ad185c0a8ff-c5/s2048x3072/be8853f0c468f3c538233387ae8013b402737e64.pnj
+- vinyl_record_png__9f33e3b0.png (query: "vinyl record png") | https://64.media.tumblr.com/b5090d260d4d682fd4ca5bffbf068d7b/50fff2767e21fc33-0b/s2048x3072/a533f37b069a35356ebc3c1269027e99e962eebb.pnj
+
+=== 0FF THE PRINT OWN ASSETS ===
+- ../street/m/sky-night.webp (0FF THE PRINT pixel night sky)
+- icon.png (ALTAR.icns app icon)
+- shots/arrange.jpg, booth.jpg, mixer.jpg, djdeck.jpg (live macOS ALTAR.app captures)
