@@ -296,6 +296,30 @@ kbd{
 .faq p{margin:0;font-size:13.5px;line-height:1.54;color:#c8bec3}
 .faq .tag-warn{color:var(--amber);font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:block}
 
+/* Feedback section */
+.fb-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.fb-form{background:var(--panel);border:1px solid var(--line-red);padding:18px;display:grid;gap:12px}
+.fb-types{display:flex;flex-wrap:wrap;gap:8px}
+.fb-type{
+  min-height:40px;padding:7px 12px;background:#09060d;border:1px solid var(--line);
+  font:700 11.5px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+}
+.fb-type[aria-pressed="true"]{background:rgba(227,24,55,.22);border-color:var(--red);color:#fff}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb-field{display:grid;gap:5px}
+.fb-field label{font:700 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.fb-field input,.fb-field select,.fb-field textarea{
+  width:100%;padding:10px 11px;background:#07050a;border:1px solid rgba(255,255,255,.18);
+  color:var(--bone);font:14px/1.4 var(--f-ui);
+}
+.fb-field textarea{min-height:110px;resize:vertical}
+.fb-field input:focus,.fb-field select:focus,.fb-field textarea:focus{outline:none;border-color:var(--cyan)}
+.fb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fb-status{font:600 12px/1.4 var(--f-mono);color:var(--green);min-height:18px}
+.fb-side{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:12px}
+.fb-side h3{margin:0;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:var(--bone)}
+.fb-side p{margin:0;font-size:13.5px;line-height:1.54;color:#cbc1c6}
+
 /* Footer */
 footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
@@ -320,14 +344,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 }
 
 @media (max-width:920px){
-  .hero-grid,.install-grid,.faq-grid{grid-template-columns:1fr}
+  .hero-grid,.install-grid,.faq-grid,.fb-grid{grid-template-columns:1fr}
   .wf-grid,.kbd-grid{grid-template-columns:repeat(2,1fr)}
   .lufs-row{grid-template-columns:1fr;gap:6px}
   .lufs-chain{text-align:left}
   .top-nav{display:none}
 }
 @media (max-width:600px){
-  .wf-grid,.kbd-grid{grid-template-columns:1fr}
+  .wf-grid,.kbd-grid,.fb-row{grid-template-columns:1fr}
   .btn-dl,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
   .status-pill{display:none}
   .spec-list li{flex-direction:column;gap:2px}
@@ -348,6 +372,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       <a href="#playbook">MANUAL</a>
       <a href="#shortcuts">KEYS</a>
       <a href="#install">INSTALL</a>
+      <a href="#feedback">FEEDBACK</a>
     </nav>
     <span class="status-pill">BETA v0.2 · 161/161 VERIFIED</span>
   </div>
@@ -854,6 +879,83 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       </article>
     </div>
   </section>
+
+  <!-- USER FEEDBACK & FEATURE REQUESTS -->
+  <section class="sec" id="feedback" aria-label="Beta feedback and feature requests">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">HELP SHAPE BETA v0.3</p>
+        <h2>REPORT A BUG OR REQUEST A FEATURE</h2>
+        <p class="sec-sub">Hit a weird glitch, audio hiccup, or have an idea that would make ALTAR hit harder in your sessions? Fill this out and send it straight to the desk.</p>
+      </div>
+    </div>
+
+    <div class="fb-grid">
+      <form class="fb-form" id="fbForm" novalidate>
+        <div class="fb-field">
+          <label>WHAT ARE YOU SENDING?</label>
+          <div class="fb-types" role="group" aria-label="Feedback type">
+            <button class="fb-type" type="button" aria-pressed="true" data-fb-type="BUG / ISSUE">BUG / ISSUE</button>
+            <button class="fb-type" type="button" aria-pressed="false" data-fb-type="FEATURE REQUEST">FEATURE REQUEST</button>
+            <button class="fb-type" type="button" aria-pressed="false" data-fb-type="MIX / AUDIO FEEL">MIX / AUDIO FEEL</button>
+          </div>
+        </div>
+
+        <div class="fb-row">
+          <div class="fb-field">
+            <label for="fbChip">YOUR MAC</label>
+            <select id="fbChip">
+              <option value="Apple Silicon M1">Apple Silicon M1</option>
+              <option value="Apple Silicon M2">Apple Silicon M2</option>
+              <option value="Apple Silicon M3" selected>Apple Silicon M3</option>
+              <option value="Apple Silicon M4">Apple Silicon M4</option>
+              <option value="Other Mac">Other Mac</option>
+            </select>
+          </div>
+          <div class="fb-field">
+            <label for="fbRoom">ROOM / AREA</label>
+            <select id="fbRoom">
+              <option value="01 Arrange Timeline">01 Arrange Timeline</option>
+              <option value="02 Beat Lab / Chopper">02 Beat Lab / Chopper</option>
+              <option value="03 Vocal / DI Booth">03 Vocal / DI Booth</option>
+              <option value="04 Console Mixer / AU / THE EYE">04 Console Mixer / AU / THE EYE</option>
+              <option value="05 4-Deck DJ / Snare Gun">05 4-Deck DJ / Snare Gun</option>
+              <option value="06 Catacomb Rack">06 Catacomb Rack</option>
+              <option value="iPhone / iPad Companion">iPhone / iPad Companion</option>
+              <option value="Install / Gatekeeper">Install / Gatekeeper</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fb-field">
+          <label for="fbHandle">YOUR NAME OR IG HANDLE (OPTIONAL)</label>
+          <input id="fbHandle" type="text" placeholder="@yourhandle or name so we can follow up">
+        </div>
+
+        <div class="fb-field">
+          <label for="fbMsg">WHAT HAPPENED OR WHAT DO YOU WANT ADDED?</label>
+          <textarea id="fbMsg" placeholder="Example: When I load [AU plugin] on Room 04... or: Add a tap-tempo shortcut on the DJ Deck..."></textarea>
+        </div>
+
+        <div class="fb-actions">
+          <button class="btn-dl" type="button" id="fbEmailBtn" style="min-height:46px;font-size:15px;padding:10px 18px">SEND BY EMAIL</button>
+          <button class="btn-sec" type="button" id="fbCopyBtn" style="min-height:46px">COPY REPORT &amp; DM @VAMPPSYCH</button>
+          <button class="btn-sec" type="button" id="fbGhBtn" style="min-height:46px">OPEN GITHUB ISSUE</button>
+        </div>
+        <div class="fb-status" id="fbStatus" aria-live="polite"></div>
+      </form>
+
+      <aside class="fb-side">
+        <div>
+          <p class="sec-k">BUILT INTO THE APP</p>
+          <h3>1-CLICK FEEDBACK ZIP</h3>
+        </div>
+        <p>Want to send full logs without typing? Inside ALTAR, open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong>.</p>
+        <p>It saves a small zip onto your Desktop with your ratings, notes, app log, and audio device info. It <strong>never</strong> includes your audio, stems, or vocal takes.</p>
+        <p>Email the zip to <a href="mailto:offtheprintcollective@gmail.com?subject=ALTAR%20Beta%20Feedback%20Zip"><code>offtheprintcollective@gmail.com</code></a> or drop it in a DM to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener"><code>@vamppsych</code></a>.</p>
+      </aside>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
@@ -945,6 +1047,63 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         setTimeout(() => { btn.textContent = old; }, 1400);
       } catch (_) {}
     });
+  });
+
+  let fbType = 'BUG / ISSUE';
+  const fbBtns = document.querySelectorAll('.fb-type');
+  fbBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      fbType = b.dataset.fbType || 'BUG / ISSUE';
+      fbBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    });
+  });
+
+  function buildReport() {
+    const chip = (document.getElementById('fbChip') || {}).value || '';
+    const room = (document.getElementById('fbRoom') || {}).value || '';
+    const handle = ((document.getElementById('fbHandle') || {}).value || '').trim() || 'Anonymous';
+    const msg = ((document.getElementById('fbMsg') || {}).value || '').trim();
+    const subject = `[ALTAR Beta v0.2] ${fbType}: ${room}`;
+    const body = [
+      `Type: ${fbType}`,
+      `Build: ALTAR Beta v0.2 (macOS Apple Silicon)`,
+      `Mac: ${chip}`,
+      `Room: ${room}`,
+      `From: ${handle}`,
+      ``,
+      `Details:`,
+      msg || '(write details here)'
+    ].join('\n');
+    return { subject, body, msg };
+  }
+
+  const fbStatus = document.getElementById('fbStatus');
+  const setFbStatus = (t) => { if (fbStatus) fbStatus.textContent = t; };
+
+  const emailBtn = document.getElementById('fbEmailBtn');
+  if (emailBtn) emailBtn.addEventListener('click', () => {
+    const r = buildReport();
+    if (!r.msg) { setFbStatus('Add a quick note about the issue or idea first.'); return; }
+    window.location.href = `mailto:offtheprintcollective@gmail.com?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+    setFbStatus('Opened your mail app with the formatted report ready to send.');
+  });
+
+  const copyBtn = document.getElementById('fbCopyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    const r = buildReport();
+    if (!r.msg) { setFbStatus('Add a quick note about the issue or idea first.'); return; }
+    try { await navigator.clipboard.writeText(r.body); } catch (_) {}
+    setFbStatus('Copied to clipboard. Opening @vamppsych on Instagram so you can paste it.');
+    window.open('https://instagram.com/vamppsych', '_blank', 'noopener');
+  });
+
+  const ghBtn = document.getElementById('fbGhBtn');
+  if (ghBtn) ghBtn.addEventListener('click', () => {
+    const r = buildReport();
+    if (!r.msg) { setFbStatus('Add a quick note about the issue or idea first.'); return; }
+    const url = `https://github.com/carlo72400-pixel/0fftheprint/issues/new?title=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+    window.open(url, '_blank', 'noopener');
+    setFbStatus('Opened pre-filled GitHub issue in a new tab.');
   });
 })();
 </script>
