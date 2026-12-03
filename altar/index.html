@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>ALTAR Beta · Free Beat, Vocal &amp; DJ DAW for Mac · 0FF THE PRINT</title>
-<meta name="description" content="ALTAR is a free, 100% local beat, vocal, mixer, and 4-deck DJ studio for Apple Silicon Macs. No accounts, no subscriptions, real macOS AU plugins, live key-locked vocal booth, and wireless iPhone/iPad companion.">
+<meta name="description" content="ALTAR is a free, 100% local beat, vocal, mixer, and 4-deck DJ studio for Apple Silicon Macs. Full field manual, signal-flow diagrams, LUFS master chart, keyboard shortcuts, and 134 MB DMG download.">
 <link rel="canonical" href="https://0fftheprint.com/altar/">
 <meta name="theme-color" content="#08060a">
 <meta property="og:type" content="website">
@@ -36,6 +36,7 @@
   --red-hi:#ff2a4b;
   --cyan:#72e6ff;
   --green:#3ee898;
+  --amber:#f7b955;
   --bone:#f2eae5;
   --mute:#a69ba0;
   --f-disp:"Saira Condensed",Impact,"Arial Narrow",sans-serif;
@@ -44,10 +45,9 @@
 }
 
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--bone);-webkit-text-size-adjust:100%;overflow-x:clip}
+html{background:var(--bg);color:var(--bone);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
 body{
-  margin:0;
-  overflow-x:clip;
+  margin:0;overflow-x:clip;
   font:15px/1.55 var(--f-ui);
   color:var(--bone);
   background:
@@ -58,14 +58,15 @@ body{
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 img{display:block;max-width:100%;height:auto}
+code{font-family:var(--f-mono);font-size:.9em;color:var(--cyan)}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
-.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div{min-width:0}
+.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div,.wf-grid > *,.kbd-grid > *,.faq-grid > *{min-width:0}
 
 /* Top bar */
 .topbar{
   border-bottom:1px solid var(--line);
-  background:rgba(7,5,8,.92);
+  background:rgba(7,5,8,.94);
   position:sticky;top:0;z-index:40;
   backdrop-filter:blur(10px);
 }
@@ -79,6 +80,12 @@ img{display:block;max-width:100%;height:auto}
   color:var(--mute);text-transform:uppercase;
 }
 .home-link:hover{color:var(--bone)}
+.top-nav{display:flex;align-items:center;gap:14px}
+.top-nav a{
+  display:inline-flex;align-items:center;min-height:40px;text-decoration:none;
+  font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+}
+.top-nav a:hover{color:var(--bone)}
 .status-pill{
   font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
   padding:7px 10px;border:1px solid rgba(62,232,152,.38);
@@ -103,9 +110,7 @@ h1{
   margin:0;font:900 clamp(54px,9vw,84px)/.88 var(--f-disp);
   letter-spacing:.03em;text-transform:uppercase;color:var(--bone);
 }
-.lead{
-  margin:14px 0 20px;font-size:16px;line-height:1.58;color:#d8cfd3;max-width:56ch;
-}
+.lead{margin:14px 0 20px;font-size:16px;line-height:1.58;color:#d8cfd3;max-width:56ch}
 
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn-dl{
@@ -127,16 +132,14 @@ h1{
 }
 .btn-sec:hover{border-color:var(--red)}
 
-.meta-strip{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
-}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{
   font:600 11px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;
   padding:6px 9px;background:var(--panel);border:1px solid var(--line);color:var(--mute);
 }
 .chip strong{color:var(--bone);font-weight:700}
 
-/* Spec box on hero right */
+/* Spec card */
 .spec-card{
   background:var(--panel);border:1px solid var(--line-red);
   padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);
@@ -155,13 +158,15 @@ h1{
 .spec-list span{color:var(--mute);font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase}
 .spec-list strong{color:var(--bone);text-align:right;font-weight:600}
 
-/* Live screenshot viewer */
-.sec{padding:34px 0;border-bottom:1px solid var(--line)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+/* Sections */
+.sec{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sec-k{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi);margin:0 0 4px}
-h2{margin:0;font:900 clamp(28px,5vw,40px)/.95 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
+h2{margin:0;font:900 clamp(28px,5vw,42px)/.95 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
+.sec-sub{margin:6px 0 0;color:#bfb4ba;font-size:14px;max-width:66ch}
 
-.room-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+/* Screenshot viewer */
+.room-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .room-tab{
   min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);
   font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
@@ -181,14 +186,75 @@ h2{margin:0;font:900 clamp(28px,5vw,40px)/.95 var(--f-disp);letter-spacing:.04em
 }
 .stage-bar b{color:var(--cyan)}
 
-/* Feature grid */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feat{
+/* Infographic 1: Signal Flow Architecture SVG */
+.diagram-box{
+  background:var(--panel);border:1px solid var(--line);padding:18px;
+  overflow-x:auto;
+}
+.diagram-box svg{width:100%;min-width:740px;height:auto;display:block}
+.diagram-note{
+  margin:12px 0 0;font:500 12px/1.5 var(--f-mono);color:var(--mute);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+}
+
+/* Infographic 2: Master Ruler LUFS visual chart */
+.lufs-board{
+  background:var(--panel);border:1px solid var(--line);padding:18px;
+  display:grid;gap:14px;
+}
+.lufs-scale{
+  display:flex;justify-content:space-between;font:600 10.5px/1 var(--f-mono);
+  color:var(--mute);padding:0 2px 6px;border-bottom:1px solid var(--line);
+}
+.lufs-row{display:grid;grid-template-columns:200px 1fr 190px;gap:14px;align-items:center}
+.lufs-name strong{display:block;font:900 20px/1 var(--f-disp);letter-spacing:.05em;text-transform:uppercase}
+.lufs-name span{font:500 11.5px/1.3 var(--f-mono);color:var(--mute)}
+.lufs-track{
+  position:relative;height:28px;background:#07050a;border:1px solid rgba(255,255,255,.14);
+}
+.lufs-zone{
+  position:absolute;top:2px;bottom:2px;background:rgba(62,232,152,.22);
+  border-left:2px solid var(--green);border-right:2px solid var(--green);
+}
+.lufs-pin{
+  position:absolute;top:-3px;bottom:-3px;width:4px;background:var(--red-hi);
+  box-shadow:0 0 10px var(--red-hi);
+}
+.lufs-pin-lbl{
+  position:absolute;top:5px;font:700 11px/1 var(--f-mono);color:#fff;white-space:nowrap;
+}
+.lufs-chain{font:500 12px/1.35 var(--f-mono);color:#cfc5ca;text-align:right}
+
+/* Interactive Playbook / Field Manual */
+.wf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.wf-tab{
+  min-height:44px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);
+  font:700 11.5px/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+}
+.wf-tab[aria-selected="true"]{background:rgba(114,230,255,.12);border-color:var(--cyan);color:var(--bone)}
+.wf-panel{display:none}
+.wf-panel.active{display:block}
+.wf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wf-step{
   background:var(--panel);border:1px solid var(--line);padding:16px;
 }
-.feat-num{font:700 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--red-hi);margin-bottom:6px}
-.feat h3{margin:0 0 6px;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
-.feat p{margin:0;font-size:13.5px;line-height:1.52;color:#cbc1c6}
+.wf-num{font:700 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--cyan);margin-bottom:6px}
+.wf-step h3{margin:0 0 6px;font:900 22px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase}
+.wf-step p{margin:0;font-size:13.5px;line-height:1.54;color:#cbc1c6}
+
+/* Shortcuts & Controls */
+.kbd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kbd-card{background:var(--panel);border:1px solid var(--line);padding:16px}
+.kbd-card h3{
+  margin:0 0 10px;font:900 20px/1 var(--f-disp);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--red-hi);
+}
+.kbd-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.kbd-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#d2c8cd}
+kbd{
+  display:inline-block;padding:3px 7px;background:#19131f;border:1px solid rgba(255,255,255,.22);
+  border-bottom-width:2px;font:700 11px/1.1 var(--f-mono);color:var(--bone);white-space:nowrap;
+}
 
 /* Install & Gatekeeper */
 .install-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
@@ -205,21 +271,16 @@ h2{margin:0;font:900 clamp(28px,5vw,40px)/.95 var(--f-disp);letter-spacing:.04em
 .steps h3{margin:0 0 4px;font:700 14px/1.3 var(--f-ui);color:var(--bone)}
 .steps p{margin:0;font-size:13.5px;color:#c8bec3}
 
-.cmd-box{
-  background:#050408;border:1px solid rgba(114,230,255,.32);padding:14px;
-}
+.cmd-box{background:#050408;border:1px solid rgba(114,230,255,.32);padding:14px}
 .cmd-label{
   font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--cyan);margin-bottom:8px;
 }
 .cmd-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:#0c0a12;border:1px solid var(--line);padding:10px 12px;
-  margin-bottom:12px;
+  background:#0c0a12;border:1px solid var(--line);padding:10px 12px;margin-bottom:12px;
 }
-.cmd-row code{
-  font:600 12px/1.4 var(--f-mono);color:var(--bone);word-break:break-all;
-}
+.cmd-row code{font:600 12px/1.4 var(--f-mono);color:var(--bone);word-break:break-all}
 .btn-copy{
   flex:0 0 auto;min-height:36px;padding:6px 11px;background:var(--panel-2);
   border:1px solid var(--line);font:700 11px/1 var(--f-mono);letter-spacing:.08em;
@@ -227,6 +288,13 @@ h2{margin:0;font:900 clamp(28px,5vw,40px)/.95 var(--f-disp);letter-spacing:.04em
 }
 .btn-copy:hover{border-color:var(--cyan)}
 .sha-note{margin:0;font-size:12.5px;color:var(--mute);line-height:1.5}
+
+/* Troubleshooting / FAQ */
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.faq{background:var(--panel);border:1px solid var(--line);padding:16px}
+.faq h3{margin:0 0 6px;font:700 14.5px/1.3 var(--f-ui);color:var(--bone)}
+.faq p{margin:0;font-size:13.5px;line-height:1.54;color:#c8bec3}
+.faq .tag-warn{color:var(--amber);font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:block}
 
 /* Footer */
 footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
@@ -251,12 +319,15 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
   font:700 20px/1 var(--f-mono);
 }
 
-@media (max-width:900px){
-  .hero-grid,.install-grid{grid-template-columns:1fr}
-  .feat-grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:920px){
+  .hero-grid,.install-grid,.faq-grid{grid-template-columns:1fr}
+  .wf-grid,.kbd-grid{grid-template-columns:repeat(2,1fr)}
+  .lufs-row{grid-template-columns:1fr;gap:6px}
+  .lufs-chain{text-align:left}
+  .top-nav{display:none}
 }
 @media (max-width:600px){
-  .feat-grid{grid-template-columns:1fr}
+  .wf-grid,.kbd-grid{grid-template-columns:1fr}
   .btn-dl,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
   .status-pill{display:none}
   .spec-list li{flex-direction:column;gap:2px}
@@ -271,6 +342,13 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="home-link" href="../">&larr; 0FF THE PRINT</a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#rooms">ROOMS</a>
+      <a href="#architecture">HOW IT WORKS</a>
+      <a href="#playbook">MANUAL</a>
+      <a href="#shortcuts">KEYS</a>
+      <a href="#install">INSTALL</a>
+    </nav>
     <span class="status-pill">BETA v0.2 · 161/161 VERIFIED</span>
   </div>
 </header>
@@ -293,7 +371,8 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <a class="btn-dl" href="https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-v0.2-beta/ALTAR_Beta.dmg" download>
             DOWNLOAD ALTAR BETA (.DMG · 134 MB)
           </a>
-          <a class="btn-sec" href="#install">INSTALL NOTE (MAC)</a>
+          <a class="btn-sec" href="#install">INSTALL &amp; GATEKEEPER</a>
+          <a class="btn-sec" href="#playbook">READ THE MANUAL</a>
         </div>
         <div class="meta-strip">
           <span class="chip"><strong>MACOS 12+</strong> APPLE SILICON (M1+)</span>
@@ -311,22 +390,24 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         <ul class="spec-list">
           <li><span>PACKAGE</span><strong>ALTAR_Beta.dmg (134 MB)</strong></li>
           <li><span>ARCHITECTURE</span><strong>Apple Silicon (arm64 / M1+)</strong></li>
-          <li><span>RUNTIME</span><strong>Bundled Python 3.12 + Swift AVAudioEngine</strong></li>
-          <li><span>PLUGINS</span><strong>Real macOS AUv2 / AUv3 + offline print</strong></li>
+          <li><span>ENGINE</span><strong>Bundled Python 3.12 + Swift AVAudioEngine</strong></li>
+          <li><span>PLUGINS</span><strong>Real macOS AUv2 / AUv3 + 40x offline print</strong></li>
           <li><span>SKINS</span><strong>Cyber Cathedral · Opium Monolith · Tokyo Velvet</strong></li>
-          <li><span>HANDOFF</span><strong>1-file .altar &amp; .fang39 collab bundles</strong></li>
+          <li><span>HANDOFF</span><strong>1-file .altar collab bundles (.fang39 supported)</strong></li>
           <li><span>MOBILE</span><strong>Opt-in local Wi-Fi iPhone / iPad companion</strong></li>
-          <li><span>PRICE</span><strong>Free beta (send feedback zip inside app)</strong></li>
+          <li><span>DATA FOLDER</span><strong>~/Library/Application Support/ALTAR</strong></li>
         </ul>
       </aside>
     </div>
   </section>
 
-  <section class="sec" aria-label="Live app screenshots">
+  <!-- LIVE SCREENSHOTS -->
+  <section class="sec" id="rooms" aria-label="Live app screenshots">
     <div class="sec-head">
       <div>
         <p class="sec-k">REAL SCREENS · ZERO MOCKUPS</p>
         <h2>INSIDE ALL 6 ROOMS</h2>
+        <p class="sec-sub">Switch rooms with keys 1 to 6 or the bottom dock. Every room shares the same live session, tempo, key, and Camelot lock.</p>
       </div>
       <div class="room-tabs" role="tablist" aria-label="ALTAR rooms">
         <button class="room-tab" role="tab" aria-selected="true" data-shot="arrange">01 ARRANGE</button>
@@ -345,47 +426,346 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     </div>
   </section>
 
-  <section class="sec" aria-label="Core features">
+  <!-- INFOGRAPHIC 1: HOW ALTAR WORKS (SIGNAL FLOW) -->
+  <section class="sec" id="architecture" aria-label="How ALTAR works infographic">
     <div class="sec-head">
       <div>
-        <p class="sec-k">BUILT FOR REAL SESSIONS</p>
-        <h2>WHAT IS IN BETA v0.2</h2>
+        <p class="sec-k">INFOGRAPHIC 01 // STUDIO SIGNAL FLOW</p>
+        <h2>HOW EVERYTHING CONNECTS</h2>
+        <p class="sec-sub">No hidden cloud servers. Swift handles real-time audio, AU plugins, live booth monitoring, and 4-deck DJ playback on CoreAudio. The bundled Python engine handles DSP, stem splitting, mastering, and project saves on 127.0.0.1.</p>
       </div>
     </div>
-    <div class="feat-grid">
-      <article class="feat">
-        <div class="feat-num">01 // TIMELINE &amp; BEAT LAB</div>
-        <h3>SUMMON, CHOP, RESAMPLE</h3>
-        <p>Prompt a vibe or match a reference track, build drums on the 16-step Catacomb rack, chop samples across 16 MPC pads, or resample 2 bars of your live mix straight back onto pads.</p>
-      </article>
-      <article class="feat">
-        <div class="feat-num">02 // VOCAL &amp; DI BOOTH</div>
-        <h3>LIVE KEY-LOCK + 2 VOX + DI</h3>
-        <p>Low-latency vocal monitor with 8 chains (Opium, 2hollis, GBC Emo, DIY Cassette, Emo/Screamo), dual lead + feature tracks, cyber-vocal FX, and 6 DI guitar/bass chains with 3/4, 6/8, or free time.</p>
-      </article>
-      <article class="feat">
-        <div class="feat-num">03 // MIXER &amp; THE EYE</div>
-        <h3>4 MASTER RULERS + AU HOSTS</h3>
-        <p>Load any macOS Audio Unit on tracks, group buses, aux sends, or master. Target Streaming (-14), Tape Indie (-11), Club DJ (-8), or Rave Wall (-5.5 LUFS) with built-in BS.1770 metering and CDJ AIFF export.</p>
-      </article>
-      <article class="feat">
-        <div class="feat-num">04 // 4-DECK DJ RIG</div>
-        <h3>SYNCED DECKS + SNARE GUN XY</h3>
-        <p>Native 4-deck Swift DJ engine with Camelot key readout, 3-band EQ kills, crossfader, live Snare Gun XY roll/filter pad, 1-click bootleg acapella flips, and direct stereo set recording.</p>
-      </article>
-      <article class="feat">
-        <div class="feat-num">05 // COLLAB &amp; COMPANION</div>
-        <h3>1-FILE BUNDLES + PHONE MODE</h3>
-        <p>Pack a full session with frozen stems and lyrics into one .altar file to text a collaborator, or flip on the token-gated Wi-Fi companion to run Booth, Pads, and XY FX from your iPhone or iPad.</p>
-      </article>
-      <article class="feat">
-        <div class="feat-num">06 // ZERO LOCK-IN</div>
-        <h3>100% LOCAL ON YOUR MAC</h3>
-        <p>No login, no telemetry, no cloud storage traps, and no external Python or ffmpeg install needed. Your projects live in ~/Library/Application Support/ALTAR so deleting the app never touches your music.</p>
-      </article>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 1040 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALTAR 6-room signal flow diagram from input to master export">
+        <defs>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#e31837"/>
+          </marker>
+          <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#72e6ff"/>
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="#3ee898"/>
+          </marker>
+        </defs>
+
+        <!-- Background grid lines -->
+        <rect x="0" y="0" width="1040" height="310" fill="#09060c"/>
+        <line x1="0" y1="155" x2="1040" y2="155" stroke="rgba(255,255,255,.05)" stroke-dasharray="4 6"/>
+
+        <!-- STAGE 1: SOURCES -->
+        <rect x="16" y="22" width="196" height="114" fill="#120c16" stroke="#72e6ff" stroke-width="1.5"/>
+        <text x="28" y="42" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">01 // CREATE &amp; CAPTURE</text>
+        <text x="28" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">BEAT LAB &amp; BOOTH</text>
+        <text x="28" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Vibe / Reference Beat</text>
+        <text x="28" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 16-Pad Chop + Resample</text>
+        <text x="28" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Live Auto-Tune / DI Mic</text>
+
+        <!-- STAGE 2: ARRANGE -->
+        <rect x="256" y="22" width="204" height="114" fill="#120c16" stroke="#e31837" stroke-width="1.5"/>
+        <text x="268" y="42" fill="#ff2a4b" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">02 // TIMELINE NLE</text>
+        <text x="268" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">ARRANGE &amp; RACK</text>
+        <text x="268" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Drag Loops + Blade Cut</text>
+        <text x="268" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Vox 1 + Vox 2 + DI Tracks</text>
+        <text x="268" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 3/4, 6/8, Free-Time Grid</text>
+
+        <!-- STAGE 3: MIXER -->
+        <rect x="504" y="22" width="214" height="114" fill="#120c16" stroke="#e31837" stroke-width="1.5"/>
+        <text x="516" y="42" fill="#ff2a4b" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">03 // CONSOLE + AU HOST</text>
+        <text x="516" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">MIXER + THE EYE</text>
+        <text x="516" y="84" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Real macOS AUv2/AUv3</text>
+        <text x="516" y="100" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 4 LUFS Master Rulers</text>
+        <text x="516" y="116" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- BS.1770 Audit (No FFmpeg)</text>
+
+        <!-- STAGE 4: DELIVERY -->
+        <rect x="762" y="22" width="262" height="114" fill="#101815" stroke="#3ee898" stroke-width="1.5"/>
+        <text x="774" y="42" fill="#3ee898" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">04 // RELEASE &amp; HANDOFF</text>
+        <text x="774" y="64" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">EXPORT &amp; COLLAB</text>
+        <text x="774" y="84" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- Master WAV + Phone .M4A</text>
+        <text x="774" y="100" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- CDJ AIFF (BPM - Key - Title)</text>
+        <text x="774" y="116" fill="#cfe6dc" font-family="JetBrains Mono,monospace" font-size="10.5">- 1-File .altar Bundle + Stems</text>
+
+        <!-- Main top arrows -->
+        <line x1="212" y1="79" x2="252" y2="79" stroke="#e31837" stroke-width="2" marker-end="url(#arrRed)"/>
+        <line x1="460" y1="79" x2="500" y2="79" stroke="#e31837" stroke-width="2" marker-end="url(#arrRed)"/>
+        <line x1="718" y1="79" x2="758" y2="79" stroke="#3ee898" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+        <!-- LOWER ROW: PARALLEL PERFORMANCE & COMPANION -->
+        <!-- 4-DECK DJ -->
+        <rect x="16" y="178" width="320" height="108" fill="#120c16" stroke="rgba(114,230,255,.55)" stroke-width="1.5"/>
+        <text x="28" y="198" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">LIVE PERFORMANCE // ROOM 05</text>
+        <text x="28" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">4-DECK SYNCED DJ + SNARE GUN XY</text>
+        <text x="28" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- 4 Independent Decks, Camelot Keys, EQ Kills</text>
+        <text x="28" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Bootleg Acapella Flip + Live Stereo Set Rec</text>
+        <text x="28" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Direct CoreAudio engine inside ALTAR.app</text>
+
+        <!-- COREAUDIO / PYTHON SPLIT -->
+        <rect x="366" y="178" width="318" height="108" fill="#0d0a12" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+        <text x="378" y="198" fill="#f7b955" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">UNDER THE HOOD // 100% LOCAL</text>
+        <text x="378" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">SWIFT AUDIO + BUNDLED PYTHON</text>
+        <text x="378" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Swift AVAudioEngine: playback, mic, AU, DJ</text>
+        <text x="378" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Python 3.12 + NumPy: 97 local API routes</text>
+        <text x="378" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Zero telemetry, zero outbound sockets</text>
+
+        <!-- WIRELESS MOBILE COMPANION -->
+        <rect x="714" y="178" width="310" height="108" fill="#120c16" stroke="rgba(114,230,255,.55)" stroke-width="1.5"/>
+        <text x="726" y="198" fill="#72e6ff" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">OPT-IN WI-FI REMOTE // QR PAIRING</text>
+        <text x="726" y="220" fill="#f2eae5" font-family="Saira Condensed,sans-serif" font-size="22" font-weight="900">iPHONE &amp; iPAD COMPANION</text>
+        <text x="726" y="240" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Off by default; 10-char token per session</text>
+        <text x="726" y="256" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Remote Vocal Booth, Lyrics, 16 Pads, XY FX</text>
+        <text x="726" y="272" fill="#bfb4ba" font-family="JetBrains Mono,monospace" font-size="10.5">- Runs in Safari over your studio Wi-Fi</text>
+
+        <!-- Connector lines from lower row into engine -->
+        <line x1="176" y1="178" x2="176" y2="140" stroke="#72e6ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrCyan)"/>
+        <line x1="868" y1="178" x2="611" y2="140" stroke="#72e6ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrCyan)"/>
+      </svg>
+      <div class="diagram-note">
+        <span>TIP: Resample-to-Pad loops your current Room 04 mix + FX straight back into Room 02's 16 MPC pads in one click.</span>
+        <span>SCROLL RIGHT ON PHONE TO INSPECT FULL DIAGRAM</span>
+      </div>
     </div>
   </section>
 
+  <!-- INFOGRAPHIC 2: MASTER RULER & LUFS TARGET CHART -->
+  <section class="sec" id="mastering" aria-label="Master Ruler LUFS chart">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">INFOGRAPHIC 02 // ROOM 04 MASTER RULER &amp; THE EYE</p>
+        <h2>PICK YOUR LOUDNESS TARGET</h2>
+        <p class="sec-sub">Different genres break if you force them through one limiter. Pick the ruler that matches where the track is going, and THE EYE audits your bounce against that exact window.</p>
+      </div>
+    </div>
+
+    <div class="lufs-board">
+      <div class="lufs-scale">
+        <span>-20 LUFS (QUIET)</span>
+        <span>-14 LUFS (STREAMING)</span>
+        <span>-11 LUFS (TAPE)</span>
+        <span>-8 LUFS (CLUB)</span>
+        <span>-5.5 LUFS (RAVE)</span>
+        <span>0 dBFS</span>
+      </div>
+
+      <div class="lufs-row">
+        <div class="lufs-name">
+          <strong>STREAMING (-14)</strong>
+          <span>Spotify · Apple Music · Clean</span>
+        </div>
+        <div class="lufs-track">
+          <div class="lufs-zone" style="left:10%;width:40%"></div>
+          <div class="lufs-pin" style="left:30%"></div>
+          <span class="lufs-pin-lbl" style="left:33%">-14.0 LUFS · -1.0 dBTP</span>
+        </div>
+        <div class="lufs-chain">Clean limiter · open dynamics</div>
+      </div>
+
+      <div class="lufs-row">
+        <div class="lufs-name">
+          <strong>TAPE / INDIE (-11)</strong>
+          <span>Live Band · Emo · Bedroom</span>
+        </div>
+        <div class="lufs-track">
+          <div class="lufs-zone" style="left:35%;width:22.5%"></div>
+          <div class="lufs-pin" style="left:45%"></div>
+          <span class="lufs-pin-lbl" style="left:48%">-11.0 LUFS · -1.0 dBTP</span>
+        </div>
+        <div class="lufs-chain">Soft tape sat · 12 kHz roll-off</div>
+      </div>
+
+      <div class="lufs-row">
+        <div class="lufs-name">
+          <strong>CLUB / DJ (-8)</strong>
+          <span>House · Techno · SoundCloud</span>
+        </div>
+        <div class="lufs-track">
+          <div class="lufs-zone" style="left:50%;width:17.5%"></div>
+          <div class="lufs-pin" style="left:60%"></div>
+          <span class="lufs-pin-lbl" style="left:63%">-8.0 LUFS · -0.5 dBTP</span>
+        </div>
+        <div class="lufs-chain">Split-band clip · Mono Sub &lt;120Hz</div>
+      </div>
+
+      <div class="lufs-row">
+        <div class="lufs-name">
+          <strong>RAVE WALL (-5.5)</strong>
+          <span>Hard Techno · Rage · Hyperpop</span>
+        </div>
+        <div class="lufs-track">
+          <div class="lufs-zone" style="left:62.5%;width:20%"></div>
+          <div class="lufs-pin" style="left:72.5%"></div>
+          <span class="lufs-pin-lbl" style="left:38%">-5.5 LUFS · -0.3 dBTP &rarr;</span>
+        </div>
+        <div class="lufs-chain">3-band soft clipper · DC-trimmed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FIELD MANUAL -->
+  <section class="sec" id="playbook" aria-label="Step-by-step field manual">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">FIELD MANUAL // STEP BY STEP</p>
+        <h2>HOW TO RUN A SESSION</h2>
+        <p class="sec-sub">Pick what you are trying to do right now. Every workflow works offline on your Mac with zero setup.</p>
+      </div>
+    </div>
+
+    <div class="wf-tabs" role="tablist" aria-label="Workflow guides">
+      <button class="wf-tab" role="tab" aria-selected="true" data-wf="beats">1. BEATS &amp; CHOPS</button>
+      <button class="wf-tab" role="tab" aria-selected="false" data-wf="vocals">2. VOCALS &amp; LIVE BAND</button>
+      <button class="wf-tab" role="tab" aria-selected="false" data-wf="mix">3. MIX, AU &amp; MASTER</button>
+      <button class="wf-tab" role="tab" aria-selected="false" data-wf="dj">4. 4-DECK DJ &amp; FLIPS</button>
+      <button class="wf-tab" role="tab" aria-selected="false" data-wf="collab">5. .ALTAR &amp; iPHONE</button>
+    </div>
+
+    <div class="wf-panel active" id="wf-beats">
+      <div class="wf-grid">
+        <article class="wf-step">
+          <div class="wf-num">STEP 01</div>
+          <h3>SUMMON OR DROP A REF</h3>
+          <p>Open <strong>02 BEAT LAB</strong>. Type a vibe (like <code>dark houston trunk 808s</code> or <code>hard techno rave</code>) or drop any reference MP3/WAV to detect BPM + key and generate a fresh multi-track beat.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 02</div>
+          <h3>CHOP &amp; RESAMPLE PADS</h3>
+          <p>Switch to the <strong>SAMPLE FLIP</strong> tab to slice any loop across 16 MPC pads with pitch/reverse per pad. Hit <strong>RESAMPLE &rarr; PADS</strong> anytime to capture 2 bars of your live mix + FX straight back onto pads.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 03</div>
+          <h3>EDIT LIKE DAVINCI RESOLVE</h3>
+          <p>Press <strong>1</strong> for Arrange. Press <strong>V</strong> to open the Media Vault, click sounds to audition, drag straight onto any bar, hit <strong>B</strong> for Blade cuts, drag clip edges to trim, and drag sections to rearrange.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="wf-panel" id="wf-vocals">
+      <div class="wf-grid">
+        <article class="wf-step">
+          <div class="wf-num">STEP 01</div>
+          <h3>PLUG WIRED HEADPHONES</h3>
+          <p>Open <strong>03 VOCAL BOOTH</strong>. Wired headphones or a USB interface unlock live &lt;8 ms monitoring. On Bluetooth or MacBook speakers, ALTAR automatically enters dry-safe mode so you never get feedback squeals.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 02</div>
+          <h3>PICK VOCALS OR DI GUITAR</h3>
+          <p>Choose <strong>VOCAL BOOTH</strong> (8 chains including Opium, 2hollis, GBC Emo, DIY Cassette, Emo/Screamo) or <strong>DI INSTRUMENT</strong> (6 amp/pedal chains that bypass Auto-Tune). Toggle <strong>STEREO 2-CH</strong> or <strong>VOX 2</strong> for features.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 03</div>
+          <h3>PUNCH IN, COMP, FREE TIME</h3>
+          <p>Set <code>4/4</code>, <code>3/4</code>, <code>6/8</code>, or <strong>FREE</strong> (turns off the click for natural band timing) on the bottom bar. Hit <strong>REC TAKE</strong> (or <strong>R</strong>), loop passes, type bars in the auto-saved Lyrics Pad, and shape with Cyber-Vocal FX.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="wf-panel" id="wf-mix">
+      <div class="wf-grid">
+        <article class="wf-step">
+          <div class="wf-num">STEP 01</div>
+          <h3>LOAD REAL MACOS AUS</h3>
+          <p>Open <strong>04 MIXER</strong>. Click <strong>+ AU</strong> on any track, Group Bus, Aux Return, or Master to load your installed AUv2/AUv3 plugins. Shift-drag faders for fine trim; double-click resets to 0.0 dB.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 02</div>
+          <h3>SET YOUR MASTER RULER</h3>
+          <p>Pick Streaming (-14), Tape/Indie (-11), Club/DJ (-8), or Rave Wall (-5.5 LUFS) on the top Master Ruler bar. Toggle <strong>MONO SUB &lt;120Hz</strong> to lock your low end for club systems.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 03</div>
+          <h3>AUDIT &amp; EXPORT</h3>
+          <p>Click <strong>AUDIT MIX</strong> to run THE EYE (checks LUFS, true peak, DC offset, phase, mono collapse, and tonal balance locally). Export WAV, phone .M4A, Dual Master, or CDJ-ready 16-bit 44.1 kHz AIFF.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="wf-panel" id="wf-dj">
+      <div class="wf-grid">
+        <article class="wf-step">
+          <div class="wf-num">STEP 01</div>
+          <h3>LOAD 4 SYNCED DECKS</h3>
+          <p>Open <strong>05 DJ DECK</strong>. Load tracks onto Decks 1 to 4, assign A/B crossfader sides, read their Camelot key badges (like <code>8A</code> / <code>11A</code>) for harmonic mixing, and lock tempos with <strong>SYNC</strong>.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 02</div>
+          <h3>PLAY THE SNARE GUN XY PAD</h3>
+          <p>Hold and drag on the XY pad to sweep HP/LP filters and rhythmic stutter rolls in real time, or switch to <strong>PROJECT FX (A/B)</strong> with <strong>REC FX</strong> lit to print live tape stops and sweeps onto your Arrange timeline.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 03</div>
+          <h3>BOOTLEG FLIPS &amp; REC SET</h3>
+          <p>Hit <strong>REC SET</strong> to record your 4-deck live performance straight to stereo WAV, or drop any song into Bootleg Flip to split its acapella, warp it to club tempo, and drop a matched beat underneath.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="wf-panel" id="wf-collab">
+      <div class="wf-grid">
+        <article class="wf-step">
+          <div class="wf-num">STEP 01</div>
+          <h3>TEXT A 1-FILE .ALTAR BUNDLE</h3>
+          <p>Click <strong>.ALTAR</strong> on the bottom bar (or <strong>SEND .ALTAR</strong> in Booth). ALTAR packs the entire project, frozen stems, DI/vocal chains, and lyrics into one file. Your collaborator double-clicks it and lands straight in the Vocal Booth.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 02</div>
+          <h3>PAIR iPHONE OR iPAD OVER WI-FI</h3>
+          <p>Click <strong>MOBILE</strong> on the bottom bar and toggle Companion Mode ON (it stays off by default). Scan the QR code with your iPhone or iPad on the same Wi-Fi network.</p>
+        </article>
+        <article class="wf-step">
+          <div class="wf-num">STEP 03</div>
+          <h3>CONTROL FROM THE BOOTH</h3>
+          <p>Your phone gets a touch-sized remote with 44pt+ pads for Vocal Booth recording, Lyrics Pad, 16 MPC Pads, and XY FX. Protected by a fresh 10-character session token that closes the moment you toggle it off.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYBOARD SHORTCUTS -->
+  <section class="sec" id="shortcuts" aria-label="Keyboard shortcuts cheat sheet">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">SPEED CHEAT SHEET</p>
+        <h2>KEYBOARD &amp; MOUSE CONTROLS</h2>
+      </div>
+    </div>
+    <div class="kbd-grid">
+      <div class="kbd-card">
+        <h3>TRANSPORT &amp; ROOMS</h3>
+        <ul class="kbd-list">
+          <li><span>Play / Stop</span><kbd>Space</kbd></li>
+          <li><span>Record Armed Track</span><kbd>R</kbd></li>
+          <li><span>Loop Region On / Off</span><kbd>L</kbd></li>
+          <li><span>Metronome Click</span><kbd>K</kbd></li>
+          <li><span>Switch Rooms 01 to 06</span><kbd>1</kbd> .. <kbd>6</kbd></li>
+          <li><span>Toggle Media Vault</span><kbd>V</kbd></li>
+        </ul>
+      </div>
+      <div class="kbd-card">
+        <h3>TIMELINE EDITING</h3>
+        <ul class="kbd-list">
+          <li><span>Select / Trim Tool</span><kbd>A</kbd></li>
+          <li><span>Blade / Razor Cut</span><kbd>B</kbd></li>
+          <li><span>Snap to Beat Grid</span><kbd>N</kbd></li>
+          <li><span>Split at Playhead</span><kbd>&#8984;B</kbd></li>
+          <li><span>Duplicate Selection</span><kbd>&#8984;D</kbd></li>
+          <li><span>Undo Everything</span><kbd>&#8984;Z</kbd></li>
+        </ul>
+      </div>
+      <div class="kbd-card">
+        <h3>MIXER &amp; POWER MOVES</h3>
+        <ul class="kbd-list">
+          <li><span>Command Palette</span><kbd>&#8984;K</kbd></li>
+          <li><span>Fine Fader Trim</span><kbd>Shift + Drag</kbd></li>
+          <li><span>Reset Fader to 0 dB</span><kbd>Double-Click</kbd></li>
+          <li><span>Duplicate Clip</span><kbd>Option + Drag</kbd></li>
+          <li><span>Track / Insert Menu</span><kbd>Right-Click</kbd></li>
+          <li><span>Open .altar / Audio</span><kbd>Drag onto Window</kbd></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL & GATEKEEPER -->
   <section class="sec" id="install" aria-label="Install instructions">
     <div class="sec-head">
       <div>
@@ -399,7 +779,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <span class="step-n">1</span>
           <div>
             <h3>Drag ALTAR into Applications</h3>
-            <p>Open <code>ALTAR_Beta.dmg</code> and drag <strong>ALTAR.app</strong> onto the Applications folder icon. Requires an Apple Silicon Mac (M1, M2, M3, or M4) on macOS 12+.</p>
+            <p>Open <code>ALTAR_Beta.dmg</code> and drag <strong>ALTAR.app</strong> onto the Applications folder icon. Requires an Apple Silicon Mac (M1, M2, M3, or M4) on macOS 12+. Intel Macs are not supported in this beta.</p>
           </div>
         </li>
         <li>
@@ -419,22 +799,59 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       </ol>
 
       <div class="cmd-box">
-        <div class="cmd-label">IF MACOS SAYS "APP IS DAMAGED" (GATEKEEPER QUARANTINE)</div>
+        <div class="cmd-label">IF MACOS SAYS "ALTAR IS DAMAGED" (GATEKEEPER QUARANTINE)</div>
         <div class="cmd-row">
           <code id="cmdXattr">xattr -cr /Applications/ALTAR.app</code>
           <button class="btn-copy" type="button" data-copy="cmdXattr">COPY</button>
         </div>
 
-        <div class="cmd-label">SHA-256 CHECKSUM (ALTAR_Beta.dmg)</div>
+        <div class="cmd-label">SHA-256 CHECKSUM (ALTAR_Beta.dmg · 134 MB)</div>
         <div class="cmd-row">
           <code id="cmdSha">a898bef677a6079c0853bc82f70ca97a1fd90bf8ebac77b5a70b814ed6da09dd</code>
           <button class="btn-copy" type="button" data-copy="cmdSha">COPY</button>
         </div>
 
         <p class="sha-note">
-          Found a bug or want a feature? Open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and DM the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>. The zip never contains your audio or takes.
+          Found a bug or want a feature? Open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and send the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>. The zip never contains your audio or takes.
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- TROUBLESHOOTING & KNOWN LIMITS -->
+  <section class="sec" id="faq" aria-label="Troubleshooting and FAQ">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">NO SURPRISES</p>
+        <h2>QUICK TROUBLESHOOTING &amp; BETA LIMITS</h2>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <article class="faq">
+        <span class="tag-warn">AUDIO ROUTING</span>
+        <h3>How do I hook up a USB audio interface, mic, or guitar?</h3>
+        <p>Set your USB interface (Focusrite, Apollo, Volt, SSL, etc.) as your Mac's default Input and Output in <strong>System Settings &gt; Sound</strong> before hitting live monitor. For stereo keyboards or dual mics, toggle <strong>STEREO 2-CH</strong> in Room 03. For electric guitar or bass, pick <strong>DI INSTRUMENT</strong> so Auto-Tune is bypassed automatically.</p>
+      </article>
+      <article class="faq">
+        <span class="tag-warn">AUDIO MONITOR</span>
+        <h3>Why does it say "Bluetooth / low-rate audio detected: dry-safe mode"?</h3>
+        <p>Bluetooth headphones and built-in MacBook speakers cause feedback loops or high latency on live mic monitoring. Plug in wired headphones or a USB audio interface to unlock live &lt;8 ms Auto-Tune and DI monitoring.</p>
+      </article>
+      <article class="faq">
+        <span class="tag-warn">PRIVACY &amp; STORAGE</span>
+        <h3>Where are my songs saved? Will updating erase them?</h3>
+        <p>Every project, take, and custom preset saves locally in <code>~/Library/Application Support/ALTAR</code>. Replacing or deleting <code>ALTAR.app</code> never deletes your music. Nothing ever leaves your Mac.</p>
+      </article>
+      <article class="faq">
+        <span class="tag-warn">WI-FI COMPANION</span>
+        <h3>macOS asked about incoming network connections when I tapped MOBILE.</h3>
+        <p>Normal. Companion Mode opens a local port on your studio Wi-Fi only while toggled ON so your iPhone or iPad can pair via QR code. Turn it off anytime to close the LAN listener completely.</p>
+      </article>
+      <article class="faq">
+        <span class="tag-warn">KNOWN BETA LIMITS</span>
+        <h3>What is still in progress?</h3>
+        <p>Apple Silicon Macs only (no Intel/Windows yet). Bootleg acapella separation uses a fast local DSP splitter (centre-panned 808s can bleed slightly on dense mixes). Standalone native iOS app is planned for Phase 3.</p>
+      </article>
     </div>
   </section>
 </main>
@@ -492,6 +909,16 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       img.src = s.src;
       img.alt = s.alt;
       cap.innerHTML = s.cap;
+    });
+  });
+
+  const wfTabs = document.querySelectorAll('.wf-tab');
+  wfTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      wfTabs.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('.wf-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === 'wf-' + btn.dataset.wf);
+      });
     });
   });
 
