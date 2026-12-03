@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-03",
+  "stable": {
+    "channel": "STABLE",
+    "version": "v0.3",
+    "date": "2026-12-03",
+    "tag": "altar-v0.3-beta",
+    "repo": "carlo72400-pixel/0fftheprint",
+    "dmg_name": "ALTAR_Beta.dmg",
+    "dmg_url": "https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-v0.3-beta/ALTAR_Beta.dmg",
+    "release_url": "https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.3-beta",
+    "size_label": "134 MB",
+    "sha256": "68448ce4cffc039d5ac8eb47e36e94e30599b5282e7abe44d40de2eeb7034863",
+    "gates": "181/181 + 35/35",
+    "status": "Mac-gate verified"
+  },
+  "latest": {
+    "channel": "LATEST",
+    "tag": "altar-latest",
+    "repo": "carlo72400-pixel/0fftheprint",
+    "dmg_name": "ALTAR_Latest.dmg",
+    "dmg_url": "https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-latest/ALTAR_Latest.dmg",
+    "manifest_url": "https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-latest/latest.json",
+    "release_url": "https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-latest",
+    "commit": "a4bf6f7",
+    "build_id": "c663f9df3be7",
+    "date": "2026-12-03",
+    "gates": "181/181 + 35/35",
+    "warning": "Auto-built on every green fix, not yet heard on a real Mac."
+  },
+  "changelog": [
+    {
+      "channel": "LATEST",
+      "label": "MAIN CI STREAM",
+      "date": "2026-12-03",
+      "commit": "a4bf6f7",
+      "summary": "Auto-built on macos-15 from every green main fix (not yet heard on a real Mac). Publishes automatically once SITE_RELEASE_TOKEN is active.",
+      "items": [
+        {
+          "title": "Exact per-slot sound replacement + My Sounds",
+          "commit": "0d3110c",
+          "detail": "Beat Lab slot dropdowns and right-click pad, rack row, and step menus now load exact kit refs instead of failing search matching. Dropped outside audio files copy into My Sounds (24-bit WAV, first 30 s) and list cleanly in the Vault."
+        },
+        {
+          "title": "Docked timeline across all 6 rooms",
+          "commit": "72f8ec3",
+          "detail": "The real Arrange timeline now docks under Beat Lab, Vocal Booth, Mixer, DJ Deck, and Rack (resizable with HIDE / SHOW), supporting direct drag-and-drop from live pads, rack rows, Vault sounds, and vocal presets."
+        },
+        {
+          "title": "MAGNET ripple + silent cuts",
+          "commit": "72f8ec3",
+          "detail": "CapCut-style MAGNET ripple editing is now on by default so cutting or deleting closes gaps cleanly, and blade-cutting inside a faded clip no longer dips volume at the seam."
+        },
+        {
+          "title": "Synced Beat Lab dropdowns + single-undo MIX KIT",
+          "commit": "0362aac",
+          "detail": "Fixed getState() slot sync so Beat Lab dropdowns always reflect the active kit, and batched MIX KIT into one /api/sound/swap call so a single Cmd+Z reverts the whole kit shuffle."
+        },
+        {
+          "title": "Offline MATCH A SONG + any-word beats & presets",
+          "commit": "81643d8",
+          "detail": "Drop any song file to match tempo, key, and feel offline (no internet or downloads). Added engine-side word-to-feel mapping (altar/wordfeel.py), MAKE PRESET, and RANDOMIZE in Vocal Booth."
+        },
+        {
+          "title": "Rolling LATEST macOS CI workflow",
+          "commit": "a4bf6f7",
+          "detail": "Added GitHub Actions workflow latest-build.yml on macos-15 to build and self-test ALTAR_Latest.dmg + latest.json on every app change to main."
+        }
+      ]
+    },
+    {
+      "channel": "STABLE",
+      "label": "BETA v0.3",
+      "date": "2026-12-03",
+      "commit": "altar-v0.3-beta",
+      "summary": "Mac-gate-verified Apple Silicon DMG (ALTAR_Beta.dmg · 134 MB · SHA-256: 68448ce4...7034863).",
+      "items": [
+        {
+          "title": "Real-time AVAudioSinkNode Vocal Booth",
+          "commit": "v0.3",
+          "detail": "11.61 ms live monitoring on wired headphones or USB interfaces, automatic dry-safe protection on Bluetooth or speakers, and real recording latency alignment."
+        },
+        {
+          "title": "Native AVAudioEngine hardening",
+          "commit": "v0.3",
+          "detail": "Fixed live-tweak crashes, added honest AU failure warnings with master lookahead latency compensation, strict engine build_id stale-restart checks, and idle App Nap support."
+        },
+        {
+          "title": "Engine + security verification",
+          "commit": "v0.3",
+          "detail": "Chunked HTTP/1.1 keep-alive for long stem splits, same-origin POST and path traversal protection, and Frutiger-Evil Cyber Cathedral UI with found-asset studio hardware textures."
+        }
+      ]
+    }
+  ]
+}

@@ -66,7 +66,7 @@ img{display:block;max-width:100%;height:auto}
 code{font-family:var(--f-mono);font-size:.9em;color:var(--cyan)}
 
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
-.hero-grid > *,.install-grid > *,.feat-grid > *,.steps li > div,.wf-grid > *,.kbd-grid > *,.faq-grid > *,.fb-grid > *{min-width:0}
+.hero-grid > *,.dl-deck > *,.cl-grid > *,.install-grid > *,.feat-grid > *,.steps li > div,.wf-grid > *,.kbd-grid > *,.faq-grid > *,.fb-grid > *{min-width:0}
 
 /* Top bar: Frutiger-Evil black glass Aero bar matching 0fftheprint.com */
 .topbar{
@@ -195,6 +195,125 @@ h1{
 .spec-list li:last-child{border-bottom:0;padding-bottom:0}
 .spec-list span{color:var(--mute);font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase}
 .spec-list strong{color:var(--bone);text-align:right;font-weight:600}
+
+/* Dual-release download deck (Decision D: STABLE + LATEST) */
+.dl-deck{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px;align-items:stretch;
+}
+.dl-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  padding:20px;
+  background:linear-gradient(180deg,rgba(26,20,36,.95) 0%,rgba(13,10,19,.96) 52%,rgba(10,7,15,.98) 100%);
+  box-shadow:0 20px 52px rgba(0,0,0,.64);
+}
+.dl-card.is-stable{
+  border:1px solid var(--line-red);
+  box-shadow:0 20px 52px rgba(0,0,0,.66),0 0 28px rgba(227,24,55,.16);
+}
+.dl-card.is-latest{
+  border:1px solid rgba(247,185,85,.52);
+  box-shadow:0 20px 52px rgba(0,0,0,.66),0 0 24px rgba(114,230,255,.12);
+}
+.dl-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.dl-channel{
+  font:900 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 9px;border:1px solid var(--line);background:rgba(8,6,14,.9);color:#fff;
+}
+.dl-card.is-stable .dl-channel{border-color:var(--red);background:rgba(227,24,55,.22);color:#ffdbe2}
+.dl-card.is-latest .dl-channel{border-color:rgba(114,230,255,.55);background:rgba(18,42,58,.7);color:var(--cyan)}
+.dl-badge{
+  font:700 10.5px/1.2 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
+  padding:5px 9px;border-radius:999px;
+}
+.dl-badge.verified{
+  border:1px solid rgba(62,232,152,.52);background:rgba(10,30,20,.9);color:var(--green);
+}
+.dl-badge.caution{
+  border:1px solid rgba(247,185,85,.55);background:rgba(36,24,8,.92);color:var(--amber);
+}
+.dl-title{
+  margin:10px 0 4px;font:900 clamp(26px,3.2vw,34px)/.95 var(--f-disp);
+  letter-spacing:.04em;text-transform:uppercase;color:#f3fbff;
+}
+.dl-desc{margin:0;font-size:13.8px;line-height:1.5;color:#d6d0de}
+.dl-warn{
+  margin-top:10px;padding:9px 11px;
+  background:rgba(40,26,9,.72);border:1px solid rgba(247,185,85,.45);
+  font:600 12px/1.45 var(--f-mono);color:#ffe0a3;
+}
+.dl-warn strong{color:var(--amber)}
+.dl-verified-note{
+  margin-top:10px;padding:9px 11px;
+  background:rgba(10,30,20,.72);border:1px solid rgba(62,232,152,.42);
+  font:600 12px/1.45 var(--f-mono);color:#c7f7de;
+}
+.dl-verified-note strong{color:var(--green)}
+.btn-dl-latest{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:52px;padding:12px 18px;text-decoration:none;text-align:center;
+  background:linear-gradient(180deg,#33495e 0%,#1b2c3d 49%,#0c151f 50%,#142332 100%);
+  border:1px solid var(--cyan);color:#f3fbff;
+  font:900 18px/1 var(--f-disp);letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(0,0,0,.7),0 10px 28px rgba(0,220,255,.22);
+  transition:transform .08s ease,filter .12s ease;
+}
+.btn-dl-latest:hover{filter:brightness(1.12)}
+.btn-dl-latest:active{transform:translateY(1px)}
+.dl-card .btn-dl{width:100%;text-align:center}
+.dl-specs{
+  margin:0;padding:10px 0 0;list-style:none;border-top:1px solid var(--line);
+  display:grid;gap:7px;
+}
+.dl-specs li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:12.5px;
+}
+.dl-specs span{color:var(--mute);font:700 11px/1.2 var(--f-mono);text-transform:uppercase;flex:0 0 auto}
+.dl-specs strong{color:#f3fbff;font:600 12px/1.35 var(--f-mono);text-align:right;word-break:break-word}
+.dl-sha-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;background:#09070f;border:1px solid var(--line);
+}
+.dl-sha-row code{
+  font:600 11px/1.35 var(--f-mono);color:var(--cyan);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+}
+.dl-foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding-top:8px;border-top:1px dashed rgba(190,240,255,.12);
+  font:700 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#c9d6e4;
+}
+.dl-foot a{text-decoration:none;color:var(--cyan)}
+.dl-foot a:hover{text-decoration:underline;color:#fff}
+
+/* What Was Fixed changelog section */
+.cl-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:16px;align-items:start}
+.cl-card{
+  background:var(--panel);border:1px solid var(--line);padding:18px;
+  box-shadow:0 16px 42px rgba(0,0,0,.55);
+}
+.cl-card.is-latest{border-top:3px solid var(--cyan)}
+.cl-card.is-stable{border-top:3px solid var(--red)}
+.cl-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.cl-head h3{
+  margin:0;font:900 24px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:#f3fbff;
+}
+.cl-meta{font:700 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cl-summary{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#cfd7e3}
+.cl-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cl-item{
+  padding:11px 12px;background:rgba(8,6,14,.85);border:1px solid rgba(190,240,255,.14);
+}
+.cl-item-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.cl-item-title{font:700 13.5px/1.3 var(--f-ui);color:#f3fbff}
+.cl-commit{
+  font:700 10.5px/1 var(--f-mono);padding:3px 6px;
+  background:#151221;border:1px solid rgba(114,230,255,.32);color:var(--cyan);
+}
+.cl-item p{margin:0;font-size:13px;line-height:1.5;color:#cbc5d4}
 
 /* Sections */
 .sec{padding:36px 0;position:relative}
@@ -371,19 +490,21 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
 }
 
 @media (max-width:920px){
-  .hero-grid,.install-grid,.faq-grid,.fb-grid{grid-template-columns:1fr}
+  .hero-grid,.dl-deck,.cl-grid,.install-grid,.faq-grid,.fb-grid{grid-template-columns:1fr}
   .wf-grid,.kbd-grid{grid-template-columns:repeat(2,1fr)}
   .top-nav{display:none}
   .spec-vinyl{top:-14px;right:8px;width:54px}
 }
 @media (max-width:600px){
   .wf-grid,.kbd-grid,.fb-row{grid-template-columns:1fr}
-  .btn-dl,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
+  .btn-dl,.btn-dl-latest,.btn-sec{width:100%;font-size:15px;padding:12px 14px;text-align:center}
   .status-pill,.stage-tape{display:none}
-  .spec-list li{flex-direction:column;gap:2px}
-  .spec-list strong{text-align:left}
+  .spec-list li,.dl-specs li{flex-direction:column;gap:2px}
+  .spec-list strong,.dl-specs strong{text-align:left}
   .cmd-row{flex-direction:column;align-items:stretch}
   .btn-copy{width:100%}
+  .dl-sha-row{flex-direction:column;align-items:stretch}
+  .dl-sha-row code{white-space:normal;word-break:break-all}
 }
 </style>
 </head>
@@ -394,14 +515,15 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
   <div class="wrap topbar-in">
     <a class="home-link" href="../">&larr; 0FF THE PRINT</a>
     <nav class="top-nav" aria-label="Page sections">
+      <a href="#downloads">DOWNLOADS</a>
+      <a href="#changelog">WHAT WAS FIXED</a>
       <a href="#rooms">ROOMS</a>
       <a href="#architecture">HOW IT WORKS</a>
-      <a href="#mastering">MASTERING</a>
       <a href="#playbook">MANUAL</a>
       <a href="#install">INSTALL</a>
       <a href="#feedback">FEEDBACK</a>
     </nav>
-    <span class="status-pill">BETA v0.3 · 170/170 VERIFIED</span>
+    <span class="status-pill">STABLE v0.3 · 181/181 + 35/35</span>
   </div>
 </header>
 
@@ -415,7 +537,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
   </div>
 
   <!-- DOWNLOAD & MANIFEST DECK -->
-  <section class="hero">
+  <section class="hero" id="downloads">
     <div class="hero-grid">
       <div>
         <div class="brand-row">
@@ -426,12 +548,10 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           </div>
         </div>
         <p class="lead">
-          A free, 100% local beat, vocal, mixer, and 4-deck DJ DAW for Apple Silicon Macs. Built to move like a video editor: drag loops straight onto the timeline, blade cuts, punch in with live key-locked Auto-Tune or DI guitar chains, mix with real macOS AU plugins, and export masters checked by THE EYE.
+          A free, 100% local beat, vocal, mixer, and 4-deck DJ DAW for Apple Silicon Macs. Built to move like a video editor: drag loops straight onto the timeline, blade cuts with MAGNET ripple, punch in with live key-locked Auto-Tune or DI guitar chains, mix with real macOS AU plugins, and export masters checked by THE EYE.
         </p>
         <div class="cta-row">
-          <a class="btn-dl" href="https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-v0.3-beta/ALTAR_Beta.dmg" download>
-            DOWNLOAD ALTAR BETA v0.3 (.DMG · 134 MB)
-          </a>
+          <a class="btn-sec" href="#changelog">WHAT WAS FIXED</a>
           <a class="btn-sec" href="#install">INSTALL &amp; GATEKEEPER</a>
           <a class="btn-sec" href="#playbook">FIELD MANUAL</a>
         </div>
@@ -446,14 +566,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       <aside class="spec-card" aria-label="Release specs">
         <img class="spec-vinyl" src="props/vinyl-altar.webp" width="66" height="66" alt="" aria-hidden="true">
         <div class="spec-head">
-          <span>RELEASE MANIFEST · v0.3</span>
+          <span>DUAL-CHANNEL RELEASE · v0.3</span>
           <span>2026-12-03</span>
         </div>
         <ul class="spec-list">
-          <li><span>PACKAGE</span><strong>ALTAR_Beta.dmg (134 MB)</strong></li>
+          <li><span>CHANNELS</span><strong>STABLE (Mac-verified) + LATEST (auto-built)</strong></li>
           <li><span>REQUIRES</span><strong>macOS 14 Sonoma+ · Apple Silicon (M1+)</strong></li>
           <li><span>ENGINE</span><strong>Bundled Python 3.12 + Swift AVAudioEngine</strong></li>
-          <li><span>NEW IN v0.3</span><strong>Real-time AVAudioSinkNode Booth + Found-Asset UI</strong></li>
+          <li><span>TEST SUITE</span><strong>181/181 engine + 35/35 unified gate</strong></li>
           <li><span>PLUGINS</span><strong>Real macOS AUv2 / AUv3 + 40x offline print</strong></li>
           <li><span>SKINS</span><strong>Cyber Cathedral · Opium Monolith · Tokyo Velvet</strong></li>
           <li><span>HANDOFF</span><strong>1-file .altar collab bundles (.fang39 supported)</strong></li>
@@ -461,6 +581,184 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <li><span>DATA FOLDER</span><strong>~/Library/Application Support/ALTAR</strong></li>
         </ul>
       </aside>
+    </div>
+
+    <!-- DECISION D: TWO CLEAR RELEASE CARDS (STABLE + LATEST) -->
+    <div class="dl-deck" aria-label="ALTAR download channels">
+      <article class="dl-card is-stable">
+        <div>
+          <div class="dl-card-top">
+            <span class="dl-channel">STABLE · RECOMMENDED</span>
+            <span class="dl-badge verified">MAC-GATE VERIFIED · 181/181 + 35/35</span>
+          </div>
+          <h2 class="dl-title">ALTAR STABLE v0.3</h2>
+          <p class="dl-desc">Verified and heard on a real Apple Silicon Mac. Pick this build for studio sessions, vocals, live AU mixing, and client collabs.</p>
+          <div class="dl-verified-note">
+            <strong>REAL-MAC VERIFIED:</strong> Audio, AU plugins, and live vocal booth passed Mac hardware gates. Best default for sessions.
+          </div>
+        </div>
+
+        <div style="display:grid;gap:12px">
+          <a class="btn-dl" href="https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-v0.3-beta/ALTAR_Beta.dmg" download>
+            DOWNLOAD STABLE v0.3 (.DMG · 134 MB)
+          </a>
+
+          <ul class="dl-specs">
+            <li><span>PACKAGE</span><strong>ALTAR_Beta.dmg (134 MB · tag altar-v0.3-beta)</strong></li>
+            <li><span>GATES</span><strong>Real Mac audio gate · 181/181 + 35/35 suite</strong></li>
+          </ul>
+
+          <div class="dl-sha-row" title="SHA-256 checksum for ALTAR_Beta.dmg">
+            <code id="stableSha">68448ce4cffc039d5ac8eb47e36e94e30599b5282e7abe44d40de2eeb7034863</code>
+            <button class="btn-copy" type="button" data-copy="stableSha">COPY SHA</button>
+          </div>
+
+          <div class="dl-foot">
+            <span>DATE: 2026-12-03</span>
+            <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.3-beta" target="_blank" rel="noopener">GITHUB RELEASE &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="dl-card is-latest" id="latestCard">
+        <div>
+          <div class="dl-card-top">
+            <span class="dl-channel">LATEST · MAIN CI</span>
+            <span class="dl-badge caution" id="latestBadge">AUTO-BUILT · NOT YET HEARD ON A REAL MAC</span>
+          </div>
+          <h2 class="dl-title">ALTAR LATEST (BLEEDING EDGE)</h2>
+          <p class="dl-desc">Built automatically on GitHub <code>macos-15</code> from every green fix on <code>main</code> so testers can grab new features the minute they land.</p>
+          <div class="dl-warn" id="latestWarn">
+            <strong>HEADS UP:</strong> Auto-built on every green fix, not yet heard on a real Mac. Publishes automatically to <code>altar-latest</code> once <code>SITE_RELEASE_TOKEN</code> is active.
+          </div>
+        </div>
+
+        <div style="display:grid;gap:12px">
+          <a class="btn-dl-latest" id="latestDlBtn" href="https://github.com/carlo72400-pixel/0fftheprint/releases/download/altar-latest/ALTAR_Latest.dmg" download>
+            <span id="latestBtnText">DOWNLOAD LATEST (.DMG · AUTO-BUILT)</span>
+          </a>
+
+          <ul class="dl-specs">
+            <li><span>CHANNEL</span><strong id="latestCommitVal">Rolling tag altar-latest (commit a4bf6f7 · main)</strong></li>
+            <li><span>CHECKS</span><strong id="latestChecksVal">181/181 engine self-test on macos-15 arm64</strong></li>
+          </ul>
+
+          <div class="dl-sha-row" title="SHA-256 checksum for ALTAR_Latest.dmg">
+            <code id="latestShaVal">Published with every run in latest.json (altar-latest)</code>
+            <button class="btn-copy" type="button" data-copy="latestShaVal" id="latestCopyBtn" style="display:none">COPY SHA</button>
+          </div>
+
+          <div class="dl-foot">
+            <span id="latestDateVal">UPDATED: 2026-12-03</span>
+            <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-latest" target="_blank" rel="noopener">VIEW ALTAR-LATEST &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="wire-div" aria-hidden="true"></div>
+
+  <!-- WHAT WAS FIXED CHANGELOG -->
+  <section class="sec" id="changelog" aria-label="What was fixed changelog">
+    <div class="sec-head">
+      <div>
+        <p class="sec-k">RELEASE LOG // EVERY FIX TRACKED</p>
+        <h2>WHAT WAS FIXED</h2>
+        <p class="sec-sub">Fixes land on <strong>LATEST</strong> automatically from every green commit on <code>main</code>, then promote to <strong>STABLE</strong> after real-Mac audio gates.</p>
+      </div>
+      <a class="btn-sec" href="releases.json" style="min-height:42px">RELEASES.JSON</a>
+    </div>
+
+    <div class="cl-grid">
+      <article class="cl-card is-latest">
+        <div class="cl-head">
+          <div>
+            <p class="sec-k" style="color:var(--cyan);margin-bottom:3px">LATEST CHANNEL · TAG ALTAR-LATEST</p>
+            <h3>SHIPPED FIXES ON MAIN</h3>
+          </div>
+          <span class="cl-meta" id="clLatestMeta">2026-12-03 · a4bf6f7</span>
+        </div>
+        <p class="cl-summary" id="clLatestSummary">Auto-built on every green fix via <code>latest-build.yml</code> (not yet heard on a real Mac). Live notes pull automatically once <code>altar-latest</code> publishes.</p>
+        <ul class="cl-list" id="latestFixesList">
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Exact per-slot sound replacement + My Sounds</span>
+              <span class="cl-commit">0d3110c</span>
+            </div>
+            <p>Beat Lab slot dropdowns and right-click pad, rack row, and step menus now load the exact kit ref instead of failing search matching. External audio files copy cleanly into <strong>My Sounds</strong> (24-bit WAV, first 30 s) and list in the Vault.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Docked timeline across all 6 rooms</span>
+              <span class="cl-commit">72f8ec3</span>
+            </div>
+            <p>The real Arrange timeline now docks beneath Beat Lab, Vocal Booth, Mixer, DJ Deck, and Rack (resizable with HIDE / SHOW), supporting direct drops from live pads, rack rows, Vault sounds, and vocal presets.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">MAGNET ripple + silent cuts</span>
+              <span class="cl-commit">72f8ec3</span>
+            </div>
+            <p>CapCut-style <strong>MAGNET</strong> ripple editing is now on by default so cutting or deleting closes gaps cleanly, and blade-cutting inside a faded clip no longer dips volume at the seam.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Synced Beat Lab dropdowns + single-undo MIX KIT</span>
+              <span class="cl-commit">0362aac</span>
+            </div>
+            <p>Fixed <code>getState()</code> slot sync so Beat Lab dropdowns always reflect the active kit, and batched <strong>MIX KIT</strong> into one <code>/api/sound/swap</code> call so a single <code>Cmd+Z</code> reverts the whole kit shuffle.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Offline MATCH A SONG + any-word beats &amp; presets</span>
+              <span class="cl-commit">81643d8</span>
+            </div>
+            <p>Drop any song file to match tempo, key, and feel offline (zero internet or downloads). Added engine-side word-to-feel mapping (<code>altar/wordfeel.py</code>), <strong>MAKE PRESET</strong>, and <strong>RANDOMIZE</strong> in Vocal Booth.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Rolling LATEST macOS CI workflow</span>
+              <span class="cl-commit">a4bf6f7</span>
+            </div>
+            <p>Added GitHub Actions workflow <code>latest-build.yml</code> on <code>macos-15</code> to build and self-test <code>ALTAR_Latest.dmg</code> + <code>latest.json</code> on every app change to <code>main</code>.</p>
+          </li>
+        </ul>
+      </article>
+
+      <article class="cl-card is-stable">
+        <div class="cl-head">
+          <div>
+            <p class="sec-k" style="margin-bottom:3px">STABLE CHANNEL · TAG ALTAR-V0.3-BETA</p>
+            <h3>BETA v0.3 BASELINE</h3>
+          </div>
+          <span class="cl-meta">2026-12-03 · VERIFIED</span>
+        </div>
+        <p class="cl-summary">Current Mac-gate-verified DMG (<code>ALTAR_Beta.dmg</code>, 134 MB) ready for real sessions.</p>
+        <ul class="cl-list">
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Real-time AVAudioSinkNode Vocal Booth</span>
+              <span class="cl-commit">v0.3</span>
+            </div>
+            <p>11.61 ms live monitoring on wired headphones or USB interfaces, automatic dry-safe protection on Bluetooth or speakers, and recording latency alignment.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Native AVAudioEngine hardening</span>
+              <span class="cl-commit">v0.3</span>
+            </div>
+            <p>Fixed live-tweak crashes, added honest AU failure warnings with master lookahead latency compensation, strict <code>build_id</code> stale-engine auto-restart, and idle App Nap support.</p>
+          </li>
+          <li class="cl-item">
+            <div class="cl-item-top">
+              <span class="cl-item-title">Engine + found-asset UI foundation</span>
+              <span class="cl-commit">v0.3</span>
+            </div>
+            <p>Chunked HTTP/1.1 keep-alive for long stem splits, same-origin POST and path traversal protection, and Frutiger-Evil Cyber Cathedral UI with real studio hardware scans.</p>
+          </li>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -749,14 +1047,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <button class="btn-copy" type="button" data-copy="cmdXattr">COPY</button>
         </div>
 
-        <div class="cmd-label">SHA-256 CHECKSUM (ALTAR_Beta.dmg v0.3 · 134 MB)</div>
+        <div class="cmd-label">SHA-256 CHECKSUM (STABLE · ALTAR_Beta.dmg v0.3 · 134 MB)</div>
         <div class="cmd-row">
           <code id="cmdSha">68448ce4cffc039d5ac8eb47e36e94e30599b5282e7abe44d40de2eeb7034863</code>
           <button class="btn-copy" type="button" data-copy="cmdSha">COPY</button>
         </div>
 
         <p class="sha-note">
-          Found a bug or want a feature? Use the form below, or open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and send the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>.
+          Using <strong>LATEST</strong> (<code>ALTAR_Latest.dmg</code>)? Its rolling SHA-256 and commit log publish automatically inside <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-latest" target="_blank" rel="noopener"><code>altar-latest</code> / <code>latest.json</code></a>. Found a bug? Use the form below, or open <strong>04 MIXER &gt; FEEDBACK SCORECARD &gt; SAVE FEEDBACK ZIP</strong> inside ALTAR and send the zip to <a href="https://instagram.com/vamppsych" target="_blank" rel="noopener">@vamppsych</a>.
         </p>
       </div>
     </div>
@@ -883,7 +1181,8 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
       <a href="../portfolio/">PORTFOLIO</a>
       <a href="../font/">FREE FONT</a>
       <a href="SOURCES.txt">ASSET CREDITS</a>
-      <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.3-beta" target="_blank" rel="noopener">RELEASE NOTES</a>
+      <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-v0.3-beta" target="_blank" rel="noopener">STABLE v0.3</a>
+      <a href="https://github.com/carlo72400-pixel/0fftheprint/releases/tag/altar-latest" target="_blank" rel="noopener">LATEST CI</a>
     </nav>
   </div>
 </footer>
@@ -1025,6 +1324,107 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
     window.open(url, '_blank', 'noopener');
     setFbStatus('Opened pre-filled GitHub issue in a new tab.');
   });
+
+  // Live LATEST channel hydration via CORS-safe GitHub Releases API (list query avoids 404 console noise before first publish)
+  async function hydrateLatestRelease() {
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    try {
+      const resp = await fetch('https://api.github.com/repos/carlo72400-pixel/0fftheprint/releases?per_page=10', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (!resp.ok) return;
+      const releases = await resp.json();
+      if (!Array.isArray(releases)) return;
+      const latest = releases.find((r) => r && r.tag_name === 'altar-latest');
+      if (!latest) return;
+
+      const body = String(latest.body || '');
+      const dmgAsset = Array.isArray(latest.assets)
+        ? latest.assets.find((a) => a && a.name === 'ALTAR_Latest.dmg')
+        : null;
+
+      const commitMatch = body.match(/commit\s+([0-9a-f]{7,40})/i);
+      const checksMatch = body.match(/Engine self-test:\s*([^.\n]+)/i);
+      const shaMatch = body.match(/SHA-256\s+`([0-9a-f]{64})`/i);
+      const digestSha = dmgAsset && typeof dmgAsset.digest === 'string' && dmgAsset.digest.startsWith('sha256:')
+        ? dmgAsset.digest.slice(7)
+        : '';
+      const sha = (shaMatch && shaMatch[1]) || digestSha;
+      const shortCommit = commitMatch ? commitMatch[1].slice(0, 7) : 'main';
+      const pubDate = latest.published_at ? String(latest.published_at).slice(0, 10) : '';
+      const sizeMb = dmgAsset && dmgAsset.size ? (dmgAsset.size / (1024 * 1024)).toFixed(0) + ' MB' : '';
+
+      const btnText = document.getElementById('latestBtnText');
+      if (btnText && sizeMb) btnText.textContent = `DOWNLOAD LATEST (.DMG · ${sizeMb})`;
+
+      const badge = document.getElementById('latestBadge');
+      if (badge) badge.textContent = `LIVE CI ${shortCommit.toUpperCase()} · NOT HEARD ON REAL MAC`;
+
+      const commitVal = document.getElementById('latestCommitVal');
+      if (commitVal) commitVal.textContent = `altar-latest · commit ${shortCommit}` + (pubDate ? ` (${pubDate})` : '');
+
+      const checksVal = document.getElementById('latestChecksVal');
+      if (checksVal && checksMatch) checksVal.textContent = `${checksMatch[1].trim()} on macos-15 arm64`;
+
+      const shaVal = document.getElementById('latestShaVal');
+      const copyBtn = document.getElementById('latestCopyBtn');
+      if (shaVal && sha) {
+        shaVal.textContent = sha;
+        if (copyBtn) copyBtn.style.display = '';
+      }
+
+      const dateVal = document.getElementById('latestDateVal');
+      if (dateVal && pubDate) dateVal.textContent = `PUBLISHED: ${pubDate}`;
+
+      const warn = document.getElementById('latestWarn');
+      if (warn) {
+        warn.innerHTML = '<strong>HEADS UP:</strong> Auto-built on every green fix, not yet heard on a real Mac. For Mac-gate-verified audio, use <strong>STABLE v0.3</strong>.';
+      }
+
+      const clMeta = document.getElementById('clLatestMeta');
+      if (clMeta && pubDate) clMeta.textContent = `${pubDate} · ${shortCommit}`;
+
+      const clSummary = document.getElementById('clLatestSummary');
+      if (clSummary) {
+        clSummary.textContent = `Live release altar-latest (commit ${shortCommit}, built ${pubDate || 'today'} on macos-15). Not yet heard on a real Mac.`;
+      }
+
+      const changesIdx = body.indexOf('Latest changes:');
+      if (changesIdx !== -1) {
+        const lines = body.slice(changesIdx + 15).split('\n')
+          .map((l) => l.trim())
+          .filter((l) => l.startsWith('- '))
+          .slice(0, 8);
+        const listEl = document.getElementById('latestFixesList');
+        if (listEl && lines.length > 0) {
+          listEl.textContent = '';
+          lines.forEach((raw) => {
+            const clean = raw.slice(2).trim();
+            const m = clean.match(/^(\d{4}-\d{2}-\d{2})\s+(.+)$/);
+            const li = document.createElement('li');
+            li.className = 'cl-item';
+            const top = document.createElement('div');
+            top.className = 'cl-item-top';
+            const title = document.createElement('span');
+            title.className = 'cl-item-title';
+            title.textContent = m ? m[2] : clean;
+            top.appendChild(title);
+            if (m) {
+              const chip = document.createElement('span');
+              chip.className = 'cl-commit';
+              chip.textContent = m[1];
+              top.appendChild(chip);
+            }
+            li.appendChild(top);
+            listEl.appendChild(li);
+          });
+        }
+      }
+    } catch (_) {
+      // Keep clean static fallback on offline or API rate limit
+    }
+  }
+  hydrateLatestRelease();
 })();
 </script>
 </body>
