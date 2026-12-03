@@ -400,7 +400,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <a class="btn-sec" href="#playbook">READ THE MANUAL</a>
         </div>
         <div class="meta-strip">
-          <span class="chip"><strong>MACOS 12+</strong> APPLE SILICON (M1+)</span>
+          <span class="chip"><strong>MACOS 14+</strong> APPLE SILICON (M1+)</span>
           <span class="chip"><strong>ZERO</strong> ACCOUNTS OR CLOUD</span>
           <span class="chip"><strong>NO TERMINAL</strong> SELF-CONTAINED</span>
           <span class="chip"><strong>46</strong> ORIGINAL KIT SOUNDS</span>
@@ -414,7 +414,7 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
         </div>
         <ul class="spec-list">
           <li><span>PACKAGE</span><strong>ALTAR_Beta.dmg (134 MB)</strong></li>
-          <li><span>ARCHITECTURE</span><strong>Apple Silicon (arm64 / M1+)</strong></li>
+          <li><span>REQUIRES</span><strong>macOS 14 Sonoma+ · Apple Silicon (M1+)</strong></li>
           <li><span>ENGINE</span><strong>Bundled Python 3.12 + Swift AVAudioEngine</strong></li>
           <li><span>PLUGINS</span><strong>Real macOS AUv2 / AUv3 + 40x offline print</strong></li>
           <li><span>SKINS</span><strong>Cyber Cathedral · Opium Monolith · Tokyo Velvet</strong></li>
@@ -761,7 +761,8 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <li><span>Record Armed Track</span><kbd>R</kbd></li>
           <li><span>Loop Region On / Off</span><kbd>L</kbd></li>
           <li><span>Metronome Click</span><kbd>K</kbd></li>
-          <li><span>Switch Rooms 01 to 06</span><kbd>1</kbd> .. <kbd>6</kbd></li>
+          <li><span>1 Arrange · 2 Beat Lab · 3 Booth</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></li>
+          <li><span>4 Mixer · 5 DJ Deck · 6 Rack</span><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></li>
           <li><span>Toggle Media Vault</span><kbd>V</kbd></li>
         </ul>
       </div>
@@ -804,14 +805,14 @@ footer{padding:26px 0 42px;color:var(--mute);font-size:13px}
           <span class="step-n">1</span>
           <div>
             <h3>Drag ALTAR into Applications</h3>
-            <p>Open <code>ALTAR_Beta.dmg</code> and drag <strong>ALTAR.app</strong> onto the Applications folder icon. Requires an Apple Silicon Mac (M1, M2, M3, or M4) on macOS 12+. Intel Macs are not supported in this beta.</p>
+            <p>Open <code>ALTAR_Beta.dmg</code> and drag <strong>ALTAR.app</strong> onto the Applications folder icon. Requires <strong>macOS 14 Sonoma or later</strong> on an <strong>Apple Silicon Mac (M1, M2, M3, or M4)</strong>. Intel Macs and macOS 12/13 are not supported in Beta v0.2.</p>
           </div>
         </li>
         <li>
           <span class="step-n">2</span>
           <div>
-            <h3>Right-click &gt; Open &gt; Open (first launch only)</h3>
-            <p>This beta is not notarized on the App Store yet, so macOS Gatekeeper asks once. Right-click <strong>ALTAR.app</strong> in Applications, pick <strong>Open</strong>, and click <strong>Open</strong> again.</p>
+            <h3>Approve in System Settings (first launch only)</h3>
+            <p>This beta is not notarized on the App Store yet, so macOS Gatekeeper blocks the first open. Double-click <strong>ALTAR.app</strong> once, click <strong>Done</strong> on the popup, then open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to the bottom, and click <strong>Open Anyway</strong> (macOS 15 Sequoia removed the old Right-click &gt; Open shortcut).</p>
           </div>
         </li>
         <li>
