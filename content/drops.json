@@ -2,14 +2,6 @@
   "_about": "Stand-alone drop pages for the homepage timeline (cathedral.js drops(), 11/10). One row each: up = the day it went up, link = the drop's own folder, thumb = a 16:9 card inside it, go = the call to action.",
   "items": [
     {
-      "up": "2026-12-03",
-      "title": "ALTAR: free Mac DAW beta v0.3",
-      "line": "Our own 100% local beatmaker, low-latency live vocal booth, AU mixer, and 4-deck DJ rig for Apple Silicon Macs (macOS 14+). No accounts, no cloud, 134 MB DMG.",
-      "link": "altar/",
-      "thumb": "altar/card.jpg",
-      "go": "download beta"
-    },
-    {
       "up": "2026-11-29",
       "title": "SIDE QUEST: NOV 28",
       "line": "The whole run as one strip: The Gallery, Paper Tiger, then Rumble. Eighteen slides, one swipe.",
