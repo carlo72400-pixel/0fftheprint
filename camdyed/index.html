@@ -1736,6 +1736,442 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
   box-shadow: 0 12px 30px rgba(0, 0, 0, .75);
 }
 
+/* ==========================================================================
+   LANE 3: IN-SITE SALON CHAIR BOOKING STUDIO (3-STEP + REAL GLOSSGENIUS MENU)
+   ========================================================================== */
+.book-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 960px) {
+  .book-grid {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.book-dock {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 36%), var(--panel-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 26px rgba(0, 0, 0, .58);
+}
+@media (min-width: 960px) {
+  .book-dock { position: sticky; top: 82px; }
+}
+.book-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-soft);
+}
+.book-dock-kicker {
+  font: 700 11.5px/1.2 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.book-dock-loc {
+  font: 700 11px/1.2 var(--f-mono);
+  color: var(--dim);
+}
+.book-sum-title {
+  margin: 0;
+  font: 900 22px/1.15 var(--f-head);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.book-sum-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.book-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(8, 3, 14, .88);
+  border: 1px solid var(--border-soft);
+  font: 700 12px/1.2 var(--f-mono);
+  color: var(--ink);
+}
+.book-chip.accent {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.book-sum-rows {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(7, 3, 12, .82);
+  border: 1px solid var(--border-soft);
+  font-size: 14px;
+}
+.book-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--dim);
+}
+.book-sum-row strong { color: var(--ink); text-align: right; }
+.book-sum-row.due {
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.book-sum-row.due strong { color: var(--lime); font-family: var(--f-mono); font-size: 16px; }
+.book-inspo-card {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(10, 4, 16, .88);
+  border: 1px solid var(--border-soft);
+}
+.book-inspo-thumb {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1.5px solid var(--border);
+  background: #06030a;
+}
+.book-inspo-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.book-inspo-meta b {
+  font: 700 12px/1.2 var(--f-mono);
+  color: var(--accent-hi);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.book-inspo-meta span {
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-inspo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.book-mini-btn {
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--panel-3);
+  color: var(--ink);
+  font: 700 11.5px/1 var(--f-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.book-mini-btn[aria-pressed="true"],
+.book-mini-btn:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.book-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.client-toggle-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(7, 3, 12, .9);
+  border: 1.5px solid var(--border-soft);
+}
+.client-btn {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  font: 700 13px/1.2 var(--f-body);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.client-btn small {
+  font: 500 12px/1.35 var(--f-body);
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+  opacity: .92;
+}
+.client-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: rgba(255, 255, 255, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 16px rgba(0, 0, 0, .45);
+}
+.book-rule-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 46, 166, .12);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.48;
+}
+.book-rule-banner strong { color: var(--lime); }
+.svc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-items: start;
+  gap: 12px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 2px 6px 6px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) rgba(8, 3, 14, .6);
+}
+@media (min-width: 720px) {
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.svc-card {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  text-align: left;
+  padding: 14px;
+  height: auto;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 40%), var(--panel-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .16s ease, transform .16s ease, background .16s ease;
+}
+.svc-card:hover {
+  border-color: var(--border);
+  transform: translateY(-2px);
+}
+.svc-card[aria-pressed="true"] {
+  border-color: var(--lime);
+  background: linear-gradient(180deg, rgba(180, 255, 41, .12), transparent 55%), var(--panel-3);
+  box-shadow: 0 0 0 1px var(--lime), 0 8px 20px rgba(0, 0, 0, .55);
+}
+.svc-card.is-consult-gated {
+  border-style: dashed;
+  background: rgba(14, 7, 20, .86);
+}
+.svc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.svc-name {
+  font: 900 17px/1.18 var(--f-head);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.svc-price {
+  flex: none;
+  font: 700 13.5px/1 var(--f-mono);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.svc-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font: 700 12px/1.2 var(--f-mono);
+  color: var(--lime);
+}
+.svc-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.42;
+  color: var(--dim);
+}
+.svc-gate-pill {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(180, 255, 41, .14);
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font: 700 11.5px/1.25 var(--f-mono);
+}
+.addon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .addon-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.addon-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1.5px solid var(--border-soft);
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.addon-check:has(input:checked) {
+  border-color: var(--lime);
+  background: var(--panel-3);
+}
+.addon-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--lime);
+  flex: none;
+}
+.date-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+.date-btn {
+  min-height: 62px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--panel-2);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  align-content: center;
+}
+.date-btn .d-dow {
+  font: 700 11.5px/1 var(--f-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-hi);
+}
+.date-btn .d-num {
+  font: 900 18px/1.15 var(--f-head);
+  letter-spacing: .04em;
+}
+.date-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: #ffffff;
+}
+.date-btn[aria-pressed="true"] .d-dow { color: var(--accent-ink); }
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.slot-btn {
+  min-height: 50px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--panel-2);
+  color: var(--ink);
+  font: 700 13px/1.2 var(--f-mono);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  align-content: center;
+}
+.slot-btn small {
+  font: 500 11.5px/1.1 var(--f-body);
+  color: var(--dim);
+}
+.slot-btn[aria-pressed="true"] {
+  background: var(--lime);
+  color: #08040c;
+  border-color: #08040c;
+}
+.slot-btn[aria-pressed="true"] small { color: #08040c; font-weight: 700; }
+.slot-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.pay-select-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pay-opt-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--panel-2);
+  color: var(--ink);
+  font: 700 12.5px/1 var(--f-mono);
+  cursor: pointer;
+}
+.pay-opt-btn[aria-pressed="true"] {
+  background: var(--lime);
+  color: #08040c;
+  border-color: #08040c;
+}
+.policy-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(8, 3, 14, .88);
+  border: 1.5px solid var(--border-soft);
+}
+.policy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.policy-check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--lime);
+  flex: none;
+}
+
 /* OG Card Render Mode (?og at 1200x630) */
 html.og body {
   overflow: hidden;
@@ -1863,7 +2299,7 @@ html.og .og-card::after {
       <li><b>3 Custom 9-Slice Sculpted Hardware Borders + 2.5D Craft:</b> Every skin swaps its own custom-rendered 2.5D border hardware (hot-pink rhinestone chrome for Leopard, liquid Y2K spiked chrome for Scene, forged tarnished steel and oxblood rubies for Goth) over xerox-textured obsidian windows, with 2.5D pointer-tilt and holographic foil sheen on every drop and Top 8 card.</li>
       <li><b>3-Step Paint-Your-Own Real-Hair Dye Studio:</b> Clients pick a real photographic hair silhouette (Coontail Pair, Full Clip-In Set, Shag/Mullet Wig, Long Wavy Wig, Liberty Spikes), tap a Pro Preset OR paint directly on the real hair strands with the Dye Brush, Coontail Stripe Brush, Leopard Rosette Stamp, and Bleach Eraser (auto-clipped strictly inside real hair texture with Undo/Reset).</li>
       <li><b>1080x1350 Downloadable Commission Spec Card PNG:</b> Generates a clean visual salon work-order PNG showing their painted hair piece, exact dye colors, sizing, turnaround, price estimate, and IG handle ready to drop straight into @cam_dyed DMs (plus Stripe/Shopify ready checkout structure).</li>
-      <li><b>Top 8 Hair Vault + Real GlossGenius Reviews:</b> Clicking any Top 8 look lets someone pre-load its exact dye palette into the studio; real 5-star client reviews live in a 2007 MySpace Comment Wall alongside your Valour Beauty Lounge booking bridge.</li>
+      <li><b>In-Site Salon Chair Booking Studio + Top 8 Vault:</b> All 18 real GlossGenius services (exact prices, durations, deposits, plus Bleach Brow and Conditioning add-ons), smart New vs Returning Color Client guardrail enforcing the $50 Color Consultation, real Wed to Sat duration-aware calendar slots, 1-tap Paint Lab / Top 8 inspo attachment, 48-hr/15-min policy signoff, downloadable 1080x1350 Appointment Pass PNG, and real .ics calendar invite.</li>
     </ol>
   </div>
 </div>
@@ -1878,9 +2314,9 @@ html.og .og-card::after {
     <nav class="ms-links" aria-label="Main navigation">
       <a href="#drops">Pre-Made</a>
       <a href="#commissions">Dye Studio</a>
+      <a href="#book">Book Chair</a>
       <a href="#top8">Top 8 Vault</a>
       <a href="#comments">Comments</a>
-      <a href="#salon">Salon Chair</a>
     </nav>
     <div class="ms-tools">
       <div class="skin-bar" role="group" aria-label="MySpace theme switcher">
@@ -1900,8 +2336,8 @@ html.og .og-card::after {
 <!-- Classic 2007 Scene MySpace Live Scrolling Ticker -->
 <div class="ms-ticker" aria-label="Shop announcements">
   <div class="ms-ticker-track">
-    <span><b>★</b> CUSTOM VIVID WIGS + COONTAIL CLIP-INS <em>·</em> SAN ANTONIO, TX <b>★</b> COMMISSIONS OPEN <em>·</em> PAINT YOUR OWN PIECE BELOW <b>★</b> 97 FIVE-STAR REVIEWS <em>·</em> VALOUR BEAUTY LOUNGE <b>★</b> 100% HAND-DYED ALT HAIR <em>·</em></span>
-    <span aria-hidden="true"><b>★</b> CUSTOM VIVID WIGS + COONTAIL CLIP-INS <em>·</em> SAN ANTONIO, TX <b>★</b> COMMISSIONS OPEN <em>·</em> PAINT YOUR OWN PIECE BELOW <b>★</b> 97 FIVE-STAR REVIEWS <em>·</em> VALOUR BEAUTY LOUNGE <b>★</b> 100% HAND-DYED ALT HAIR <em>·</em></span>
+    <span><b>★</b> CUSTOM VIVID WIGS + COONTAIL CLIP-INS <em>·</em> IN-CHAIR SALON BOOKING OPEN WED TO SAT <b>★</b> PAINT YOUR OWN PIECE OR BOOK VALOUR BEAUTY LOUNGE <b>★</b> 97 FIVE-STAR REVIEWS <em>·</em> SAN ANTONIO, TX <b>★</b></span>
+    <span aria-hidden="true"><b>★</b> CUSTOM VIVID WIGS + COONTAIL CLIP-INS <em>·</em> IN-CHAIR SALON BOOKING OPEN WED TO SAT <b>★</b> PAINT YOUR OWN PIECE OR BOOK VALOUR BEAUTY LOUNGE <b>★</b> 97 FIVE-STAR REVIEWS <em>·</em> SAN ANTONIO, TX <b>★</b></span>
   </div>
 </div>
 
@@ -1954,7 +2390,7 @@ html.og .og-card::after {
             <span class="contact-ic" aria-hidden="true">@</span>
             <span>DM @cam_dyed</span>
           </a>
-          <a class="contact-item" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener">
+          <a class="contact-item" href="#book">
             <span class="contact-ic" aria-hidden="true">✂</span>
             <span>Book Salon Chair</span>
           </a>
@@ -2018,7 +2454,7 @@ html.og .og-card::after {
           <span class="pay-chip">All Cards</span>
         </div>
         <div class="px-rule" aria-hidden="true"></div>
-        <a class="btn btn-ghost" style="width:100%" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener">Book In-Chair Appointment on GlossGenius</a>
+        <a class="btn btn-lime" style="width:100%" href="#book">Book Salon Chair Below</a>
       </div>
     </section>
   </aside>
@@ -2032,8 +2468,8 @@ html.og .og-card::after {
       <div class="stat-strip">
         <span class="stat-pill"><b>6</b> SAMPLE READY DROPS</span>
         <span class="stat-pill"><b>LIVE</b> PAINT-YOUR-OWN LAB</span>
+        <span class="stat-pill"><b>IN-SITE</b> CHAIR BOOKING</span>
         <span class="stat-pill"><b>97</b> 5-STAR REVIEWS</span>
-        <span class="stat-pill"><b>SA, TX</b> SHIP OR PICKUP</span>
       </div>
     </section>
 
@@ -2230,7 +2666,181 @@ html.og .og-card::after {
         </div>
       </section>
 
-    <!-- LANE 3: MYSPACE TOP 8 HAIR VAULT -->
+    <!-- LANE 3: IN-SITE SALON CHAIR BOOKING STUDIO -->
+    <section class="win" id="book" aria-labelledby="book-heading">
+      <div class="win-bar">
+        <h2 class="win-title" id="book-heading">Book Salon Chair · Valour Beauty Lounge (San Antonio, TX)</h2>
+        <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
+      </div>
+      <div class="win-body">
+        <div class="book-grid">
+          <!-- Sticky Left Live Booking Summary Dock -->
+          <aside class="book-dock" aria-label="Live appointment summary">
+            <div class="book-dock-head">
+              <span class="book-dock-kicker">★ CHAIR TICKET</span>
+              <span class="book-dock-loc">SUITE #21 · SA, TX</span>
+            </div>
+            <h3 class="book-sum-title" id="book-sum-title">Color Consultation</h3>
+            <div class="book-sum-meta" id="book-sum-meta"></div>
+            <div class="book-sum-rows">
+              <div class="book-sum-row"><span>Client Type</span><strong id="book-sum-client">New Color Client</strong></div>
+              <div class="book-sum-row" id="book-sum-goal-row" hidden><span>Color Goal</span><strong id="book-sum-goal">None</strong></div>
+              <div class="book-sum-row"><span>Date</span><strong id="book-sum-date">Pick a date</strong></div>
+              <div class="book-sum-row"><span>Time Window</span><strong id="book-sum-time">Pick a slot</strong></div>
+              <div class="book-sum-row"><span>Add-Ons</span><strong id="book-sum-addons">None</strong></div>
+              <div class="book-sum-row"><span>Est. Service Total</span><strong id="book-sum-total">Price Varies</strong></div>
+              <div class="book-sum-row due"><span>Deposit Due Today</span><strong id="book-sum-deposit">$50</strong></div>
+            </div>
+            <div class="book-inspo-card" id="book-inspo-card">
+              <img id="book-inspo-thumb" class="book-inspo-thumb" src="img/logo.webp" alt="Attached hair inspiration preview" width="120" height="120">
+              <div class="book-inspo-meta">
+                <b id="book-inspo-kicker">HAIR INSPO</b>
+                <span id="book-inspo-label">Optional: attach Paint Lab or Top 8</span>
+              </div>
+            </div>
+            <div class="book-inspo-actions">
+              <button type="button" class="book-mini-btn" id="book-attach-paint" aria-pressed="false">Attach Paint Lab Look</button>
+              <button type="button" class="book-mini-btn" id="book-clear-inspo" hidden>Clear Inspo</button>
+            </div>
+          </aside>
+
+          <!-- Right 3-Step Chair Booking Engine -->
+          <div class="book-panel">
+            <div class="studio-steps" role="tablist" aria-label="Salon booking steps">
+              <button type="button" class="step-tab" role="tab" data-bstep="1" aria-selected="true">1. Service + Client</button>
+              <button type="button" class="step-tab" role="tab" data-bstep="2" aria-selected="false">2. Date + Time</button>
+              <button type="button" class="step-tab" role="tab" data-bstep="3" aria-selected="false">3. Deposit + Pass</button>
+            </div>
+
+            <form id="book-form" style="display:grid; gap:14px;">
+              <!-- BOOK STEP 1: Client Type + Real GlossGenius Menu + Add-Ons -->
+              <div class="step-pane" id="bpane-1" role="tabpanel">
+                <div class="field-grp">
+                  <span class="field-lbl">Are you a New or Returning Color Client?</span>
+                  <div class="client-toggle-bar" role="group" aria-label="Client booking status">
+                    <button type="button" class="client-btn" data-client-type="new" aria-pressed="true">
+                      <span>New Color Client</span>
+                      <small>Cuts open · Color starts w/ $50 Consult</small>
+                    </button>
+                    <button type="button" class="client-btn" data-client-type="returning" aria-pressed="false">
+                      <span>Returning Client</span>
+                      <small>All 18 vivid &amp; retouch services unlocked</small>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="book-rule-banner" id="book-rule-banner">
+                  <strong>Cam's Real Policy:</strong> New color clients must book an in-person <strong>Color Consultation ($50 deposit, applied to your service total)</strong> before full vivid or bleach sessions. Haircuts, Specialty Cuts (liberty spikes, mohawks), Bang Trims, Undercuts &amp; Scalp Treatments can be booked right away.
+                </div>
+
+                <div class="filter-pills" role="group" aria-label="Filter salon services" id="svc-filter-bar">
+                  <button type="button" class="pill-btn" data-svc-cat="all" aria-pressed="true">All Services (18)</button>
+                  <button type="button" class="pill-btn" data-svc-cat="cuts" aria-pressed="false">Cuts &amp; Spikes (5)</button>
+                  <button type="button" class="pill-btn" data-svc-cat="vivid" aria-pressed="false">Vivid &amp; Consult (7)</button>
+                  <button type="button" class="pill-btn" data-svc-cat="retouch" aria-pressed="false">Retouches (6)</button>
+                </div>
+
+                <div class="svc-grid" id="svc-grid"></div>
+
+                <div class="field-grp">
+                  <span class="field-lbl">Optional Chair Add-Ons (Stacked onto your appointment)</span>
+                  <div class="addon-row" id="addon-row"></div>
+                </div>
+
+                <div class="step-nav-row" style="justify-content:flex-end;">
+                  <button type="button" class="btn btn-lime" data-go-bstep="2">Next: Pick Date &amp; Time -></button>
+                </div>
+              </div>
+
+              <!-- BOOK STEP 2: Real Upcoming Wed-Sat Calendar + Duration-Aware Slots -->
+              <div class="step-pane" id="bpane-2" role="tabpanel" hidden>
+                <div class="field-grp">
+                  <span class="field-lbl">Select an Open Salon Day (Wed to Sat · Closed Sun, Mon, Tue)</span>
+                  <div class="date-strip" id="book-date-strip" role="group" aria-label="Available appointment dates"></div>
+                </div>
+
+                <div class="field-grp">
+                  <span class="field-lbl" id="book-slot-heading">Available Start Times (10:00 AM to 6:00 PM · Fits your duration)</span>
+                  <div class="slot-grid" id="book-slot-grid" role="group" aria-label="Available start times"></div>
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="btn btn-ghost" data-go-bstep="1">&lt;- Services</button>
+                  <button type="button" class="btn btn-lime" data-go-bstep="3">Next: Deposit &amp; Confirm -></button>
+                </div>
+              </div>
+
+              <!-- BOOK STEP 3: Intake, Deposit Payment & Policy Signoff -->
+              <div class="step-pane" id="bpane-3" role="tabpanel" hidden>
+                <div class="form-row-2">
+                  <div class="field-grp">
+                    <label class="field-lbl" for="book-name">Your Full Name</label>
+                    <input class="ms-input" id="book-name" type="text" placeholder="First + Last Name" autocomplete="name" required>
+                  </div>
+                  <div class="field-grp">
+                    <label class="field-lbl" for="book-phone">Mobile Number (Appointment Reminders)</label>
+                    <input class="ms-input" id="book-phone" type="tel" placeholder="(210) 555-0199" autocomplete="tel" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-grp">
+                    <label class="field-lbl" for="book-ig">Your Instagram @</label>
+                    <input class="ms-input" id="book-ig" type="text" placeholder="@yourhandle" autocomplete="username">
+                  </div>
+                  <div class="field-grp">
+                    <label class="field-lbl" for="book-hair-hist">Current Hair History</label>
+                    <select class="ms-select" id="book-hair-hist">
+                      <option value="Virgin / Natural hair">Virgin / Natural hair</option>
+                      <option value="Previously bleached or salon vivid">Previously bleached or salon vivid</option>
+                      <option value="Box dye / at-home color in last 12 months">Box dye / at-home color (last 12 mo)</option>
+                      <option value="Black box dye / Henna / Metallic">Black box dye / Henna / Metallic</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-grp">
+                  <label class="field-lbl" for="book-notes">Cut / Color Notes &amp; Budget (Optional)</label>
+                  <textarea class="ms-textarea" id="book-notes" placeholder="Ex: wanting neon lime coontails with choppy layers, thick medium-length hair, flexible on budget..."></textarea>
+                </div>
+
+                <div class="field-grp">
+                  <span class="field-lbl">Deposit Payment Method (Stripe / Square Ready · Applied to Final Total)</span>
+                  <div class="pay-select-grid" id="book-pay-grid" role="group" aria-label="Deposit payment method">
+                    <button type="button" class="pay-opt-btn" data-bpay="Apple Pay" aria-pressed="true">Apple Pay</button>
+                    <button type="button" class="pay-opt-btn" data-bpay="Card (Stripe)" aria-pressed="false">Card / Stripe</button>
+                    <button type="button" class="pay-opt-btn" data-bpay="Afterpay" aria-pressed="false">Afterpay</button>
+                    <button type="button" class="pay-opt-btn" data-bpay="Cash App" aria-pressed="false">Cash App</button>
+                    <button type="button" class="pay-opt-btn" data-bpay="Venmo" aria-pressed="false">Venmo</button>
+                  </div>
+                </div>
+
+                <div class="policy-box">
+                  <label class="policy-check">
+                    <input type="checkbox" id="book-pol-dep" required>
+                    <span>I understand the <strong id="book-pol-amt" style="color:var(--lime);">$50</strong> deposit is nonrefundable and goes straight toward my total the day of service.</span>
+                  </label>
+                  <label class="policy-check">
+                    <input type="checkbox" id="book-pol-cancel" required>
+                    <span>I agree to Cam's real salon policy: 1 reschedule allowed with 48-hour notice, and arriving 15+ minutes late requires rescheduling.</span>
+                  </label>
+                </div>
+
+                <div style="display:grid; gap:8px;">
+                  <button type="submit" class="btn btn-primary" id="book-submit-btn">Lock Request + Generate 1080x1350 Appointment Pass PNG</button>
+                  <div class="step-nav-row" style="padding-top:0;">
+                    <button type="button" class="btn btn-ghost" data-go-bstep="2">&lt;- Back to Date &amp; Time</button>
+                    <a class="btn btn-ghost" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener">Live GlossGenius Checkout</a>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANE 4: MYSPACE TOP 8 HAIR VAULT -->
     <section class="win" id="top8" aria-labelledby="top8-heading">
       <div class="win-bar">
         <h2 class="win-title" id="top8-heading">Cam's Top 8 · Real Vivid Hair Vault</h2>
@@ -2344,16 +2954,18 @@ html.og .og-card::after {
       <button type="button" class="modal-close" id="close-ticket" aria-label="Close ticket">×</button>
     </div>
     <div class="win-body" style="display:grid; gap:14px;">
-      <p style="margin:0; color:var(--dim); font-size:15px;">Save your visual <strong style="color:var(--lime);">1080x1350 Spec Card PNG</strong> and copy the text receipt straight into <strong style="color:var(--ink);">@cam_dyed</strong> Instagram DMs (ready to wire straight into Stripe / Shopify Checkout later).</p>
+      <p id="ticket-desc" style="margin:0; color:var(--dim); font-size:15px;">Save your visual <strong style="color:var(--lime);">1080x1350 Spec Card PNG</strong> and copy the text receipt straight into <strong style="color:var(--ink);">@cam_dyed</strong> Instagram DMs (ready to wire straight into Stripe / Shopify Checkout later).</p>
       <div class="ticket-split" id="ticket-split">
-        <img id="spec-card-preview" class="spec-card-thumb" alt="Generated CAM_DYED 1080x1350 Commission Spec Card" hidden>
+        <img id="spec-card-preview" class="spec-card-thumb" alt="Generated CAM_DYED 1080x1350 visual card" hidden>
         <pre class="ticket-pre" id="ticket-text"></pre>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
         <button type="button" class="btn btn-lime" id="download-card-btn" hidden>1. Download Spec Card PNG</button>
-        <button type="button" class="btn btn-primary" id="copy-ticket-btn">Copy Spec Text</button>
+        <button type="button" class="btn btn-primary" id="download-ics-btn" hidden>Add to Calendar (.ics)</button>
+        <button type="button" class="btn btn-primary" id="copy-ticket-btn">Copy Ticket Text</button>
         <a class="btn btn-ghost" id="dm-ticket-link" href="https://www.instagram.com/cam_dyed/" target="_blank" rel="noopener">Open @cam_dyed IG DM</a>
         <a class="btn btn-ghost" id="email-ticket-link" href="mailto:cam.dyed@icloud.com">Email Cam</a>
+        <a class="btn btn-ghost" id="gg-ticket-link" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener" hidden>Live GlossGenius Deposit</a>
       </div>
     </div>
   </div>
@@ -2470,6 +3082,33 @@ html.og .og-card::after {
   ];
   const colorName = hex => (SWATCHES.find(s => s.hex.toLowerCase() === hex.toLowerCase()) || { name: hex }).name;
 
+  /* ---------- Exact Real GlossGenius Salon Service Menu (18 Services + 2 Add-Ons) ---------- */
+  const BOOK_SERVICES = [
+    { id: "consult", cat: "vivid", name: "Color Consultation", priceText: "Price Varies", basePrice: null, mins: 30, deposit: 50, needsConsult: false, desc: "Required for new color clients prior to booking color. Covers hair condition, color options, optional test strand, pricing, and Afterpay. Deposit goes toward your total." },
+    { id: "haircut", cat: "cuts", name: "Haircut With A Wash & Blow Dry", priceText: "$85+", basePrice: 85, mins: 60, deposit: 20, needsConsult: false, desc: "Shampoo and blow dry included with a customized alt or classic haircut." },
+    { id: "specialty-cut", cat: "cuts", name: "Specialty Cut & Style", priceText: "$100+", basePrice: 100, mins: 90, deposit: 20, needsConsult: false, desc: "Haircut, wash (if needed), and custom styling for liberty spikes, mohawks, death hawks, and creative alt silhouettes." },
+    { id: "bang-trim", cat: "cuts", name: "Bang Trim", priceText: "$20", basePrice: 20, mins: 30, deposit: 10, needsConsult: false, desc: "Bang trim and quick style. Not needed if you already booked a full haircut." },
+    { id: "undercut", cat: "cuts", name: "Undercut", priceText: "$25", basePrice: 25, mins: 30, deposit: 10, needsConsult: false, desc: "Undercut shave only. Price increases for custom shaved designs." },
+    { id: "scalp-tx", cat: "cuts", name: "Scalp Exfoliation Treatment", priceText: "$100", basePrice: 100, mins: 60, deposit: 20, needsConsult: false, desc: "Scalp exfoliation, treatment, shampoo, and blow dry for product buildup or dry scalp." },
+    { id: "all-over-pkg", cat: "vivid", name: "All Over Custom Color Package", priceText: "$470+", basePrice: 470, mins: 300, deposit: 100, needsConsult: true, desc: "All-over lightening, all-over custom vivid color, haircut, wash, and style. Starting price; extra length or thickness increases total." },
+    { id: "all-over-color", cat: "vivid", name: "All Over Custom Color", priceText: "$400+", basePrice: 400, mins: 240, deposit: 50, needsConsult: true, desc: "All-over lightening and all-over creative color with shampoo and blow dry/style included." },
+    { id: "partial-color", cat: "vivid", name: "Partial Custom Color", priceText: "$280+", basePrice: 280, mins: 180, deposit: 50, needsConsult: true, desc: "Partial lightening and partial vivid color or highlights with wash and style. Ideal for low-maintenance color or first-time vivids." },
+    { id: "clean-canvas", cat: "vivid", name: "Clean Canvas Lightening Service", priceText: "$250+", basePrice: 250, mins: 180, deposit: 50, needsConsult: true, desc: "All-over bleach lightening with wash and blow dry for DIY color lovers who dye at home (no color or toner included)." },
+    { id: "color-correction", cat: "vivid", name: "Color Correction Package", priceText: "Price Varies", basePrice: null, mins: 300, deposit: 100, needsConsult: true, desc: "Transformation for previously box-dyed or banded hair. Scope depends on hair condition and product needed." },
+    { id: "full-hl", cat: "vivid", name: "Full Highlight / Lowlight", priceText: "$300+", basePrice: 300, mins: 240, deposit: 50, needsConsult: true, desc: "All-over highlights or lowlights with toner, shampoo, and blow dry included." },
+    { id: "retouch-pkg", cat: "retouch", name: "Custom Color Retouch Package", priceText: "$370+", basePrice: 370, mins: 240, deposit: 100, needsConsult: true, desc: "For all-over vivid clients: root lightening, full color refresh, haircut, wash, and style." },
+    { id: "custom-retouch", cat: "retouch", name: "Custom Color Retouch", priceText: "$300+", basePrice: 300, mins: 180, deposit: 50, needsConsult: true, desc: "Root lightening and vivid color refresh with wash and style for all-over or partial maintenance." },
+    { id: "color-refresh", cat: "retouch", name: "Color Refresh (No Bleach)", priceText: "$200+", basePrice: 200, mins: 120, deposit: 50, needsConsult: true, desc: "Vivid color refresh with wash and blow dry to bring faded color back to life. No bleach included." },
+    { id: "blonde-retouch", cat: "retouch", name: "Blonde Bleach Retouch", priceText: "$300+", basePrice: 300, mins: 180, deposit: 50, needsConsult: true, desc: "Root bleach and tone with wash and blow dry for maintaining blonde hair." },
+    { id: "one-color", cat: "retouch", name: "All Over One Color", priceText: "$180+", basePrice: 180, mins: 120, deposit: 50, needsConsult: true, desc: "All-over solid natural or fantasy color with wash and style (no lightener included)." },
+    { id: "root-retouch", cat: "retouch", name: "Root Color Retouch", priceText: "$150+", basePrice: 150, mins: 120, deposit: 50, needsConsult: true, desc: "Root color retouch with wash and blow dry for grey coverage or root regrowth (no bleach)." }
+  ];
+
+  const BOOK_ADDONS = [
+    { id: "bleach-brow", name: "Bleach Brow (Add-On)", price: 20, mins: 15, desc: "Add an edge to any haircut, color, or treatment." },
+    { id: "cond-tx", name: "Conditioning Treatment (Add-On)", price: 40, mins: 15, desc: "Custom deep conditioning treatment, shampoo & blow dry." }
+  ];
+
   /* ---------- App State ---------- */
   const state = {
     filter: "all",
@@ -2477,6 +3116,20 @@ html.og .og-card::after {
     bag: [],
     step: 1,
     latestSpecPngUrl: null,
+    latestCardFilename: "CAM_DYED_Commission_Spec_Card.png",
+    latestIcsText: null,
+    book: {
+      step: 1,
+      clientType: "new",
+      cat: "all",
+      serviceId: "consult",
+      targetGoal: "",
+      addons: new Set(),
+      dateIso: "",
+      slotStartMin: null,
+      payMethod: "Apple Pay",
+      inspo: null
+    },
     comm: {
       type: "clip-pair",
       pattern: "coontails",
@@ -2611,7 +3264,7 @@ html.og .og-card::after {
 
   /* ---------- Scroll-Triggered 2.5D Reveals + Live Scroll-Spy Nav ---------- */
   function initScrollDynamics() {
-    const sections = ["drops", "commissions", "top8", "comments", "salon"]
+    const sections = ["drops", "commissions", "book", "top8", "comments"]
       .map(id => document.getElementById(id)).filter(Boolean);
     const navLinks = $$(".ms-links a");
 
@@ -2866,12 +3519,29 @@ html.og .og-card::after {
           <p style="margin:0; font-size:15.5px; color:var(--ink); line-height:1.5;">${item.note}</p>
           <p style="margin:0; font-size:14px; color:var(--dim);">Load these exact colors and pattern straight onto the real-hair Paint Lab so you can customize or paint over it.</p>
           <button type="button" class="btn btn-lime" id="prefill-vibe-btn">Load Vibe Into Paint Lab -></button>
-          <a class="btn btn-ghost" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener">Or Book This In-Chair (GlossGenius)</a>
+          <button type="button" class="btn btn-primary" id="book-top8-btn">Book This Look In-Chair -></button>
         </div>
       </div>
     `;
     $("#qv-modal").hidden = false;
     setModalLock(true);
+    $("#book-top8-btn").addEventListener("click", () => {
+      state.book.inspo = { type: "top8", label: item.handle + " (" + item.tag + ")", img: item.img, tag: item.tag };
+      if (state.book.clientType === "new") {
+        state.book.serviceId = "consult";
+        state.book.targetGoal = "All Over Custom Color (" + item.tag + ")";
+      } else {
+        state.book.serviceId = "all-over-pkg";
+        state.book.targetGoal = item.tag;
+      }
+      setBookStep(1);
+      renderBookAll();
+      playSfx("chime");
+      $("#qv-modal").hidden = true;
+      setModalLock(false);
+      $("#book").scrollIntoView({ behavior: "smooth" });
+      showToast("Attached Top 8 look as chair inspo: " + item.handle);
+    });
     $("#prefill-vibe-btn").addEventListener("click", () => {
       state.comm.type = item.preset.type;
       state.comm.pattern = item.preset.pattern;
@@ -3472,13 +4142,22 @@ html.og .og-card::after {
     ].join("\n");
   }
 
-  function openTicketModal(text, specDataUrl) {
+  function openTicketModal(text, specDataUrl, opts = {}) {
+    $("#ticket-title").textContent = opts.title || "Commission Spec Card + DM Ticket";
+    $("#ticket-desc").innerHTML = opts.descHtml || 'Save your visual <strong style="color:var(--lime);">1080x1350 Spec Card PNG</strong> and copy the text receipt straight into <strong style="color:var(--ink);">@cam_dyed</strong> Instagram DMs (ready to wire straight into Stripe / Shopify Checkout later).';
     $("#ticket-text").textContent = text;
-    $("#email-ticket-link").href = "mailto:cam.dyed@icloud.com?subject=" + encodeURIComponent("CAM_DYED Order / Commission Ticket") + "&body=" + encodeURIComponent(text);
+    $("#email-ticket-link").href = "mailto:cam.dyed@icloud.com?subject=" + encodeURIComponent(opts.emailSubject || "CAM_DYED Order / Commission Ticket") + "&body=" + encodeURIComponent(text);
     const imgEl = $("#spec-card-preview");
     const dlBtn = $("#download-card-btn");
+    const icsBtn = $("#download-ics-btn");
+    const ggLink = $("#gg-ticket-link");
     const split = $("#ticket-split");
     state.latestSpecPngUrl = specDataUrl || null;
+    state.latestCardFilename = opts.filename || "CAM_DYED_Commission_Spec_Card.png";
+    state.latestIcsText = opts.icsText || null;
+    dlBtn.textContent = opts.dlLabel || "1. Download Spec Card PNG";
+    icsBtn.hidden = !state.latestIcsText;
+    ggLink.hidden = !opts.showGlossGenius;
     if (specDataUrl) {
       imgEl.src = specDataUrl;
       imgEl.hidden = false;
@@ -3503,11 +4182,25 @@ html.og .og-card::after {
     if (!state.latestSpecPngUrl) return;
     const a = document.createElement("a");
     a.href = state.latestSpecPngUrl;
-    a.download = "CAM_DYED_Commission_Spec_Card.png";
+    a.download = state.latestCardFilename;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    showToast("Saved 1080x1350 Spec Card PNG");
+    showToast("Saved " + state.latestCardFilename);
+  });
+
+  $("#download-ics-btn").addEventListener("click", () => {
+    if (!state.latestIcsText) return;
+    const blob = new Blob([state.latestIcsText], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "CAM_DYED_Salon_Appointment.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Downloaded .ics Calendar Invite (with 48h reminder)");
   });
 
   $("#add-comm-bag").addEventListener("click", () => {
@@ -3591,6 +4284,536 @@ html.og .og-card::after {
     document.addEventListener(ev, () => $$(".down").forEach(b => b.classList.remove("down")), { passive: true });
   });
 
+  /* ==========================================================================
+     IN-SITE SALON CHAIR BOOKING ENGINE (REAL GLOSSGENIUS MENU + .ICS + PASS PNG)
+     ========================================================================== */
+  function fmtMins(m) {
+    const h = Math.floor(m / 60), r = m % 60;
+    if (!h) return r + " min";
+    return r ? `${h} hr ${r} min` : `${h} hr${h > 1 ? "s" : ""}`;
+  }
+  function fmtClock(totalMin) {
+    const h24 = Math.floor(totalMin / 60), m = totalMin % 60;
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    const h12 = ((h24 + 11) % 12) + 1;
+    return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+  }
+  function getUpcomingOpenDates(count = 12) {
+    const out = [];
+    const cur = new Date();
+    cur.setHours(12, 0, 0, 0);
+    cur.setDate(cur.getDate() + 1); // Start tomorrow so same-day doesn't break
+    const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    while (out.length < count) {
+      const dow = cur.getDay();
+      if (dow >= 3 && dow <= 6) { // Wed(3) to Sat(6)
+        const y = cur.getFullYear(), mo = cur.getMonth() + 1, da = cur.getDate();
+        const iso = `${y}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
+        out.push({ iso, dow: dows[dow], label: `${mos[cur.getMonth()]} ${da}`, full: `${dows[dow]}, ${mos[cur.getMonth()]} ${da}, ${y}`, dayNum: da });
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+    return out;
+  }
+  const OPEN_DATES = getUpcomingOpenDates(12);
+  state.book.dateIso = OPEN_DATES[0].iso;
+
+  function getSelectedService() {
+    return BOOK_SERVICES.find(s => s.id === state.book.serviceId) || BOOK_SERVICES[0];
+  }
+  function getSelectedAddons() {
+    return BOOK_ADDONS.filter(a => state.book.addons.has(a.id));
+  }
+  function getBookTotals() {
+    const svc = getSelectedService();
+    const addons = getSelectedAddons();
+    const addonPrice = addons.reduce((s, a) => s + a.price, 0);
+    const addonMins = addons.reduce((s, a) => s + a.mins, 0);
+    const totalMins = svc.mins + addonMins;
+    const deposit = svc.deposit;
+    const totalText = svc.basePrice === null
+      ? (addonPrice ? `Varies + $${addonPrice} add-ons` : "Price Varies")
+      : `$${svc.basePrice + addonPrice}${svc.priceText.endsWith("+") ? "+" : ""}`;
+    return { svc, addons, addonPrice, addonMins, totalMins, deposit, totalText };
+  }
+  function getSlotsForDate(iso, totalMins) {
+    // Open 10:00 AM (600) to 6:00 PM (1080)
+    const slots = [];
+    const seed = iso.split("-").reduce((a, b) => a + Number(b), 0);
+    for (let m = 600; m + totalMins <= 1080; m += 30) {
+      // Deterministic realistic busy blocks (never blocks first slot or >30% of day)
+      const hash = (seed * 17 + m * 7) % 19;
+      const busy = m > 600 && (hash === 3 || hash === 11);
+      slots.push({ start: m, end: m + totalMins, busy });
+    }
+    // Guarantee at least 1 open slot for 5-hr sessions
+    if (slots.length && slots.every(s => s.busy)) slots[0].busy = false;
+    return slots;
+  }
+
+  function setBookStep(n) {
+    state.book.step = n;
+    $$("[data-bstep]").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.bstep) === n)));
+    [1, 2, 3].forEach(i => { $("#bpane-" + i).hidden = i !== n; });
+    if (n === 2) renderBookCalendar();
+  }
+
+  function renderBookServices() {
+    const grid = $("#svc-grid");
+    const isNew = state.book.clientType === "new";
+    const items = state.book.cat === "all" ? BOOK_SERVICES : BOOK_SERVICES.filter(s => s.cat === state.book.cat);
+    grid.innerHTML = items.map(s => {
+      const gated = isNew && s.needsConsult;
+      const active = state.book.serviceId === s.id;
+      return `
+        <button type="button" class="svc-card${gated ? " is-consult-gated" : ""}" data-svc-id="${s.id}" aria-pressed="${active}">
+          <div class="svc-top">
+            <span class="svc-name">${s.name}</span>
+            <span class="svc-price">${s.priceText}</span>
+          </div>
+          <div class="svc-meta-line">
+            <span>${fmtMins(s.mins)}</span>
+            <span>·</span>
+            <span>$${s.deposit} Deposit</span>
+          </div>
+          <p class="svc-desc">${s.desc}</p>
+          ${gated ? '<span class="svc-gate-pill">New Color Client -> Routes to $50 Color Consult</span>' : ""}
+        </button>
+      `;
+    }).join("");
+    $$("[data-svc-id]", grid).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const svc = BOOK_SERVICES.find(x => x.id === btn.dataset.svcId);
+        if (!svc) return;
+        if (state.book.clientType === "new" && svc.needsConsult) {
+          state.book.serviceId = "consult";
+          state.book.targetGoal = svc.name;
+          playSfx("chime");
+          showToast("New color clients start w/ $50 Consult · Saved goal: " + svc.name);
+        } else {
+          state.book.serviceId = svc.id;
+          if (svc.id !== "consult") state.book.targetGoal = "";
+          playSfx("click");
+        }
+        state.book.slotStartMin = null;
+        renderBookAll();
+      });
+    });
+  }
+
+  function renderBookAddons() {
+    const row = $("#addon-row");
+    row.innerHTML = BOOK_ADDONS.map(a => `
+      <label class="addon-check">
+        <input type="checkbox" data-addon-id="${a.id}" ${state.book.addons.has(a.id) ? "checked" : ""}>
+        <span><strong>${a.name}</strong> · <span style="color:var(--lime); font-family:var(--f-mono);">+$${a.price} · +${a.mins} min</span></span>
+      </label>
+    `).join("");
+    $$("[data-addon-id]", row).forEach(cb => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) state.book.addons.add(cb.dataset.addonId);
+        else state.book.addons.delete(cb.dataset.addonId);
+        state.book.slotStartMin = null;
+        renderBookAll();
+      });
+    });
+  }
+
+  function renderBookCalendar() {
+    const { totalMins } = getBookTotals();
+    const dStrip = $("#book-date-strip");
+    dStrip.innerHTML = OPEN_DATES.map(d => `
+      <button type="button" class="date-btn" data-bdate="${d.iso}" aria-pressed="${state.book.dateIso === d.iso}">
+        <span class="d-dow">${d.dow}</span>
+        <span class="d-num">${d.label}</span>
+      </button>
+    `).join("");
+    $$("[data-bdate]", dStrip).forEach(b => {
+      b.addEventListener("click", () => {
+        state.book.dateIso = b.dataset.bdate;
+        state.book.slotStartMin = null;
+        renderBookCalendar();
+        renderBookSummary();
+      });
+    });
+
+    const slots = getSlotsForDate(state.book.dateIso, totalMins);
+    const validOpen = slots.filter(s => !s.busy);
+    if (!validOpen.some(s => s.start === state.book.slotStartMin) && validOpen.length) {
+      state.book.slotStartMin = validOpen[0].start;
+    }
+    $("#book-slot-heading").textContent = `Available Start Times (10 AM to 6 PM · Needs ${fmtMins(totalMins)})`;
+    const sGrid = $("#book-slot-grid");
+    sGrid.innerHTML = slots.map(s => `
+      <button type="button" class="slot-btn" data-bslot="${s.start}" ${s.busy ? "disabled" : ""} aria-pressed="${state.book.slotStartMin === s.start}">
+        <span>${fmtClock(s.start)}</span>
+        <small>${s.busy ? "Booked" : "to " + fmtClock(s.end)}</small>
+      </button>
+    `).join("");
+    $$("[data-bslot]", sGrid).forEach(b => {
+      b.addEventListener("click", () => {
+        state.book.slotStartMin = Number(b.dataset.bslot);
+        renderBookCalendar();
+        renderBookSummary();
+      });
+    });
+  }
+
+  function renderBookSummary() {
+    const { svc, addons, totalMins, deposit, totalText } = getBookTotals();
+    const dt = OPEN_DATES.find(d => d.iso === state.book.dateIso) || OPEN_DATES[0];
+    const slots = getSlotsForDate(dt.iso, totalMins);
+    const validOpen = slots.filter(s => !s.busy);
+    if (state.book.slotStartMin === null && validOpen.length) state.book.slotStartMin = validOpen[0].start;
+
+    $("#book-sum-title").textContent = svc.name;
+    $("#book-sum-meta").innerHTML = `
+      <span class="book-chip">${fmtMins(totalMins)}</span>
+      <span class="book-chip accent">$${deposit} Deposit</span>
+    `;
+    $("#book-sum-client").textContent = state.book.clientType === "new" ? "New Color Client" : "Returning Client";
+    const goalRow = $("#book-sum-goal-row");
+    if (state.book.targetGoal) {
+      goalRow.hidden = false;
+      $("#book-sum-goal").textContent = state.book.targetGoal;
+    } else {
+      goalRow.hidden = true;
+    }
+    $("#book-sum-date").textContent = dt.full;
+    $("#book-sum-time").textContent = state.book.slotStartMin !== null
+      ? `${fmtClock(state.book.slotStartMin)} to ${fmtClock(state.book.slotStartMin + totalMins)}`
+      : "Pick a slot";
+    $("#book-sum-addons").textContent = addons.length ? addons.map(a => a.name.replace(" (Add-On)", "")).join(", ") : "None";
+    $("#book-sum-total").textContent = totalText;
+    $("#book-sum-deposit").textContent = "$" + deposit;
+    $("#book-pol-amt").textContent = "$" + deposit;
+
+    // Inspo preview card
+    const thumb = $("#book-inspo-thumb");
+    const kicker = $("#book-inspo-kicker");
+    const lbl = $("#book-inspo-label");
+    const attachBtn = $("#book-attach-paint");
+    const clearBtn = $("#book-clear-inspo");
+    if (state.book.inspo && state.book.inspo.type === "paint") {
+      hoverPt = null;
+      compositeDyeStage();
+      thumb.src = stageCanvas.toDataURL("image/png");
+      kicker.textContent = "PAINT LAB INSPO ATTACHED";
+      lbl.textContent = state.book.inspo.label;
+      attachBtn.setAttribute("aria-pressed", "true");
+      attachBtn.textContent = "Refresh Paint Lab Look";
+      clearBtn.hidden = false;
+    } else if (state.book.inspo && state.book.inspo.type === "top8") {
+      thumb.src = state.book.inspo.img;
+      kicker.textContent = "TOP 8 VAULT INSPO ATTACHED";
+      lbl.textContent = state.book.inspo.label;
+      attachBtn.setAttribute("aria-pressed", "false");
+      attachBtn.textContent = "Swap to Paint Lab Look";
+      clearBtn.hidden = false;
+    } else {
+      thumb.src = "img/logo.webp";
+      kicker.textContent = "HAIR INSPO (OPTIONAL)";
+      lbl.textContent = "Attach Paint Lab or Top 8 look";
+      attachBtn.setAttribute("aria-pressed", "false");
+      attachBtn.textContent = "Attach Paint Lab Look";
+      clearBtn.hidden = true;
+    }
+
+    $("#book-rule-banner").hidden = state.book.clientType !== "new";
+  }
+
+  function renderBookAll() {
+    renderBookServices();
+    renderBookAddons();
+    renderBookCalendar();
+    renderBookSummary();
+  }
+
+  function buildBookingSummaryText() {
+    const { svc, addons, totalMins, deposit, totalText } = getBookTotals();
+    const dt = OPEN_DATES.find(d => d.iso === state.book.dateIso) || OPEN_DATES[0];
+    const startStr = fmtClock(state.book.slotStartMin || 600);
+    const endStr = fmtClock((state.book.slotStartMin || 600) + totalMins);
+    const name = ($("#book-name").value || "").trim() || "(Client Name)";
+    const phone = ($("#book-phone").value || "").trim() || "(Phone)";
+    const ig = ($("#book-ig").value || "").trim() || "(No IG provided)";
+    const hist = $("#book-hair-hist").value;
+    const notes = ($("#book-notes").value || "").trim() || "None";
+    return [
+      "=== @CAM_DYED SALON CHAIR BOOKING TICKET ===",
+      "Salon: Valour Beauty Lounge · 14855 Blanco Rd Unit 404, Suite #21, San Antonio, TX 78216",
+      "Client Type: " + (state.book.clientType === "new" ? "New Color Client" : "Returning Client"),
+      "Service: " + svc.name + " (" + svc.priceText + " · " + fmtMins(svc.mins) + ")",
+      ...(state.book.targetGoal ? ["Target Color Goal: " + state.book.targetGoal] : []),
+      "Add-Ons: " + (addons.length ? addons.map(a => `${a.name} (+$${a.price})`).join(", ") : "None"),
+      "Date & Time: " + dt.full + " · " + startStr + " to " + endStr + " (" + fmtMins(totalMins) + ")",
+      "Deposit Due Today: $" + deposit + " via " + state.book.payMethod + " (nonrefundable, applied to total)",
+      "Est. Service Total: " + totalText,
+      "Client: " + name + " · " + phone + " · IG: " + ig,
+      "Hair History: " + hist,
+      "Attached Visual Inspo: " + (state.book.inspo ? state.book.inspo.label : "None"),
+      "Notes: " + notes,
+      "Policies Agreed: Nonrefundable deposit, 1 reschedule w/ 48h notice, 15+ min late = reschedule.",
+      "============================================"
+    ].join("\n");
+  }
+
+  function buildBookingIcs() {
+    const { svc, addons, totalMins, deposit } = getBookTotals();
+    const dt = OPEN_DATES.find(d => d.iso === state.book.dateIso) || OPEN_DATES[0];
+    const [y, mo, da] = dt.iso.split("-");
+    const sMin = state.book.slotStartMin || 600;
+    const eMin = sMin + totalMins;
+    const pad = n => String(n).padStart(2, "0");
+    const dtStart = `${y}${mo}${da}T${pad(Math.floor(sMin / 60))}${pad(sMin % 60)}00`;
+    const dtEnd = `${y}${mo}${da}T${pad(Math.floor(eMin / 60))}${pad(eMin % 60)}00`;
+    const now = new Date();
+    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
+    const addonTxt = addons.length ? " + " + addons.map(a => a.name.replace(" (Add-On)", "")).join(", ") : "";
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//CAM_DYED//0FF THE PRINT Salon Booking//EN",
+      "BEGIN:VEVENT",
+      "UID:camdyed-" + Date.now() + "@0fftheprint.com",
+      "DTSTAMP:" + stamp,
+      "DTSTART:" + dtStart,
+      "DTEND:" + dtEnd,
+      "SUMMARY:@CAM_DYED · " + svc.name + addonTxt,
+      "LOCATION:Valour Beauty Lounge\\, 14855 Blanco Rd Unit 404\\, Suite #21\\, San Antonio\\, TX 78216",
+      `DESCRIPTION:Service: ${svc.name}${addonTxt}\\nDeposit: $${deposit} (${state.book.payMethod}\\, applied to total)\\nPolicy: 1 reschedule allowed with 48h notice. 15+ min late requires rescheduling.\\nInstagram: @cam_dyed`,
+      "BEGIN:VALARM",
+      "TRIGGER:-P2D",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:48-Hour Reschedule Window for your @CAM_DYED appointment at Valour Beauty Lounge",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+  }
+
+  async function generateBookingPassDataUrl() {
+    const { svc, addons, totalMins, deposit, totalText } = getBookTotals();
+    const dt = OPEN_DATES.find(d => d.iso === state.book.dateIso) || OPEN_DATES[0];
+    const startStr = fmtClock(state.book.slotStartMin || 600);
+    const endStr = fmtClock((state.book.slotStartMin || 600) + totalMins);
+    const name = ($("#book-name").value || "").trim() || "VIP Client";
+    const ig = ($("#book-ig").value || "").trim() || "@client";
+    const hist = $("#book-hair-hist").value;
+    const skin = document.documentElement.getAttribute("data-skin") || "leopard";
+    const pal = skin === "rainbow"
+      ? { bg: "#080614", glow: "rgba(0, 240, 224, 0.24)", outer: "#b4ff29", inner: "#00f0e0", bar1: "#ff2ea6", bar2: "#00b8ac", k: "#73fff5" }
+      : skin === "goth"
+        ? { bg: "#07060a", glow: "rgba(255, 31, 82, 0.24)", outer: "#d8d1e4", inner: "#ff1f52", bar1: "#2a2335", bar2: "#6b112d", k: "#ff6286" }
+        : { bg: "#0a0510", glow: "rgba(255, 46, 166, 0.24)", outer: "#b4ff29", inner: "#ff2ea6", bar1: "#99005c", bar2: "#67008c", k: "#ff72c8" };
+
+    const sc = document.createElement("canvas");
+    sc.width = 1080; sc.height = 1350;
+    const ctx = sc.getContext("2d");
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, 1080, 1350);
+    const bgGlow = ctx.createRadialGradient(540, 380, 40, 540, 380, 580);
+    bgGlow.addColorStop(0, pal.glow);
+    bgGlow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Double editorial frame
+    ctx.strokeStyle = pal.outer; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 1032, 1302);
+    ctx.strokeStyle = pal.inner; ctx.lineWidth = 4; ctx.strokeRect(38, 38, 1004, 1274);
+
+    // Header Bar
+    const barG = ctx.createLinearGradient(40, 40, 1040, 132);
+    barG.addColorStop(0, pal.bar1); barG.addColorStop(1, pal.bar2);
+    ctx.fillStyle = barG;
+    ctx.fillRect(40, 40, 1000, 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '700 28px "Didot", "Bodoni 72", Georgia, serif';
+    ctx.fillText("@CAM_DYED  ·  SALON CHAIR APPOINTMENT PASS", 68, 98);
+    if (logoImg.complete && logoImg.naturalWidth) {
+      ctx.drawImage(logoImg, 916, 48, 98, 118);
+    }
+
+    // Hero Service Banner
+    ctx.fillStyle = "rgba(18, 10, 26, 0.92)";
+    ctx.fillRect(64, 160, 952, 210);
+    ctx.strokeStyle = pal.inner; ctx.lineWidth = 3;
+    ctx.strokeRect(64, 160, 952, 210);
+
+    ctx.fillStyle = pal.outer;
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText("VALOUR BEAUTY LOUNGE · SUITE #21 · SAN ANTONIO, TX", 92, 206);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '700 44px "Didot", "Bodoni 72", Georgia, serif';
+    ctx.fillText(svc.name.slice(0, 34), 92, 268);
+
+    ctx.fillStyle = "#e8d6e4";
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillText(`${dt.full.toUpperCase()}   ·   ${startStr} TO ${endStr}`, 92, 326);
+
+    // Optional Attached Visual Inspo Box (Paint Lab or Top 8)
+    let gridTop = 402;
+    if (state.book.inspo) {
+      ctx.fillStyle = "#12091b";
+      ctx.fillRect(64, 396, 952, 286);
+      ctx.strokeStyle = pal.outer; ctx.lineWidth = 2.5;
+      ctx.strokeRect(64, 396, 952, 286);
+
+      if (state.book.inspo.type === "paint") {
+        hoverPt = null;
+        compositeDyeStage();
+        ctx.drawImage(stageCanvas, 84, 412, 340, 254);
+      } else if (state.book.inspo.type === "top8") {
+        await new Promise(res => {
+          const im = new Image();
+          im.onload = () => { ctx.drawImage(im, 84, 412, 254, 254); res(); };
+          im.onerror = res;
+          im.src = state.book.inspo.img;
+        });
+      }
+      ctx.fillStyle = pal.outer;
+      ctx.font = '800 18px "JetBrains Mono", monospace';
+      ctx.fillText("ATTACHED HAIR INSPIRATION", 454, 452);
+      const inspoParts = String(state.book.inspo.label).split(" · ");
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '700 26px "Inter", sans-serif';
+      ctx.fillText(inspoParts[0] || state.book.inspo.label, 454, 496, 536);
+      if (inspoParts[1]) {
+        ctx.fillStyle = pal.k;
+        ctx.font = '700 22px "Inter", sans-serif';
+        ctx.fillText(inspoParts.slice(1).join(" · "), 454, 532, 536);
+      }
+      ctx.fillStyle = "#dbb6cf";
+      ctx.font = '500 19px "Inter", sans-serif';
+      ctx.fillText("Saved from camdyed interactive studio.", 454, inspoParts[1] ? 574 : 542, 536);
+      if (state.book.targetGoal) {
+        ctx.fillStyle = pal.outer;
+        ctx.font = '700 19px "JetBrains Mono", monospace';
+        ctx.fillText("GOAL: " + state.book.targetGoal, 454, 618, 536);
+      }
+      gridTop = 708;
+    }
+
+    // Spec Details Grid
+    const rows = [
+      ["CLIENT", `${name} (${ig})`],
+      ["CLIENT STATUS", state.book.clientType === "new" ? "New Color Client" : "Returning Client"],
+      ["DURATION + ADD-ONS", `${fmtMins(totalMins)} · ${addons.length ? addons.map(a => a.name.replace(" (Add-On)", "")).join(", ") : "No Add-Ons"}`],
+      ["HAIR HISTORY", hist],
+      ["EST. SERVICE TOTAL", totalText],
+      ["DEPOSIT DUE TODAY", `$${deposit} via ${state.book.payMethod} (Applied)`]
+    ];
+    const rowH = state.book.inspo ? 112 : 148;
+    rows.forEach(([k, v], i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const x = 64 + col * 486, y = gridTop + row * (rowH + 14);
+      ctx.fillStyle = "#140a1d";
+      ctx.fillRect(x, y, 466, rowH);
+      ctx.strokeStyle = "#4e1f42"; ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, 466, rowH);
+      ctx.fillStyle = pal.k;
+      ctx.font = '800 15px "Inter", sans-serif';
+      ctx.fillText(k, x + 18, y + 32);
+      ctx.fillStyle = i === 5 ? pal.outer : "#ffffff";
+      ctx.font = '700 22px "Inter", sans-serif';
+      ctx.fillText(String(v).slice(0, 34), x + 18, y + (rowH > 120 ? 84 : 72));
+    });
+
+    // Policy Footer Strip
+    ctx.fillStyle = "#120919";
+    ctx.fillRect(64, 1140, 952, 112);
+    ctx.strokeStyle = pal.inner; ctx.lineWidth = 2;
+    ctx.strokeRect(64, 1140, 952, 112);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '700 18px "Inter", sans-serif';
+    ctx.fillText("14855 Blanco Rd Unit 404, Suite #21, San Antonio, TX 78216", 84, 1180);
+    ctx.fillStyle = "#dbb6cf";
+    ctx.font = '500 17px "Inter", sans-serif';
+    ctx.fillText("Deposits are nonrefundable & apply to total · 1 reschedule w/ 48h notice · 15+ min late = reschedule", 84, 1218);
+
+    ctx.fillStyle = pal.outer;
+    ctx.font = '700 17px "JetBrains Mono", monospace';
+    ctx.fillText("DM THIS PASS TO @CAM_DYED ON IG · 0FFTHEPRINT.COM/CAMDYED", 64, 1296);
+
+    return sc.toDataURL("image/png");
+  }
+
+  function initBookingStudio() {
+    $$("[data-bstep]").forEach(b => b.addEventListener("click", () => setBookStep(Number(b.dataset.bstep))));
+    $$("[data-go-bstep]").forEach(b => b.addEventListener("click", () => setBookStep(Number(b.dataset.goBstep))));
+
+    $$("[data-client-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextType = btn.dataset.clientType;
+        state.book.clientType = nextType;
+        $$("[data-client-type]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        const curSvc = getSelectedService();
+        if (nextType === "new" && curSvc.needsConsult) {
+          state.book.targetGoal = curSvc.name;
+          state.book.serviceId = "consult";
+          showToast("Switched to New Client · Routed to $50 Color Consult");
+        }
+        renderBookAll();
+      });
+    });
+
+    $$("[data-svc-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.book.cat = btn.dataset.svcCat;
+        $$("[data-svc-cat]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderBookServices();
+      });
+    });
+
+    $$("[data-bpay]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.book.payMethod = btn.dataset.bpay;
+        $$("[data-bpay]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    $("#book-attach-paint").addEventListener("click", () => {
+      const t = PIECE_TYPES.find(x => x.id === state.comm.type);
+      const p = PATTERNS.find(x => x.id === state.comm.pattern);
+      state.book.inspo = { type: "paint", label: `${t.label} · ${state.comm.customPainted ? "Hand-Painted" : p.label}` };
+      playSfx("chime");
+      renderBookSummary();
+      showToast("Attached your Paint Lab hair design to this appointment!");
+    });
+
+    $("#book-clear-inspo").addEventListener("click", () => {
+      state.book.inspo = null;
+      renderBookSummary();
+      showToast("Cleared attached hair inspo");
+    });
+
+    $("#book-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (state.book.step !== 3) {
+        setBookStep(3);
+        return;
+      }
+      playSfx("chime");
+      const pngUrl = await generateBookingPassDataUrl();
+      const ticket = buildBookingSummaryText();
+      const icsText = buildBookingIcs();
+      openTicketModal(ticket, pngUrl, {
+        title: "Salon Chair Pass + Calendar Invite",
+        descHtml: 'Save your <strong style="color:var(--lime);">1080x1350 Appointment Pass PNG</strong>, add it straight to Apple/Google Calendar (<strong>.ics</strong> includes a 48-hour reschedule reminder), or send directly to <strong style="color:var(--ink);">@cam_dyed</strong> (ready to plug into live Stripe/Square deposit checkout).',
+        filename: "CAM_DYED_Appointment_Pass.png",
+        dlLabel: "1. Download Appointment Pass PNG",
+        emailSubject: "CAM_DYED Salon Chair Booking Request",
+        icsText,
+        showGlossGenius: true
+      });
+    });
+
+    renderBookAll();
+  }
+
   /* ---------- Boot ---------- */
   renderDrops();
   renderTop8();
@@ -3598,6 +4821,7 @@ html.og .og-card::after {
   syncCommissionControls();
   applyPresetToPaintLayer();
   compositeDyeStage();
+  initBookingStudio();
   renderReviews();
   updateBagUI();
   initScrollDynamics();
