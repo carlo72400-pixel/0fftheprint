@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a060d">
 <script>if (/[?&]og\b/.test(location.search)) document.documentElement.classList.add('og');</script>
 <title>@CAM_DYED · Wigs, Hair Pieces &amp; Custom Commissions</title>
-<meta name="description" content="Custom vivid wigs, coontail clip-ins, spiked hair pieces, and commissions by Cameron (@cam_dyed) in San Antonio, TX. Concept storefront by 0FF THE PRINT.">
+<meta name="description" content="Custom vivid wigs, coontail clip-ins, spiked hair pieces, and interactive paint-your-own dye commissions by Cameron (@cam_dyed) in San Antonio, TX. Concept storefront by 0FF THE PRINT.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="@CAM_DYED · Wigs, Hair Pieces &amp; Commissions">
-<meta property="og:description" content="Ready-to-ship vivid wigs, coontail clip-ins, and custom dye commissions. Built as a Y2K MySpace x 0FF THE PRINT storefront mockup.">
+<meta property="og:description" content="Ready-to-ship vivid wigs, coontail clip-ins, and an interactive paint-your-own custom hair dye studio. Built by 0FF THE PRINT.">
 <meta property="og:url" content="https://0fftheprint.com/camdyed/">
 <meta property="og:image" content="https://0fftheprint.com/camdyed/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,72 +37,81 @@
   --f-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-  /* Default Skin: Pink Leopard (pulled from Cam's 3 DM MySpace inspo pics + logo) */
+  /* Skin 1: Pink Leopard (Photoshop-photobashed plush leopard fur + Cam stickers) */
   --bg-base: #160512;
-  --panel: #0a060d;
-  --panel-2: #140a18;
-  --panel-3: #1d0e24;
-  --ink: #fff5fb;
-  --dim: #e5bed6;
-  --mute: #c497b5;
+  --panel: rgba(11, 5, 16, .93);
+  --panel-solid: #0b0510;
+  --panel-2: #150a1d;
+  --panel-3: #200f2c;
+  --ink: #fff6fb;
+  --dim: #e7c2d9;
+  --mute: #c597b6;
   --accent: #ff2ea6;
-  --accent-hi: #ff69c2;
+  --accent-hi: #ff72c8;
   --accent-ink: #09030b;
   --lime: #b4ff29;
   --cyan: #24f0e5;
-  --border: #ff2ea6;
-  --border-soft: #4e1f42;
-  --bar-grad: linear-gradient(90deg, #8e0054 0%, #63008a 52%, #99005c 100%);
+  --border: #ff3db0;
+  --border-soft: #522048;
+  --ledge: rgba(255, 46, 166, .34);
+  --bar-grad: linear-gradient(180deg, #b8006e 0%, #830052 54%, #610042 100%);
   --bar-text: #ffffff;
-  --shadow-glow: 0 0 0 2px #09030b, 0 0 0 4px rgba(255, 46, 166, .55), 0 14px 36px rgba(0, 0, 0, .72);
+  --acrylic-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(255, 46, 166, .25),
+    0 5px 0 var(--ledge),
+    0 20px 44px rgba(0, 0, 0, .82);
   --wallpaper: url("img/bg-leopard.webp");
-  --wall-scrim: linear-gradient(rgba(10, 3, 12, .12), rgba(10, 3, 12, .20));
+  --wall-scrim: linear-gradient(rgba(10, 3, 12, .12), rgba(10, 3, 12, .22));
+  --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .26), rgba(255, 46, 166, .16) 28%, rgba(180, 255, 41, .10) 52%, transparent 72%);
 }
 
-/* Skin 2: Scene Rainbow (pulled from Cam's @CAM_DYED Hello Kitty logo) */
 html[data-skin="rainbow"] {
   --bg-base: #0c0618;
-  --panel: #080612;
-  --panel-2: #120c24;
-  --panel-3: #1b1234;
+  --panel: rgba(9, 6, 20, .93);
+  --panel-solid: #090614;
+  --panel-2: #140d29;
+  --panel-3: #1e143b;
   --ink: #f6fbff;
-  --dim: #c9e6ff;
-  --mute: #9eb9d9;
+  --dim: #cbe8ff;
+  --mute: #9fb8d9;
   --accent: #00f0e0;
   --accent-hi: #73fff5;
   --accent-ink: #041317;
   --lime: #b4ff29;
   --cyan: #ff38b8;
   --border: #00f0e0;
-  --border-soft: #2e2763;
+  --border-soft: #312969;
+  --ledge: rgba(0, 240, 224, .34);
   --bar-grad: linear-gradient(90deg, #ff2ea6 0%, #b4ff29 38%, #00f0e0 72%, #a24bff 100%);
   --bar-text: #06040b;
-  --shadow-glow: 0 0 0 2px #07050f, 0 0 0 4px rgba(0, 240, 224, .55), 0 14px 36px rgba(0, 0, 0, .75);
   --wallpaper: url("img/bg-rainbow.webp");
   --wall-scrim: linear-gradient(rgba(8, 4, 18, .18), rgba(8, 4, 18, .28));
+  --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), rgba(0, 240, 224, .18) 30%, rgba(180, 255, 41, .14) 55%, transparent 74%);
 }
 
-/* Skin 3: Cyber Goth (dark alt / deathhawk chrome + crimson) */
 html[data-skin="goth"] {
   --bg-base: #050507;
-  --panel: #08080b;
-  --panel-2: #111117;
-  --panel-3: #191922;
-  --ink: #f4f2f7;
-  --dim: #cfcad8;
-  --mute: #a39cb0;
+  --panel: rgba(9, 9, 13, .94);
+  --panel-solid: #09090d;
+  --panel-2: #13131b;
+  --panel-3: #1c1b27;
+  --ink: #f5f3f8;
+  --dim: #d2cddb;
+  --mute: #a59eb3;
   --accent: #ff1f52;
-  --accent-hi: #ff5c82;
+  --accent-hi: #ff6286;
   --accent-ink: #ffffff;
-  --lime: #e2dce8;
+  --lime: #eae4f2;
   --cyan: #ff1f52;
-  --border: #9f98ad;
-  --border-soft: #2e2b38;
-  --bar-grad: linear-gradient(90deg, #1b1a22 0%, #4b1224 55%, #1b1a22 100%);
+  --border: #a79fb8;
+  --border-soft: #322f3f;
+  --ledge: rgba(255, 31, 82, .30);
+  --bar-grad: linear-gradient(180deg, #2b2636 0%, #581228 54%, #1e1624 100%);
   --bar-text: #ffffff;
-  --shadow-glow: 0 0 0 1px #444052, 0 0 0 3px rgba(255, 31, 82, .35), 0 14px 36px rgba(0, 0, 0, .82);
   --wallpaper: url("img/bg-goth.webp");
   --wall-scrim: linear-gradient(rgba(5, 4, 8, .10), rgba(5, 4, 8, .18));
+  --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), rgba(255, 31, 82, .16) 32%, transparent 68%);
 }
 
 * { box-sizing: border-box; }
@@ -115,12 +124,14 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .tilt-card { transform: none !important; }
+  .charm-float { transform: none !important; }
 }
 html.lock { overflow: hidden; }
 body {
   margin: 0;
   color: var(--ink);
-  font: 400 16px/1.5 var(--f-body);
+  font: 400 16px/1.52 var(--f-body);
   background-color: var(--bg-base);
   background-image: var(--wall-scrim), var(--wallpaper);
   background-size: auto, 460px 460px;
@@ -134,25 +145,26 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 
-/* Concept Pitch Bar (honest unlisted mockup bar matching /barelyimproved/) */
+/* Concept Pitch Bar */
 .concept {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
   padding: 6px clamp(12px, 3vw, 28px);
-  background: #070309;
-  border-bottom: 2px solid var(--border);
+  background: rgba(7, 3, 10, .96);
+  border-bottom: 1.5px solid var(--border-soft);
   font: 500 14px/1.35 var(--f-body);
   color: var(--dim);
 }
 .c-tag {
   flex: none;
   font: 700 11.5px/1 var(--f-pixel);
-  letter-spacing: .04em;
   background: var(--accent);
   color: var(--accent-ink);
   padding: 6px 9px;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 .c-txt { flex: 1 1 200px; min-width: 0; }
 .c-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -168,13 +180,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font: 700 11.5px/1 var(--f-pixel);
   background: var(--panel-2);
   border: 1px solid var(--border);
+  border-radius: 6px;
   color: var(--ink);
   cursor: pointer;
   text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 .c-btn[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
 .why {
-  background: #0c0512;
+  background: #0d0514;
   border-bottom: 2px solid var(--border);
   padding: 18px clamp(14px, 3.5vw, 32px) 22px;
 }
@@ -183,21 +197,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .why ol { margin: 0; padding-left: 1.35em; display: grid; gap: 10px; color: var(--dim); font-size: 16px; line-height: 1.5; }
 .why b { color: var(--ink); }
 
-/* Sticky Retro MySpace Top Navigation */
+/* Glossy Acrylic MySpace Top Navigation */
 .ms-nav-wrap {
   position: relative;
   z-index: 60;
-  background: rgba(8, 4, 12, .96);
-  backdrop-filter: blur(8px);
+  background: rgba(9, 4, 14, .92);
+  backdrop-filter: blur(14px);
   border-bottom: 2px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 26px rgba(0, 0, 0, .65);
 }
 @media (min-width: 761px) {
   .ms-nav-wrap { position: sticky; top: 0; }
 }
 .ms-header-inner {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 6px 12px;
+  padding: 6px 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -216,8 +231,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ms-brand .dot {
   width: 10px;
   height: 10px;
+  border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 8px var(--lime);
+  box-shadow: 0 0 10px var(--lime);
   display: inline-block;
 }
 .ms-links {
@@ -235,11 +251,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 11px;
   font: 700 11.5px/1 var(--f-pixel);
   text-decoration: none;
   color: var(--dim);
   border: 1px solid transparent;
+  border-radius: 6px;
   white-space: nowrap;
 }
 .ms-links a:hover {
@@ -251,10 +268,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 @media (max-width: 760px) {
-  .ms-links { order: 3; width: 100%; border-top: 1px solid var(--border-soft); padding-top: 2px; mask-image: linear-gradient(90deg, #000 88%, transparent 100%); }
+  .ms-links { order: 3; width: 100%; border-top: 1px solid var(--border-soft); padding-top: 3px; mask-image: linear-gradient(90deg, #000 88%, transparent 100%); }
 }
 .skin-bar {
   display: inline-flex;
@@ -263,12 +280,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 2px;
   background: var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55);
 }
 .skin-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 9px;
+  padding: 0 10px;
   border: 1px solid transparent;
+  border-radius: 6px;
   background: transparent;
   color: var(--dim);
   font: 700 11.5px/1 var(--f-pixel);
@@ -277,127 +297,176 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skin-btn[aria-pressed="true"] {
   background: var(--accent);
   color: var(--accent-ink);
-  border-color: var(--ink);
+  border-color: rgba(255, 255, 255, .75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 10px rgba(0, 0, 0, .45);
 }
 .bag-btn {
   min-height: 44px;
   padding: 0 14px;
   border: 2px solid var(--lime);
-  background: var(--panel-2);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent), var(--panel-2);
   color: var(--lime);
   font: 700 12px/1 var(--f-pixel);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 12px rgba(0, 0, 0, .5);
 }
 .bag-btn:hover { background: var(--lime); color: #08040c; }
 .bag-count {
   background: var(--accent);
   color: var(--accent-ink);
   padding: 3px 7px;
+  border-radius: 4px;
   font-size: 11px;
 }
 
 /* Main MySpace 2-Column Shell */
 .shell {
-  max-width: 1180px;
-  margin: 18px auto 64px;
-  padding: 0 clamp(10px, 2.5vw, 22px);
+  max-width: 1200px;
+  margin: 22px auto 68px;
+  padding: 0 clamp(10px, 2.5vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 22px;
   align-items: start;
 }
-@media (min-width: 940px) {
+@media (min-width: 960px) {
   .shell {
-    grid-template-columns: 332px minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: 336px minmax(0, 1fr);
+    gap: 24px;
   }
 }
 .col-left, .col-right {
   display: grid;
-  gap: 18px;
+  gap: 22px;
   min-width: 0;
 }
 
-/* Classic MySpace Window Module */
+/* Glossy Y2K Acrylic 2.5D Window Module */
+.win-wrap {
+  position: relative;
+  min-width: 0;
+}
 .win {
+  position: relative;
   background: var(--panel);
+  backdrop-filter: blur(12px);
   border: 2px solid var(--border);
-  box-shadow: var(--shadow-glow);
+  border-radius: 14px;
+  box-shadow: var(--acrylic-shadow);
   overflow: hidden;
   min-width: 0;
 }
 .win-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   background: var(--bar-grad);
   color: var(--bar-text);
   border-bottom: 2px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42);
+}
+.win-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 52% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .02));
+  pointer-events: none;
 }
 .win-title {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font: 700 12.5px/1.2 var(--f-pixel);
-  letter-spacing: .03em;
+  letter-spacing: .04em;
   text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
 }
+html[data-skin="rainbow"] .win-title { text-shadow: none; }
 .win-ctrls {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
-  gap: 4px;
+  gap: 5px;
   flex: none;
 }
 .win-ctrls span {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   display: inline-grid;
   place-items: center;
-  background: #0a060d;
+  background: rgba(10, 5, 14, .82);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
   font: 700 11px/1 var(--f-mono);
 }
-.win-body { padding: 16px; }
+.win-body { padding: 18px; }
 
-/* Checkerboard Pixel Divider */
+/* Floating 2.5D Photoshop-Cutout Charms Breaking Window Borders */
+.charm-float {
+  display: none;
+  position: absolute;
+  z-index: 25;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .78)) drop-shadow(0 0 10px rgba(255, 46, 166, .35));
+  will-change: transform;
+  transition: transform .18s ease-out;
+}
+@media (min-width: 960px) {
+  .charm-float { display: block; }
+}
+.charm-hero-star { width: 76px; top: -24px; right: -22px; transform: rotate(10deg); }
+.charm-comm-avatar { width: 78px; top: -32px; right: 56px; transform: rotate(7deg); }
+.charm-top8-spark { width: 56px; top: -24px; right: 78px; transform: rotate(-10deg); }
+
 .px-rule {
   height: 8px;
   margin: 14px 0;
+  border-radius: 4px;
   background-image: repeating-conic-gradient(var(--border) 0% 25%, #0a060d 0% 50%);
   background-size: 8px 8px;
-  opacity: .85;
+  opacity: .8;
 }
 
 /* LEFT RAIL: Profile Identity Card */
 .prof-top {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
+  grid-template-columns: 126px minmax(0, 1fr);
   gap: 14px;
   align-items: center;
 }
 .logo-stage {
   position: relative;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 46, 166, .28), rgba(180, 255, 41, .08) 62%, transparent 74%), var(--panel-2);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 46, 166, .34), rgba(180, 255, 41, .10) 60%, rgba(10, 5, 16, .6) 78%), var(--panel-2);
   border: 2px dashed var(--border);
+  border-radius: 12px;
   padding: 6px;
   aspect-ratio: 4 / 4.6;
   display: grid;
   place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 10px 22px rgba(0, 0, 0, .55);
 }
 .logo-stage img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .65));
 }
 .avatar-toggle {
   margin-top: 8px;
   width: 100%;
   min-height: 44px;
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent), var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 8px;
   color: var(--dim);
   font: 700 11.5px/1.15 var(--f-pixel);
   cursor: pointer;
@@ -420,12 +489,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 8px;
-  background: #0d1f0a;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #0d220a;
   border: 1px solid var(--lime);
   color: var(--lime);
   font: 700 11.5px/1 var(--f-pixel);
   margin-bottom: 8px;
+  box-shadow: 0 0 12px rgba(180, 255, 41, .2);
 }
 .online-dot {
   width: 8px;
@@ -446,11 +517,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .mood-box {
   margin-top: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   background: var(--panel-2);
   border-left: 4px solid var(--cyan);
+  border-radius: 0 8px 8px 0;
   font-size: 16px;
   color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .mood-box b {
   font: 700 11.5px/1 var(--f-pixel);
@@ -462,10 +535,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-ctas {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 9px;
   margin-top: 14px;
 }
+
+/* Glossy 2.5D Gel Buttons */
 .btn {
+  position: relative;
   min-height: 48px;
   padding: 10px 16px;
   display: inline-flex;
@@ -475,32 +551,34 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-decoration: none;
   cursor: pointer;
   border: 2px solid transparent;
-  font: 700 12.5px/1.15 var(--f-pixel);
+  border-radius: 10px;
+  font: 700 12.5px/1.2 var(--f-pixel);
   text-transform: uppercase;
   text-align: center;
-  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -3px 0 rgba(0, 0, 0, .28), 0 6px 16px rgba(0, 0, 0, .48);
+  transition: transform .13s ease, filter .13s ease, border-color .13s ease;
 }
-.btn:active, .btn.down, button.down { transform: translateY(1px); }
+.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn:active, .btn.down, button.down { transform: translateY(2px); }
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 100%);
   color: var(--accent-ink);
-  border-color: var(--ink);
+  border-color: rgba(255, 255, 255, .85);
 }
-.btn-primary:hover { background: var(--accent-hi); }
 .btn-lime {
-  background: var(--lime);
+  background: linear-gradient(180deg, #d2ff70 0%, var(--lime) 100%);
   color: #08040c;
   border-color: #ffffff;
 }
-.btn-lime:hover { filter: brightness(1.08); }
 .btn-ghost {
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .01)), var(--panel-2);
   color: var(--ink);
   border-color: var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 12px rgba(0, 0, 0, .42);
 }
 .btn-ghost:hover { background: var(--panel-3); border-color: var(--lime); }
 
-/* Contacting Cameron Table (Classic 2x3 MySpace Contact Box) */
+/* Contacting Cameron Table */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -509,50 +587,56 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact-item {
   min-height: 46px;
   padding: 8px 10px;
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent), var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 9px;
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 700 11.5px/1.25 var(--f-pixel);
+  font: 700 11.5px/1.3 var(--f-pixel);
   color: var(--ink);
   cursor: pointer;
   text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 3px 8px rgba(0, 0, 0, .35);
+  transition: transform .13s ease, border-color .13s ease;
 }
 .contact-item:hover {
   border-color: var(--lime);
   background: var(--panel-3);
   color: var(--lime);
+  transform: translateY(-1px);
 }
 .contact-ic {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   flex: none;
   display: grid;
   place-items: center;
   background: var(--accent);
   color: var(--accent-ink);
   font: 700 12px/1 var(--f-mono);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
 }
 
-/* Salon Chair & Policies Details Table */
+/* Salon Chair & Policies */
 .detail-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 .detail-tbl tr + tr { border-top: 1px solid var(--border-soft); }
 .detail-tbl th {
   width: 34%;
-  padding: 9px 8px 9px 0;
+  padding: 10px 8px 10px 0;
   text-align: left;
   vertical-align: top;
   font: 700 11.5px/1.3 var(--f-pixel);
   color: var(--accent-hi);
 }
 .detail-tbl td {
-  padding: 9px 0;
+  padding: 10px 0;
   color: var(--dim);
   line-height: 1.45;
 }
@@ -564,37 +648,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 10px;
 }
 .pay-chip {
-  padding: 6px 9px;
+  padding: 6px 10px;
   background: var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 6px;
   font: 700 11.5px/1 var(--f-mono);
   color: var(--ink);
 }
 
-/* RIGHT RAIL: Extended Network Hero Banner */
+/* RIGHT RAIL: Glossy Extended Network Hero Banner */
 .network-banner {
-  background: var(--panel);
-  border: 3px double var(--border);
-  box-shadow: var(--shadow-glow);
-  padding: 18px 20px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 46, 166, .12), rgba(11, 5, 16, .95) 55%), var(--panel);
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--acrylic-shadow);
+  padding: 22px 24px;
   text-align: center;
 }
 .network-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font: 700 11.5px/1.3 var(--f-pixel);
   color: var(--lime);
   letter-spacing: .06em;
 }
 .network-banner h2 {
   margin: 0 0 8px;
-  font: 900 clamp(28px, 4.2vw, 44px)/.98 var(--f-head);
+  font: 900 clamp(30px, 4.3vw, 46px)/.98 var(--f-head);
   text-transform: uppercase;
   letter-spacing: .02em;
   color: var(--ink);
+  text-shadow: 0 3px 16px rgba(255, 46, 166, .35);
 }
 .network-banner p {
   margin: 0 auto;
-  max-width: 56ch;
+  max-width: 58ch;
   color: var(--dim);
   font-size: 16px;
 }
@@ -606,13 +695,35 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 14px;
 }
 .stat-pill {
-  padding: 6px 11px;
-  background: var(--panel-2);
+  padding: 7px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent), var(--panel-2);
   border: 1px solid var(--border);
+  border-radius: 99px;
   font: 700 11.5px/1 var(--f-pixel);
   color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 .stat-pill b { color: var(--lime); }
+
+/* 2.5D Perspective Tilt + Holographic Foil Cards (Drops & Top 8) */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .16s ease-out, border-color .16s ease, box-shadow .16s ease;
+  will-change: transform;
+}
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--holo);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 6;
+}
+.tilt-card:hover::after { opacity: 1; }
 
 /* LANE 1: Pre-Made Drop Rack */
 .filter-row {
@@ -621,7 +732,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .filter-pills {
   display: flex;
@@ -631,38 +742,41 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pill-btn {
   min-height: 44px;
   padding: 0 13px;
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent), var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 8px;
   color: var(--dim);
-  font: 700 11px/1 var(--f-pixel);
+  font: 700 11.5px/1 var(--f-pixel);
   cursor: pointer;
 }
 .pill-btn[aria-pressed="true"] {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
   color: var(--accent-ink);
-  border-color: var(--ink);
+  border-color: rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 4px 12px rgba(0, 0, 0, .45);
 }
 .drop-note {
   margin: 0;
-  font: 500 12.5px/1.35 var(--f-mono);
+  font: 500 13px/1.35 var(--f-mono);
   color: var(--mute);
 }
 .drop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 16px;
 }
 .drop-card {
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 40%), var(--panel-2);
   border: 2px solid var(--border-soft);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color .15s ease, transform .15s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 24px rgba(0, 0, 0, .55);
 }
 .drop-card:hover {
   border-color: var(--border);
-  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 16px 32px rgba(0, 0, 0, .72), 0 0 18px rgba(255, 46, 166, .28);
 }
 .drop-img-btn {
   position: relative;
@@ -682,26 +796,30 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .drop-badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 5px 8px;
-  background: rgba(8, 4, 12, .94);
+  top: 9px;
+  left: 9px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(8, 4, 12, .92);
   border: 1px solid var(--lime);
   color: var(--lime);
-  font: 700 11.5px/1 var(--f-pixel);
+  font: 700 11px/1 var(--f-pixel);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .6);
 }
 .drop-price-tag {
   position: absolute;
-  bottom: 8px;
-  right: 8px;
-  padding: 6px 10px;
-  background: var(--accent);
+  bottom: 9px;
+  right: 9px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
   color: var(--accent-ink);
   border: 2px solid #09030b;
   font: 700 13px/1 var(--f-pixel);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .65);
 }
 .drop-info {
-  padding: 12px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -709,14 +827,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .drop-info h3 {
   margin: 0;
-  font: 900 20px/1.05 var(--f-head);
+  font: 900 21px/1.05 var(--f-head);
   text-transform: uppercase;
   letter-spacing: .02em;
   color: var(--ink);
 }
 .drop-specs {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--dim);
   line-height: 1.4;
 }
@@ -730,7 +848,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, .75);
+  border: 1.5px solid rgba(255, 255, 255, .78);
   display: inline-block;
 }
 .drop-actions {
@@ -738,19 +856,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   grid-template-columns: 1fr auto;
   gap: 8px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 9px;
 }
-.drop-actions .btn { min-height: 44px; padding: 8px 10px; font-size: 11px; }
+.drop-actions .btn { min-height: 44px; padding: 8px 10px; font-size: 11.5px; }
 
-/* LANE 2: Custom Commission Builder + Live Dye-Pattern Previewer */
+/* LANE 2: 3-STEP PAINT-YOUR-OWN REAL-HAIR COMMISSION STUDIO */
 .comm-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
-@media (min-width: 780px) {
+@media (min-width: 820px) {
   .comm-layout {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: start;
   }
   .comm-preview-col {
@@ -759,31 +877,68 @@ button, input, select, textarea { font: inherit; color: inherit; }
   }
 }
 .dye-stage-wrap {
-  background: #06030a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(6, 3, 11, .95)), #06030b;
   border: 2px solid var(--border);
-  padding: 12px;
+  border-radius: 14px;
+  padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 12px 28px rgba(0, 0, 0, .68);
 }
 .dye-stage-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+.dye-stage-badge {
   font: 700 11.5px/1.2 var(--f-pixel);
   color: var(--lime);
 }
+.canvas-quick-acts {
+  display: inline-flex;
+  gap: 6px;
+}
+.mini-act-btn {
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 7px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  color: var(--ink);
+  font: 700 11px/1 var(--f-pixel);
+  cursor: pointer;
+}
+.mini-act-btn:hover { border-color: var(--lime); color: var(--lime); }
+
 .dye-canvas-box {
   position: relative;
-  border: 1px solid var(--border-soft);
-  background: radial-gradient(circle at 50% 35%, #231130 0%, #09050e 76%);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 11px;
+  background: radial-gradient(circle at 50% 42%, #241033 0%, #09040f 78%);
   overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, .75);
 }
 #dye-canvas {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 560 / 370;
+  aspect-ratio: 640 / 480;
 }
+.paint-tip {
+  margin: 8px 0 0;
+  font: 500 13px/1.35 var(--f-mono);
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.paint-tip b { color: var(--lime); }
+
 .dye-readout {
   margin-top: 10px;
   display: grid;
@@ -794,6 +949,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 8px 10px;
   background: var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 8px;
 }
 .read-cell span {
   display: block;
@@ -808,9 +964,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .est-box {
   margin-top: 12px;
-  padding: 14px;
-  background: var(--panel-3);
+  padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(180, 255, 41, .08), transparent), var(--panel-3);
   border: 2px solid var(--lime);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 20px rgba(0, 0, 0, .45);
 }
 .est-top {
   display: flex;
@@ -823,23 +981,51 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--lime);
 }
 .est-price {
-  font: 900 34px/1 var(--f-head);
+  font: 900 36px/1 var(--f-head);
   color: var(--ink);
 }
 .est-sub {
   margin: 6px 0 0;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--dim);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
-.comm-form {
+/* 3-Step Studio Dock Tabs */
+.step-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 4px;
+  background: #07030c;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+}
+.step-tab {
+  min-height: 46px;
+  padding: 8px 6px;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dim);
+  font: 700 11px/1.2 var(--f-pixel);
+  cursor: pointer;
+  text-align: center;
+}
+.step-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent));
+  color: var(--accent-ink);
+  border-color: rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.step-pane {
   display: grid;
   gap: 14px;
 }
 .field-grp {
   display: grid;
-  gap: 6px;
+  gap: 7px;
 }
 .field-lbl {
   font: 700 11.5px/1.2 var(--f-pixel);
@@ -848,16 +1034,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .choice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
+  gap: 7px;
 }
 .choice-btn {
-  min-height: 44px;
+  min-height: 46px;
   padding: 8px 10px;
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent), var(--panel-2);
   border: 1.5px solid var(--border-soft);
+  border-radius: 9px;
   color: var(--dim);
-  font: 700 12px/1.2 var(--f-mono);
+  font: 700 12px/1.25 var(--f-mono);
   cursor: pointer;
   text-align: left;
   display: flex;
@@ -873,10 +1060,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--panel-3);
   border-color: var(--lime);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--lime);
+  box-shadow: inset 0 0 0 1px var(--lime), 0 4px 12px rgba(0, 0, 0, .4);
 }
 .choice-btn[aria-pressed="true"] small { color: var(--lime); }
 
+/* Compact Paint Mode & Swatch Dock (10 clean swatches, zero clutter!) */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.target-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.target-btn {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1.5px solid var(--border-soft);
+  color: var(--dim);
+  font: 700 11px/1.2 var(--f-mono);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.target-btn[aria-pressed="true"] {
+  border-color: var(--lime);
+  color: var(--ink);
+  background: var(--panel-3);
+}
 .swatch-row {
   display: flex;
   flex-wrap: wrap;
@@ -884,8 +1101,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .sw-btn {
   min-height: 44px;
-  padding: 6px 9px;
-  border-radius: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
   border: 1.5px solid var(--border-soft);
   background: var(--panel-2);
   color: var(--ink);
@@ -899,7 +1116,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, .75);
+  border: 1.5px solid rgba(255, 255, 255, .82);
   flex: none;
 }
 .sw-btn[aria-pressed="true"] {
@@ -907,6 +1124,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--panel-3);
   box-shadow: inset 0 0 0 1px var(--lime);
 }
+
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+}
+.size-row input[type="range"] {
+  flex: 1;
+  min-height: 32px;
+  accent-color: var(--lime);
+}
+
 .form-row-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -918,6 +1151,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 10px 12px;
   background: #07040b;
   border: 1.5px solid var(--border-soft);
+  border-radius: 8px;
   color: var(--ink);
   font: 500 16px/1.35 var(--f-body);
 }
@@ -926,14 +1160,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   outline: none;
 }
 .ms-textarea { min-height: 82px; resize: vertical; }
-.comm-cta-row {
-  display: grid;
-  grid-template-columns: 1fr;
+.step-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px;
+  padding-top: 4px;
 }
-@media (min-width: 540px) {
-  .comm-cta-row { grid-template-columns: 1.3fr 1fr; }
-}
+.step-nav-row .btn { flex: 1 1 150px; }
 
 /* LANE 3: MySpace Top 8 Hair Vault */
 .top8-head {
@@ -942,30 +1176,34 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .top8-head p { margin: 0; font-size: 16px; color: var(--dim); }
 .top8-head b { color: var(--lime); }
 .top8-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
 }
 @media (min-width: 640px) {
   .top8-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .t8-card {
-  background: var(--panel-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 45%), var(--panel-2);
   border: 2px solid var(--border-soft);
-  padding: 8px;
+  border-radius: 11px;
+  padding: 9px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   cursor: pointer;
   text-align: center;
-  transition: border-color .14s ease, transform .14s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 20px rgba(0, 0, 0, .52);
 }
-.t8-card:hover { border-color: var(--lime); transform: translateY(-2px); }
+.t8-card:hover {
+  border-color: var(--lime);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 14px 28px rgba(0, 0, 0, .72), 0 0 14px rgba(180, 255, 41, .22);
+}
 .t8-name {
   font: 700 11.5px/1.25 var(--f-pixel);
   color: var(--accent-hi);
@@ -978,7 +1216,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center 20%;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
 }
 .t8-tag {
   font: 700 11.5px/1.2 var(--f-mono);
@@ -989,9 +1228,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cmt-form {
   display: grid;
   gap: 10px;
-  padding: 14px;
+  padding: 15px;
   background: var(--panel-2);
   border: 1.5px dashed var(--border);
+  border-radius: 11px;
   margin-bottom: 16px;
 }
 .cmt-form-top {
@@ -1008,12 +1248,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .cmt-row {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 94px minmax(0, 1fr);
   border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
   background: var(--panel-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 @media (min-width: 560px) {
-  .cmt-row { grid-template-columns: 126px minmax(0, 1fr); }
+  .cmt-row { grid-template-columns: 128px minmax(0, 1fr); }
 }
 .cmt-who {
   padding: 12px 8px;
@@ -1028,25 +1271,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cmt-av {
   width: 48px;
   height: 48px;
+  border-radius: 10px;
   border: 2px solid var(--border);
   background: var(--bar-grad);
   color: var(--bar-text);
   display: grid;
   place-items: center;
   font: 700 16px/1 var(--f-pixel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
 }
 .cmt-name {
-  font: 700 11px/1.2 var(--f-pixel);
+  font: 700 11.5px/1.2 var(--f-pixel);
   color: var(--ink);
   word-break: break-word;
 }
 .cmt-stars {
-  font: 700 11px/1 var(--f-mono);
+  font: 700 11.5px/1 var(--f-mono);
   color: var(--lime);
   letter-spacing: 1px;
 }
 .cmt-body {
-  padding: 12px 14px;
+  padding: 12px 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1081,21 +1326,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Footer */
 .ms-foot {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto 24px;
-  padding: 0 clamp(10px, 2.5vw, 22px) max(24px, env(safe-area-inset-bottom));
+  padding: 0 clamp(10px, 2.5vw, 24px) max(24px, env(safe-area-inset-bottom));
 }
 .ms-foot-box {
   background: var(--panel);
+  backdrop-filter: blur(10px);
   border: 2px solid var(--border-soft);
+  border-radius: 12px;
   padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 18px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--dim);
+  box-shadow: var(--acrylic-shadow);
 }
 .ms-foot-links {
   display: flex;
@@ -1106,19 +1354,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  font: 700 11px/1 var(--f-pixel);
+  font: 700 11.5px/1 var(--f-pixel);
   color: var(--accent-hi);
   text-decoration: none;
 }
 .ms-foot-links a:hover { color: var(--lime); }
 
-/* Slide-Out Shopping Bag Drawer & Modals */
+/* Modals & Slide-Out Bag */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(5, 2, 9, .82);
-  backdrop-filter: blur(4px);
+  background: rgba(5, 2, 9, .84);
+  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 14px;
@@ -1128,13 +1376,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   inset: 0;
   z-index: 130;
   background: rgba(5, 2, 9, .78);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: flex-end;
 }
 .drawer {
   width: min(440px, 100%);
   height: 100%;
-  background: var(--panel);
+  background: var(--panel-solid);
   border-left: 3px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -1162,52 +1411,48 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 10px;
   background: var(--panel-2);
   border: 1px solid var(--border-soft);
+  border-radius: 10px;
 }
 .bag-item img {
   width: 68px;
   height: 68px;
   object-fit: cover;
+  border-radius: 7px;
   border: 1px solid var(--border);
 }
-.bag-thumb-custom {
-  width: 68px;
-  height: 68px;
-  border: 1px solid var(--lime);
-  display: grid;
-  place-items: center;
-  font: 700 10px/1.1 var(--f-pixel);
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 1px 3px #000;
-}
-.bag-item h4 { margin: 0 0 3px; font: 700 14px/1.2 var(--f-body); color: var(--ink); }
-.bag-item p { margin: 0; font-size: 12.5px; color: var(--dim); }
+.bag-item h4 { margin: 0 0 3px; font: 700 15px/1.2 var(--f-body); color: var(--ink); }
+.bag-item p { margin: 0; font-size: 13px; color: var(--dim); }
 .rm-btn {
   min-width: 44px;
   min-height: 44px;
+  border-radius: 8px;
   background: #230916;
   border: 1px solid var(--border);
   color: var(--ink);
-  font: 700 12px/1 var(--f-pixel);
+  font: 700 13px/1 var(--f-pixel);
   cursor: pointer;
 }
 .rm-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
 .modal-box {
-  width: min(680px, 100%);
+  width: min(720px, 100%);
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--panel);
+  background: var(--panel-solid);
   border: 2px solid var(--border);
-  box-shadow: var(--shadow-glow);
+  border-radius: 14px;
+  box-shadow: var(--acrylic-shadow);
 }
 .modal-close {
+  position: relative;
+  z-index: 2;
   min-width: 44px;
   min-height: 44px;
+  border-radius: 8px;
   background: #0a060d;
   border: 1.5px solid #fff;
   color: #fff;
-  font: 700 13px/1 var(--f-pixel);
+  font: 700 14px/1 var(--f-pixel);
   cursor: pointer;
 }
 .modal-close:hover { background: var(--lime); color: #08040c; border-color: #08040c; }
@@ -1223,13 +1468,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 10px;
   border: 2px solid var(--border);
+}
+.ticket-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 620px) {
+  .ticket-split.has-card { grid-template-columns: 230px minmax(0, 1fr); align-items: start; }
+}
+.spec-card-thumb {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid var(--lime);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .65);
 }
 .ticket-pre {
   margin: 0;
   padding: 14px;
   background: #06030a;
   border: 1.5px dashed var(--lime);
+  border-radius: 10px;
   color: var(--ink);
   font: 500 13px/1.55 var(--f-mono);
   white-space: pre-wrap;
@@ -1242,11 +1503,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transform: translateX(-50%);
   z-index: 200;
   padding: 12px 18px;
+  border-radius: 10px;
   background: var(--lime);
   color: #08040c;
   border: 2px solid #08040c;
   font: 700 12px/1.2 var(--f-pixel);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .7);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .75);
 }
 
 /* OG Card Render Mode (?og at 1200x630) */
@@ -1273,6 +1535,7 @@ html.og .og-card {
   height: 550px;
   background: #09050e;
   border: 4px solid #ff2ea6;
+  border-radius: 20px;
   box-shadow: 0 0 0 6px #09050e, 0 0 0 10px #b4ff29;
   padding: 30px 36px;
   align-items: center;
@@ -1282,6 +1545,7 @@ html.og .og-card {
   place-items: center;
   background: radial-gradient(circle, rgba(255, 46, 166, .35), rgba(180, 255, 41, .1) 68%, transparent 80%);
   border: 2px dashed #ff2ea6;
+  border-radius: 14px;
   height: 100%;
   padding: 18px;
 }
@@ -1291,6 +1555,7 @@ html.og .og-card {
   display: inline-block;
   width: max-content;
   padding: 8px 12px;
+  border-radius: 6px;
   background: #b4ff29;
   color: #08040c;
   font: 700 15px/1 var(--f-pixel);
@@ -1316,6 +1581,7 @@ html.og .og-card {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 8px;
   border: 2px solid #ff2ea6;
 }
 </style>
@@ -1330,7 +1596,7 @@ html.og .og-card {
   <div class="og-right">
     <span class="og-kicker">0FF THE PRINT x @CAM_DYED · SA, TX</span>
     <h1>WIGS, HAIR PIECES &amp; COMMISSIONS</h1>
-    <p>Ready-to-ship vivid drops, coontail clip-ins, custom dye builder &amp; salon chair booking.</p>
+    <p>Ready-to-ship vivid drops, interactive paint-your-own dye studio &amp; salon chair booking.</p>
     <div class="og-thumbs">
       <img src="img/h05.webp" alt="" width="500" height="500">
       <img src="img/h03.webp" alt="" width="500" height="500">
@@ -1351,19 +1617,18 @@ html.og .og-card {
 </div>
 <div class="why" id="why-panel" hidden>
   <div class="why-inner">
-    <h2>Built for Cameron (@cam_dyed) · Wigs, Hair Pieces &amp; Custom Commissions</h2>
+    <h2>Built for Cameron (@cam_dyed) · Glossy 2.5D MySpace Storefront + Paint-Your-Own Dye Studio</h2>
     <ol>
-      <li><b>Hybrid 2007 Scene MySpace x 0TP Craft:</b> Starts on your pink-and-black leopard MySpace vibe with your actual @CAM_DYED logo, plus a live 3-skin switcher (Pink Leopard, Scene Rainbow, Cyber Goth) so you can test looks instantly.</li>
-      <li><b>Pre-Made Drop Rack + Live Bag:</b> Ready-to-ship wigs, coontail clip-ins, and spiked pieces with category filters, quick-view specs, and a slide-out bag. Currently filled with sample pieces using your real GlossGenius dye photos so we can swap in real inventory photos as soon as you shoot them.</li>
-      <li><b>Interactive Custom Commission Builder + Live Dye Previewer:</b> Clients pick piece type, dye pattern (coontails, split dye, money piece, rainbow prism, acid dip, leopard spots), base and accent colors, length, cap/clip fit, and timeline while watching a live visual preview and ballpark total update in real time.</li>
-      <li><b>Top 8 Hair Vault -> 1-Click Commission Prefill:</b> Your real vivid client work in a classic MySpace Top 8 grid. Clicking any look lets someone hit "Commission This Vibe" to auto-load that exact pattern and color palette into the custom builder.</li>
-      <li><b>Real Reviews as a 2007 MySpace Comment Wall:</b> Pulls your real 5-star GlossGenius testimonials into a nostalgic comment table, plus a live bridge to your Valour Beauty Lounge booking link, hours, and policies.</li>
-      <li><b>1-Tap DM Order Ticket (Stripe/Shopify Ready):</b> Both the bag and commission builder output a clean copyable spec receipt with a direct @cam_dyed IG DM button and Apple Pay / Cash App / Venmo / Afterpay support, structured to drop in Stripe or Shopify Checkout whenever you are ready.</li>
+      <li><b>Photoshop-Photobashed MySpace Wallpapers + 3 Live Skins:</b> Built in Adobe Photoshop from real leopard fur, holographic glitter, gothic lace, and your own cutout Scene Kitty and illustrated portrait, with 1-tap switching between Pink Leopard, Scene Rainbow, and Cyber Goth.</li>
+      <li><b>Glossy Y2K Acrylic 2.5D Craft:</b> Beveled acrylic obsidian windows, specular glass bars, floating Photoshop-cutout charms breaking past window corners, and 2.5D pointer-tilt + holographic foil sheen on every drop and Top 8 card.</li>
+      <li><b>3-Step Paint-Your-Own Real-Hair Dye Studio:</b> Clients pick a real photographic hair silhouette (Coontail Pair, Full Clip-In Set, Shag/Mullet Wig, Long Wavy Wig, Liberty Spikes), tap a Pro Preset OR paint directly on the real hair strands with the Dye Brush, Coontail Stripe Brush, Leopard Rosette Stamp, and Bleach Eraser (auto-clipped strictly inside real hair texture with Undo/Reset).</li>
+      <li><b>1080x1350 Downloadable Commission Spec Card PNG:</b> Generates a clean visual salon work-order PNG showing their painted hair piece, exact dye colors, sizing, turnaround, price estimate, and IG handle ready to drop straight into @cam_dyed DMs (plus Stripe/Shopify ready checkout structure).</li>
+      <li><b>Top 8 Hair Vault + Real GlossGenius Reviews:</b> Clicking any Top 8 look lets someone pre-load its exact dye palette into the studio; real 5-star client reviews live in a 2007 MySpace Comment Wall alongside your Valour Beauty Lounge booking bridge.</li>
     </ol>
   </div>
 </div>
 
-<!-- Sticky MySpace Header + Live 3-Skin Switcher + Bag -->
+<!-- Sticky Acrylic MySpace Header + Live 3-Skin Switcher + Bag -->
 <header class="ms-nav-wrap">
   <div class="ms-header-inner">
     <a class="ms-brand" href="#top">
@@ -1372,7 +1637,7 @@ html.og .og-card {
     </a>
     <nav class="ms-links" aria-label="Main navigation">
       <a href="#drops">Pre-Made</a>
-      <a href="#commissions">Commissions</a>
+      <a href="#commissions">Dye Studio</a>
       <a href="#top8">Top 8 Vault</a>
       <a href="#comments">Comments</a>
       <a href="#salon">Salon Chair</a>
@@ -1395,7 +1660,6 @@ html.og .og-card {
 <main class="shell" id="top">
   <!-- LEFT COLUMN: Profile, Contact Box, Salon Chair Bridge -->
   <aside class="col-left">
-    <!-- Profile Identity Module -->
     <section class="win" aria-label="Cameron profile">
       <div class="win-bar">
         <h2 class="win-title">xX_CAM_DYED_Xx</h2>
@@ -1423,12 +1687,11 @@ html.og .og-card {
 
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#drops">Shop Pre-Made Drops</a>
-          <a class="btn btn-lime" href="#commissions">Build Custom Commission</a>
+          <a class="btn btn-lime" href="#commissions">Paint Custom Commission</a>
         </div>
       </div>
     </section>
 
-    <!-- Classic MySpace Contacting Box -->
     <section class="win" aria-label="Contact Cameron">
       <div class="win-bar">
         <h2 class="win-title">Contacting Cam_dyed</h2>
@@ -1446,7 +1709,7 @@ html.og .og-card {
           </a>
           <a class="contact-item" href="#commissions">
             <span class="contact-ic" aria-hidden="true">★</span>
-            <span>Custom Request</span>
+            <span>Paint A Piece</span>
           </a>
           <a class="contact-item" href="mailto:cam.dyed@icloud.com?subject=CAM_DYED%20Hair%20Piece%20Inquiry">
             <span class="contact-ic" aria-hidden="true">✉</span>
@@ -1464,7 +1727,6 @@ html.og .og-card {
       </div>
     </section>
 
-    <!-- Salon Chair Bridge & Policies (Classic MySpace Details Box) -->
     <section class="win" id="salon" aria-label="Salon chair booking and policies">
       <div class="win-bar">
         <h2 class="win-title">Salon Chair + Policies</h2>
@@ -1510,20 +1772,22 @@ html.og .og-card {
     </section>
   </aside>
 
-  <!-- RIGHT COLUMN: Network Banner, Pre-Made Drops, Commission Builder, Top 8, Comments -->
+  <!-- RIGHT COLUMN: Hero Banner, Pre-Made Drops, 3-Step Dye Studio, Top 8, Comments -->
   <div class="col-right">
-    <!-- Extended Network Hero Banner -->
-    <section class="network-banner" aria-label="Storefront intro">
-      <p class="network-kicker">★ @CAM_DYED IS IN YOUR EXTENDED NETWORK ★</p>
-      <h2>Custom Vivid Wigs, Coontails &amp; Hair Pieces</h2>
-      <p>Hand-dyed alt hair crafted by a licensed San Antonio color specialist. Grab a ready-to-ship 1-of-1 drop below or build your own custom dye commission from scratch.</p>
-      <div class="stat-strip">
-        <span class="stat-pill"><b>6</b> SAMPLE READY DROPS</span>
-        <span class="stat-pill"><b>6</b> LIVE DYE PATTERNS</span>
-        <span class="stat-pill"><b>97</b> 5-STAR REVIEWS</span>
-        <span class="stat-pill"><b>SA, TX</b> SHIP OR PICKUP</span>
-      </div>
-    </section>
+    <div class="win-wrap">
+      <img class="charm-float charm-hero-star" data-parallax="0.06" src="img/charm-heartstar.webp" alt="" aria-hidden="true" width="132" height="130">
+      <section class="network-banner" aria-label="Storefront intro">
+        <p class="network-kicker">★ @CAM_DYED IS IN YOUR EXTENDED NETWORK ★</p>
+        <h2>Custom Vivid Wigs, Coontails &amp; Hair Pieces</h2>
+        <p>Hand-dyed alt hair crafted by a licensed San Antonio color specialist. Grab a ready-to-ship 1-of-1 drop below or paint your own custom piece in the Dye Studio.</p>
+        <div class="stat-strip">
+          <span class="stat-pill"><b>6</b> SAMPLE READY DROPS</span>
+          <span class="stat-pill"><b>LIVE</b> PAINT-YOUR-OWN LAB</span>
+          <span class="stat-pill"><b>97</b> 5-STAR REVIEWS</span>
+          <span class="stat-pill"><b>SA, TX</b> SHIP OR PICKUP</span>
+        </div>
+      </section>
+    </div>
 
     <!-- LANE 1: PRE-MADE DROP RACK -->
     <section class="win" id="drops" aria-labelledby="drops-heading">
@@ -1546,144 +1810,194 @@ html.og .og-card {
       </div>
     </section>
 
-    <!-- LANE 2: CUSTOM COMMISSION BUILDER + INTERACTIVE DYE-PATTERN PREVIEWER -->
-    <section class="win" id="commissions" aria-labelledby="comm-heading">
-      <div class="win-bar">
-        <h2 class="win-title" id="comm-heading">Custom Commission Studio · Live Dye Previewer</h2>
-        <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
-      </div>
-      <div class="win-body">
-        <div class="comm-layout">
-          <!-- Left side of builder: Live Canvas Preview + Ballpark Quote -->
-          <div class="comm-preview-col">
-            <div class="dye-stage-wrap">
-              <div class="dye-stage-head">
-                <span id="sim-mode-label">LIVE DYE SIM · COONTAIL STRIPES</span>
-                <span>INTERACTIVE</span>
-              </div>
-              <div class="dye-canvas-box">
-                <canvas id="dye-canvas" width="560" height="370" aria-label="Live custom hair piece dye pattern preview"></canvas>
-              </div>
-              <div class="dye-readout">
-                <div class="read-cell">
-                  <span>PIECE SILHOUETTE</span>
-                  <strong id="read-type">Coontail Clip-In Pair</strong>
-                </div>
-                <div class="read-cell">
-                  <span>DYE PATTERN</span>
-                  <strong id="read-pattern">Coontail Stripes</strong>
-                </div>
-                <div class="read-cell">
-                  <span>COLOR PALETTE</span>
-                  <strong id="read-colors">Jet Black + Neon Lime</strong>
-                </div>
-                <div class="read-cell">
-                  <span>LENGTH + TURNAROUND</span>
-                  <strong id="read-fit">18" Mid · 2-3 Weeks</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="est-box" aria-live="polite">
-              <div class="est-top">
-                <span class="est-label">ESTIMATED STARTING TOTAL</span>
-                <span class="est-price" id="est-price">$75+</span>
-              </div>
-              <p class="est-sub" id="est-sub">Includes custom vivid dye work + heat styling. Deposit locks your slot; Cam confirms exact quote via IG DM.</p>
-            </div>
-          </div>
-
-          <!-- Right side of builder: Controls -->
-          <form class="comm-form" id="comm-form">
-            <div class="field-grp">
-              <span class="field-lbl">1. Choose Piece Type</span>
-              <div class="choice-grid" id="type-choices" role="group" aria-label="Piece type"></div>
-            </div>
-
-            <div class="field-grp">
-              <span class="field-lbl">2. Choose Dye Pattern</span>
-              <div class="choice-grid" id="pattern-choices" role="group" aria-label="Dye pattern"></div>
-            </div>
-
-            <div class="field-grp">
-              <span class="field-lbl">3. Base Color (<span id="base-name">Jet Black</span>)</span>
-              <div class="swatch-row" id="base-swatches" role="group" aria-label="Base color"></div>
-            </div>
-
-            <div class="field-grp">
-              <span class="field-lbl">4. Accent Color #1 (<span id="acc1-name">Neon Lime</span>)</span>
-              <div class="swatch-row" id="acc1-swatches" role="group" aria-label="Primary accent color"></div>
-            </div>
-
-            <div class="field-grp">
-              <span class="field-lbl">5. Accent Color #2 / Underlayer (<span id="acc2-name">Hot Pink</span>)</span>
-              <div class="swatch-row" id="acc2-swatches" role="group" aria-label="Secondary accent color"></div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field-grp">
-                <label class="field-lbl" for="comm-length">6. Length</label>
-                <select class="ms-select" id="comm-length">
-                  <option value="12" data-add="0">10" to 14" Short / Shag (+$0)</option>
-                  <option value="18" data-add="20" selected>16" to 20" Mid Length (+$20)</option>
-                  <option value="24" data-add="55">22" to 26" Extra Long (+$55)</option>
-                </select>
-              </div>
-              <div class="field-grp">
-                <label class="field-lbl" for="comm-fit">7. Attachment / Cap Size</label>
-                <select class="ms-select" id="comm-fit">
-                  <option value="Snap Clips (Clip-In)">Snap Clips (Clip-In)</option>
-                  <option value="Standard 22&quot; Glueless Cap">Standard 22" Glueless Cap</option>
-                  <option value="Petite 21&quot; Cap">Petite 21" Cap</option>
-                  <option value="Large 23&quot; Cap">Large 23" Cap</option>
-                  <option value="Reinforced Spike Base">Reinforced Spike Base</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field-grp">
-                <label class="field-lbl" for="comm-speed">8. Turnaround</label>
-                <select class="ms-select" id="comm-speed">
-                  <option value="Standard (2-3 Weeks)" data-add="0">Standard · 2 to 3 Weeks (+$0)</option>
-                  <option value="Rush (7-10 Days)" data-add="45">Rush · 7 to 10 Days (+$45)</option>
-                </select>
-              </div>
-              <div class="field-grp">
-                <label class="field-lbl" for="comm-ig">9. Your Instagram @</label>
-                <input class="ms-input" id="comm-ig" type="text" placeholder="@yourhandle" autocomplete="username">
-              </div>
-            </div>
-
-            <div class="field-grp">
-              <label class="field-lbl" for="comm-notes">10. Inspo Notes / Cut Details (Optional)</label>
-              <textarea class="ms-textarea" id="comm-notes" placeholder="Ex: choppy scene bangs, thicker coontail stripes on the right side, wearing it for a show on the 28th..."></textarea>
-            </div>
-
-            <div class="comm-cta-row">
-              <button type="submit" class="btn btn-primary">Generate Commission Ticket</button>
-              <button type="button" class="btn btn-ghost" id="add-comm-bag">+ Add Custom to Bag</button>
-            </div>
-          </form>
+    <!-- LANE 2: 3-STEP PAINT-YOUR-OWN REAL-HAIR COMMISSION STUDIO -->
+    <div class="win-wrap">
+      <img class="charm-float charm-comm-avatar" data-parallax="-0.05" src="img/charm-avatar.webp" alt="" aria-hidden="true" width="161" height="220">
+      <section class="win" id="commissions" aria-labelledby="comm-heading">
+        <div class="win-bar">
+          <h2 class="win-title" id="comm-heading">Custom Commission Studio · Paint Your Own Piece</h2>
+          <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
         </div>
-      </div>
-    </section>
+        <div class="win-body">
+          <div class="comm-layout">
+            <!-- Left Sticky Column: Live Real-Hair Paint Canvas + Quote -->
+            <div class="comm-preview-col">
+              <div class="dye-stage-wrap">
+                <div class="dye-stage-head">
+                  <span class="dye-stage-badge" id="sim-mode-label">LIVE REAL-HAIR STUDIO · COONTAIL STRIPES</span>
+                  <div class="canvas-quick-acts">
+                    <button type="button" class="mini-act-btn" id="undo-paint-btn" aria-label="Undo last brush stroke">Undo</button>
+                    <button type="button" class="mini-act-btn" id="reset-paint-btn" aria-label="Reset hair to preset">Reset</button>
+                  </div>
+                </div>
+                <div class="dye-canvas-box">
+                  <canvas id="dye-canvas" width="640" height="480" aria-label="Interactive paint-your-own real hair dye canvas"></canvas>
+                </div>
+                <p class="paint-tip">
+                  <span><b>DRAW LIVE:</b> Paint directly on the hair strands (auto-clipped).</span>
+                  <span id="active-tool-readout">Tool: Dye Brush</span>
+                </p>
+                <div class="dye-readout">
+                  <div class="read-cell">
+                    <span>PIECE SILHOUETTE</span>
+                    <strong id="read-type">Coontail Clip-In Pair</strong>
+                  </div>
+                  <div class="read-cell">
+                    <span>DYE STYLE</span>
+                    <strong id="read-pattern">Coontail Stripes</strong>
+                  </div>
+                  <div class="read-cell">
+                    <span>ACTIVE PALETTE</span>
+                    <strong id="read-colors">Jet Black + Neon Lime</strong>
+                  </div>
+                  <div class="read-cell">
+                    <span>LENGTH + TURNAROUND</span>
+                    <strong id="read-fit">18" · 2-3 Weeks</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="est-box" aria-live="polite">
+                <div class="est-top">
+                  <span class="est-label">ESTIMATED STARTING TOTAL</span>
+                  <span class="est-price" id="est-price">$90+</span>
+                </div>
+                <p class="est-sub">Includes custom vivid dye work + heat styling. Deposit locks your slot; Cam confirms final quote via IG DM.</p>
+              </div>
+            </div>
+
+            <!-- Right Column: Clean 3-Step Studio Dock -->
+            <form id="comm-form">
+              <div class="step-tabs" role="tablist" aria-label="Commission studio steps">
+                <button type="button" class="step-tab" role="tab" data-step="1" aria-selected="true" aria-controls="pane-1">1. Shape + Fit</button>
+                <button type="button" class="step-tab" role="tab" data-step="2" aria-selected="false" aria-controls="pane-2">2. Paint Lab</button>
+                <button type="button" class="step-tab" role="tab" data-step="3" aria-selected="false" aria-controls="pane-3">3. Spec Card</button>
+              </div>
+
+              <!-- STEP 1: Piece Shape, Length & Cap/Clip Fit -->
+              <div class="step-pane" id="pane-1" role="tabpanel">
+                <div class="field-grp">
+                  <span class="field-lbl">Choose Real-Hair Piece Silhouette</span>
+                  <div class="choice-grid" id="type-choices" role="group" aria-label="Piece type"></div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-grp">
+                    <label class="field-lbl" for="comm-length">Hair Length</label>
+                    <select class="ms-select" id="comm-length">
+                      <option value="12" data-add="0">10" to 14" Short / Shag (+$0)</option>
+                      <option value="18" data-add="20" selected>16" to 20" Mid Length (+$20)</option>
+                      <option value="24" data-add="55">22" to 26" Extra Long (+$55)</option>
+                    </select>
+                  </div>
+                  <div class="field-grp">
+                    <label class="field-lbl" for="comm-fit">Attachment / Cap Size</label>
+                    <select class="ms-select" id="comm-fit">
+                      <option value="Snap Clips (Clip-In)">Snap Clips (Clip-In)</option>
+                      <option value="Standard 22&quot; Glueless Cap">Standard 22" Glueless Cap</option>
+                      <option value="Petite 21&quot; Cap">Petite 21" Cap</option>
+                      <option value="Large 23&quot; Cap">Large 23" Cap</option>
+                      <option value="Reinforced Spike Base">Reinforced Spike Base</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="btn btn-lime" data-go-step="2">Next: Paint + Dye Lab -></button>
+                </div>
+              </div>
+
+              <!-- STEP 2: Interactive Paint Lab + 1-Tap Pro Presets -->
+              <div class="step-pane" id="pane-2" role="tabpanel" hidden>
+                <div class="field-grp">
+                  <span class="field-lbl">1-Tap Pro Pattern Presets (Instant Base)</span>
+                  <div class="choice-grid" id="pattern-choices" role="group" aria-label="Dye pattern presets"></div>
+                </div>
+
+                <div class="field-grp">
+                  <span class="field-lbl">Interactive Paint Tool (Draw On Canvas)</span>
+                  <div class="tool-grid" id="tool-choices" role="group" aria-label="Brush tools">
+                    <button type="button" class="choice-btn" data-tool="brush" aria-pressed="true"><span>Dye Brush</span><small>Smooth salon tint</small></button>
+                    <button type="button" class="choice-btn" data-tool="stripe" aria-pressed="false"><span>Coontail Stripe</span><small>Crisp horizontal band</small></button>
+                    <button type="button" class="choice-btn" data-tool="leopard" aria-pressed="false"><span>Leopard Stamp</span><small>Tap for rosettes</small></button>
+                    <button type="button" class="choice-btn" data-tool="bleach" aria-pressed="false"><span>Bleach Lift</span><small>Back to platinum</small></button>
+                  </div>
+                </div>
+
+                <div class="field-grp">
+                  <span class="field-lbl">Choose Target + Vivid Dye Color</span>
+                  <div class="target-bar" role="group" aria-label="Color target">
+                    <button type="button" class="target-btn" data-col-target="paint" aria-pressed="true"><span class="sw-dot" id="dot-paint" style="background:#ff2ea6;"></span>Brush</button>
+                    <button type="button" class="target-btn" data-col-target="base" aria-pressed="false"><span class="sw-dot" id="dot-base" style="background:#0d0c10;"></span>Base</button>
+                    <button type="button" class="target-btn" data-col-target="acc1" aria-pressed="false"><span class="sw-dot" id="dot-acc1" style="background:#9dff1a;"></span>Accent</button>
+                  </div>
+                  <div class="swatch-row" id="master-swatches" role="group" aria-label="Salon dye colors"></div>
+                </div>
+
+                <div class="size-row">
+                  <label class="field-lbl" for="brush-size" style="margin:0; white-space:nowrap;">Brush Size (<span id="size-val">26</span>px)</label>
+                  <input type="range" id="brush-size" min="10" max="64" value="26">
+                </div>
+
+                <div class="step-nav-row">
+                  <button type="button" class="btn btn-ghost" data-go-step="1">&lt;- Shape</button>
+                  <button type="button" class="btn btn-lime" data-go-step="3">Next: Spec Card -></button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Turnaround, IG @, Notes + 1080x1350 Spec Card PNG Export -->
+              <div class="step-pane" id="pane-3" role="tabpanel" hidden>
+                <div class="form-row-2">
+                  <div class="field-grp">
+                    <label class="field-lbl" for="comm-speed">Turnaround Speed</label>
+                    <select class="ms-select" id="comm-speed">
+                      <option value="Standard (2-3 Weeks)" data-add="0">Standard · 2 to 3 Weeks (+$0)</option>
+                      <option value="Rush (7-10 Days)" data-add="45">Rush · 7 to 10 Days (+$45)</option>
+                    </select>
+                  </div>
+                  <div class="field-grp">
+                    <label class="field-lbl" for="comm-ig">Your Instagram @</label>
+                    <input class="ms-input" id="comm-ig" type="text" placeholder="@yourhandle" autocomplete="username">
+                  </div>
+                </div>
+
+                <div class="field-grp">
+                  <label class="field-lbl" for="comm-notes">Cut / Styling Notes (Optional)</label>
+                  <textarea class="ms-textarea" id="comm-notes" placeholder="Ex: choppy scene bangs, heavier black coontails on the right side, needed for a show on the 28th..."></textarea>
+                </div>
+
+                <div style="display:grid; gap:8px;">
+                  <button type="submit" class="btn btn-primary">Preview + Download 1080x1350 Spec Card PNG</button>
+                  <div class="step-nav-row" style="padding-top:0;">
+                    <button type="button" class="btn btn-ghost" data-go-step="2">&lt;- Back to Paint Lab</button>
+                    <button type="button" class="btn btn-lime" id="add-comm-bag">+ Add Custom to Bag</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- LANE 3: MYSPACE TOP 8 HAIR VAULT -->
-    <section class="win" id="top8" aria-labelledby="top8-heading">
-      <div class="win-bar">
-        <h2 class="win-title" id="top8-heading">Cam's Top 8 · Real Vivid Hair Vault</h2>
-        <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
-      </div>
-      <div class="win-body">
-        <div class="top8-head">
-          <p>Cam_dyed has <b>55+</b> vivid pieces in her archive. Tap any Top 8 look to zoom in or load its exact colors straight into the Commission Studio.</p>
+    <div class="win-wrap">
+      <img class="charm-float charm-top8-spark" data-parallax="0.07" src="img/charm-sparkle.webp" alt="" aria-hidden="true" width="64" height="72">
+      <section class="win" id="top8" aria-labelledby="top8-heading">
+        <div class="win-bar">
+          <h2 class="win-title" id="top8-heading">Cam's Top 8 · Real Vivid Hair Vault</h2>
+          <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
         </div>
-        <div class="top8-grid" id="top8-grid"></div>
-      </div>
-    </section>
+        <div class="win-body">
+          <div class="top8-head">
+            <p>Cam_dyed has <b>55+</b> vivid pieces in her archive. Tap any Top 8 look to zoom in or load its exact palette straight into the Paint Lab.</p>
+          </div>
+          <div class="top8-grid" id="top8-grid"></div>
+        </div>
+      </section>
+    </div>
 
-    <!-- LANE 4: 2007 MYSPACE COMMENT WALL (REAL GLOSSGENIUS REVIEWS) -->
+    <!-- LANE 4: 2007 MYSPACE COMMENT WALL -->
     <section class="win" id="comments" aria-labelledby="cmt-heading">
       <div class="win-bar">
         <h2 class="win-title" id="cmt-heading">Cam's Friends Comments · 97 Five-Star Reviews</h2>
@@ -1775,20 +2089,24 @@ html.og .og-card {
   </div>
 </div>
 
-<!-- Order / Commission Ticket Modal -->
+<!-- Order / Commission Spec Card Modal -->
 <div class="backdrop" id="ticket-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ticket-title">
   <div class="modal-box">
     <div class="win-bar">
-      <h2 class="win-title" id="ticket-title">Order + Commission Ticket</h2>
+      <h2 class="win-title" id="ticket-title">Commission Spec Card + DM Ticket</h2>
       <button type="button" class="modal-close" id="close-ticket" aria-label="Close ticket">×</button>
     </div>
     <div class="win-body" style="display:grid; gap:14px;">
-      <p style="margin:0; color:var(--dim); font-size:14.5px;">Copy this spec ticket and paste it straight into <strong style="color:var(--ink);">@cam_dyed</strong> Instagram DMs (or email) so Cameron has every exact color, pattern, and sizing detail upfront. Built to swap straight into Stripe / Shopify Checkout later.</p>
-      <pre class="ticket-pre" id="ticket-text"></pre>
+      <p style="margin:0; color:var(--dim); font-size:15px;">Save your visual <strong style="color:var(--lime);">1080x1350 Spec Card PNG</strong> and copy the text receipt straight into <strong style="color:var(--ink);">@cam_dyed</strong> Instagram DMs (ready to wire straight into Stripe / Shopify Checkout later).</p>
+      <div class="ticket-split" id="ticket-split">
+        <img id="spec-card-preview" class="spec-card-thumb" alt="Generated CAM_DYED 1080x1350 Commission Spec Card" hidden>
+        <pre class="ticket-pre" id="ticket-text"></pre>
+      </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn btn-lime" id="copy-ticket-btn">1. Copy Spec Ticket</button>
-        <a class="btn btn-primary" id="dm-ticket-link" href="https://www.instagram.com/cam_dyed/" target="_blank" rel="noopener">2. Open @cam_dyed IG DM</a>
-        <a class="btn btn-ghost" id="email-ticket-link" href="mailto:cam.dyed@icloud.com">Email Cam Instead</a>
+        <button type="button" class="btn btn-lime" id="download-card-btn" hidden>1. Download Spec Card PNG</button>
+        <button type="button" class="btn btn-primary" id="copy-ticket-btn">Copy Spec Text</button>
+        <a class="btn btn-ghost" id="dm-ticket-link" href="https://www.instagram.com/cam_dyed/" target="_blank" rel="noopener">Open @cam_dyed IG DM</a>
+        <a class="btn btn-ghost" id="email-ticket-link" href="mailto:cam.dyed@icloud.com">Email Cam</a>
       </div>
     </div>
   </div>
@@ -1800,76 +2118,53 @@ html.og .og-card {
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Data: Real GlossGenius Photos, Sample Drops, Top 8 & Real Reviews ---------- */
+  /* ---------- Catalog & Studio Data ---------- */
   const DROPS = [
     {
-      id: "drop-coontail",
-      name: "Toxic Coontail Clip-In Set",
-      cat: "clip-ins",
-      price: 65,
-      badge: "1 OF 1 · READY TO SHIP",
-      img: "img/h05.webp",
+      id: "drop-coontail", name: "Toxic Coontail Clip-In Set", cat: "clip-ins", price: 65,
+      badge: "1 OF 1 · READY TO SHIP", img: "img/h05.webp",
       alt: "Neon lime green and jet black coontail striped hair piece",
       colors: ["#0d0c10", "#9dff1a", "#264d14"],
       specs: '18" Layered · 4-Piece Snap Clip-In · Hand-Dyed Vivid Human Hair',
       details: "High-contrast acid lime and jet black horizontal coontail stripes. Pre-styled with snap clips so you can pop them under bangs or side layers in 30 seconds. Heat safe up to 350F."
     },
     {
-      id: "drop-sunset",
-      name: "Sunset Prism Full Lace Wig",
-      cat: "wigs",
-      price: 260,
-      badge: "HERO DROP",
-      img: "img/h03.webp",
+      id: "drop-sunset", name: "Sunset Prism Full Lace Wig", cat: "wigs", price: 260,
+      badge: "HERO DROP", img: "img/h03.webp",
       alt: "Vivid sunset rainbow waves wig in hot pink, orange, lime, and purple",
       colors: ["#ff2ea6", "#ff7a1a", "#b4ff29", "#7b2cff"],
       specs: '20" Loose Waves · 13x4 Lace Front · Standard 22" Adjustable Cap',
       details: "Multi-dimensional hot pink, tangerine, yellow, neon lime tips, and deep violet underlayer. Hand-melted vivid blend with natural density and adjustable straps."
     },
     {
-      id: "drop-tiger",
-      name: "Tiger Flame Raccoon Shag Wig",
-      cat: "wigs",
-      price: 235,
-      badge: "1 OF 1 · READY TO SHIP",
-      img: "img/h09.webp",
+      id: "drop-tiger", name: "Tiger Flame Raccoon Shag Wig", cat: "wigs", price: 235,
+      badge: "1 OF 1 · READY TO SHIP", img: "img/h09.webp",
       alt: "Fiery crimson red wig with bold jet black raccoon stripes",
       colors: ["#ff1f3d", "#0d0c10", "#ff6a00"],
       specs: '16" Razor Alt Shag · Glueless Cap · Feathered Ends',
       details: "Blazing crimson-orange base with crisp hand-painted jet black horizontal raccoon stripes all around. Razor-cut shag movement that holds volume right out of the box."
     },
     {
-      id: "drop-spikes",
-      name: "Riot Liberty Spike Crown",
-      cat: "specialty",
-      price: 185,
-      badge: "STAGE PIECE",
-      img: "img/h02.webp",
+      id: "drop-spikes", name: "Riot Liberty Spike Crown", cat: "specialty", price: 185,
+      badge: "STAGE PIECE", img: "img/h02.webp",
       alt: "Rainbow neon green, orange, purple, and black liberty spikes hair piece",
       colors: ["#9dff1a", "#ff6a00", "#9b30ff", "#0d0c10"],
       specs: "Custom Reinforced Base · Locked Spikes · Built For Shows",
       details: "Concert-ready rainbow neon liberty spikes engineered on a secure comb-and-elastic crown base. Built to survive mosh pits, shoots, and festival heat without drooping."
     },
     {
-      id: "drop-melon",
-      name: "Acid Melon Money-Piece Pack",
-      cat: "clip-ins",
-      price: 95,
-      badge: "LIMITED DROP",
-      img: "img/h06.webp",
+      id: "drop-melon", name: "Acid Melon Money-Piece Pack", cat: "clip-ins", price: 95,
+      badge: "LIMITED DROP", img: "img/h06.webp",
       alt: "Hot magenta hair with neon lime to yellow front money piece streaks",
       colors: ["#ff1e8a", "#a6ff2e", "#ffe600"],
       specs: '18" Wavy · 6-Piece Clip-In Bundle · Face-Framing Accent',
       details: "Electric magenta base panels paired with an acid lime-to-yellow face-framing money piece. Instant vivid contrast with zero bleach on your natural hair."
     },
     {
-      id: "drop-teal",
-      name: "Cyber Teal Choppy Mullet Wig",
-      cat: "wigs",
-      price: 220,
-      badge: "1 OF 1 · READY TO SHIP",
-      img: "img/h08.webp",
+      id: "drop-teal", name: "Cyber Teal Choppy Mullet Wig", cat: "wigs", price: 220,
+      badge: "1 OF 1 · READY TO SHIP", img: "img/h08.webp",
       alt: "Electric cyan teal choppy alt mullet wig",
       colors: ["#00e0d4", "#0c566e", "#0d0c10"],
       specs: '14" Choppy Alt Mullet · Breathable Cap · Shadow Root Melt',
@@ -1878,109 +2173,31 @@ html.og .og-card {
   ];
 
   const TOP8 = [
-    {
-      handle: "xX_Neon_Coontails_Xx",
-      tag: "Coontail Shag",
-      img: "img/h05.webp",
-      note: "High-voltage neon lime paired with jet black horizontal coontail stripes.",
-      preset: { type: "clip-pair", pattern: "coontails", base: "#0d0c10", acc1: "#9dff1a", acc2: "#ff2ea6" }
-    },
-    {
-      handle: "Sunset_Prism_Waves",
-      tag: "Full Rainbow Melt",
-      img: "img/h03.webp",
-      note: "Hot pink, tangerine, yellow, acid lime tips, and violet shadow depth.",
-      preset: { type: "full-wig", pattern: "rainbow", base: "#ff2ea6", acc1: "#ff7a1a", acc2: "#9dff1a" }
-    },
-    {
-      handle: "Tiger_Raccoon_Flame",
-      tag: "Crimson Stripes",
-      img: "img/h09.webp",
-      note: "Fiery orange-red layered shag striped with razor-clean jet black bands.",
-      preset: { type: "shag-wig", pattern: "coontails", base: "#ff1f3d", acc1: "#0d0c10", acc2: "#ff6a00" }
-    },
-    {
-      handle: "Liberty_Spike_Riot",
-      tag: "Rainbow Spikes",
-      img: "img/h02.webp",
-      note: "Sculpted punk liberty spikes in acid green, orange, ultraviolet, and black.",
-      preset: { type: "spikes", pattern: "ombre", base: "#0d0c10", acc1: "#9dff1a", acc2: "#a23bff" }
-    },
-    {
-      handle: "Acid_Melon_Streaks",
-      tag: "Money Piece",
-      img: "img/h06.webp",
-      note: "Electric magenta waves split with neon lime and yellow front framing pieces.",
-      preset: { type: "clip-set", pattern: "money-piece", base: "#ff1e8a", acc1: "#9dff1a", acc2: "#ffe600" }
-    },
-    {
-      handle: "Crimson_Stripe_Bangs",
-      tag: "Striped Micro-Bangs",
-      img: "img/h01.webp",
-      note: "Deep crimson and pitch black alt pixie with custom pink-striped micro-bangs.",
-      preset: { type: "shag-wig", pattern: "split", base: "#0d0c10", acc1: "#e60026", acc2: "#ff5bb8" }
-    },
-    {
-      handle: "Deathhawk_Nocturne",
-      tag: "Teased Deathhawk",
-      img: "img/h04.webp",
-      note: "Massive jet-black teased deathhawk silhouette with sharp graphic lines.",
-      preset: { type: "spikes", pattern: "ombre", base: "#0d0c10", acc1: "#453b59", acc2: "#ff2ea6" }
-    },
-    {
-      handle: "Cyber_Teal_Mullet",
-      tag: "Electric Mullet",
-      img: "img/h08.webp",
-      note: "Saturated electric cyan and deep teal choppy alt mullet with root melt.",
-      preset: { type: "shag-wig", pattern: "ombre", base: "#00e0d4", acc1: "#0c566e", acc2: "#0d0c10" }
-    }
+    { handle: "xX_Neon_Coontails_Xx", tag: "Coontail Shag", img: "img/h05.webp", note: "High-voltage neon lime paired with jet black horizontal coontail stripes.", preset: { type: "clip-pair", pattern: "coontails", base: "#0d0c10", acc1: "#9dff1a", paint: "#9dff1a" } },
+    { handle: "Sunset_Prism_Waves", tag: "Full Rainbow Melt", img: "img/h03.webp", note: "Hot pink, tangerine, yellow, acid lime tips, and violet shadow depth.", preset: { type: "full-wig", pattern: "rainbow", base: "#ff2ea6", acc1: "#ff7a1a", paint: "#9dff1a" } },
+    { handle: "Tiger_Raccoon_Flame", tag: "Crimson Stripes", img: "img/h09.webp", note: "Fiery orange-red layered shag striped with razor-clean jet black bands.", preset: { type: "shag-wig", pattern: "coontails", base: "#ff1f3d", acc1: "#0d0c10", paint: "#0d0c10" } },
+    { handle: "Liberty_Spike_Riot", tag: "Rainbow Spikes", img: "img/h02.webp", note: "Sculpted punk liberty spikes in acid green, orange, ultraviolet, and black.", preset: { type: "spikes", pattern: "ombre", base: "#0d0c10", acc1: "#9dff1a", paint: "#a23bff" } },
+    { handle: "Acid_Melon_Streaks", tag: "Money Piece", img: "img/h06.webp", note: "Electric magenta waves split with neon lime and yellow front framing pieces.", preset: { type: "clip-set", pattern: "money-piece", base: "#ff1e8a", acc1: "#9dff1a", paint: "#ffe600" } },
+    { handle: "Crimson_Stripe_Bangs", tag: "Striped Micro-Bangs", img: "img/h01.webp", note: "Deep crimson and pitch black alt pixie with custom pink-striped micro-bangs.", preset: { type: "shag-wig", pattern: "split", base: "#0d0c10", acc1: "#ff1f3d", paint: "#ff2ea6" } },
+    { handle: "Deathhawk_Nocturne", tag: "Teased Deathhawk", img: "img/h04.webp", note: "Massive jet-black teased deathhawk silhouette with sharp graphic lines.", preset: { type: "spikes", pattern: "ombre", base: "#0d0c10", acc1: "#a23bff", paint: "#ff2ea6" } },
+    { handle: "Cyber_Teal_Mullet", tag: "Electric Mullet", img: "img/h08.webp", note: "Saturated electric cyan and deep teal choppy alt mullet with root melt.", preset: { type: "shag-wig", pattern: "ombre", base: "#00e0d4", acc1: "#0d0c10", paint: "#00e0d4" } }
   ];
 
   const REVIEWS = [
-    {
-      who: "Grace",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "It's always so lovely to see Cam, and to know the service will be top notch and high quality. Not once has she ever disappointed! Forever loyal to Cam!"
-    },
-    {
-      who: "Danielle A.",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "Cam does great with walking you through the process of what you want! Love that she can make the impossible seem possible!"
-    },
-    {
-      who: "Hailey",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "I had a good experience getting my hair done by cam! She has very good energy and very sweet and on top of all that she did a great job on my hair :) will definitely book with her again!"
-    },
-    {
-      who: "Evangeline",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "It was absolutely amazing!! i loved everything about my appointment, 10/10 would go again!"
-    },
-    {
-      who: "Michael",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "Never got a haircut for the longest time because I couldn't trust just anyone with my hair, but this was definitely the best haircut I've ever had!"
-    },
-    {
-      who: "jay",
-      badge: "VERIFIED CLIENT",
-      stars: "★★★★★",
-      text: "cam has always gotten me right and is always welcoming :)"
-    }
+    { who: "Grace", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "It's always so lovely to see Cam, and to know the service will be top notch and high quality. Not once has she ever disappointed! Forever loyal to Cam!" },
+    { who: "Danielle A.", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "Cam does great with walking you through the process of what you want! Love that she can make the impossible seem possible!" },
+    { who: "Hailey", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "I had a good experience getting my hair done by cam! She has very good energy and very sweet and on top of all that she did a great job on my hair :) will definitely book with her again!" },
+    { who: "Evangeline", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "It was absolutely amazing!! i loved everything about my appointment, 10/10 would go again!" },
+    { who: "Michael", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "Never got a haircut for the longest time because I couldn't trust just anyone with my hair, but this was definitely the best haircut I've ever had!" },
+    { who: "jay", badge: "VERIFIED CLIENT", stars: "★★★★★", text: "cam has always gotten me right and is always welcoming :)" }
   ];
 
   const PIECE_TYPES = [
-    { id: "clip-pair", label: "Coontail Clip-In Pair", price: 55, note: "$55+ base" },
-    { id: "clip-set", label: "Full Clip-In Set", price: 110, note: "$110+ base" },
-    { id: "shag-wig", label: "Shag / Mullet Wig", price: 220, note: "$220+ base" },
-    { id: "full-wig", label: "Full Lace Vivid Wig", price: 280, note: "$280+ base" },
-    { id: "spikes", label: "Liberty Spikes Piece", price: 165, note: "$165+ base" }
+    { id: "clip-pair", label: "Coontail Clip-In Pair", price: 55, note: "$55+ base", src: "img/hair-clip-pair.webp" },
+    { id: "clip-set", label: "Full Clip-In Set", price: 110, note: "$110+ base", src: "img/hair-clip-set.webp" },
+    { id: "shag-wig", label: "Shag / Mullet Wig", price: 220, note: "$220+ base", src: "img/hair-shag-wig.webp" },
+    { id: "full-wig", label: "Full Lace Wavy Wig", price: 280, note: "$280+ base", src: "img/hair-full-wig.webp" },
+    { id: "spikes", label: "Liberty Spikes Piece", price: 165, note: "$165+ base", src: "img/hair-spikes.webp" }
   ];
 
   const PATTERNS = [
@@ -2004,7 +2221,6 @@ html.og .og-card {
     { hex: "#ffe600", name: "Cyber Yellow", short: "Yellow" },
     { hex: "#ff1e8a", name: "Acid Magenta", short: "Magenta" }
   ];
-
   const colorName = hex => (SWATCHES.find(s => s.hex.toLowerCase() === hex.toLowerCase()) || { name: hex }).name;
 
   /* ---------- App State ---------- */
@@ -2012,12 +2228,19 @@ html.og .og-card {
     filter: "all",
     avatarMode: "logo",
     bag: [],
+    step: 1,
+    latestSpecPngUrl: null,
     comm: {
       type: "clip-pair",
       pattern: "coontails",
       base: "#0d0c10",
       acc1: "#9dff1a",
-      acc2: "#ff2ea6",
+      paint: "#ff2ea6",
+      colTarget: "paint",
+      tool: "brush",
+      brushSize: 26,
+      customPainted: false,
+      usedColors: new Set(["#0d0c10", "#9dff1a"]),
       length: "18",
       lengthAdd: 20,
       fit: "Snap Clips (Clip-In)",
@@ -2025,6 +2248,23 @@ html.og .og-card {
       speedAdd: 0
     }
   };
+
+  /* ---------- Preload Real Hair Silhouette Images + Logo ---------- */
+  const hairImgs = {};
+  const logoImg = new Image();
+  logoImg.src = "img/logo.webp";
+
+  PIECE_TYPES.forEach(p => {
+    const im = new Image();
+    im.onload = () => {
+      if (state.comm.type === p.id) {
+        applyPresetToPaintLayer();
+        compositeDyeStage();
+      }
+    };
+    im.src = p.src;
+    hairImgs[p.id] = im;
+  });
 
   /* ---------- Toast Helper ---------- */
   let toastTimer;
@@ -2036,7 +2276,43 @@ html.og .og-card {
     toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
-  /* ---------- Concept Ribbon Toggle ---------- */
+  /* ---------- 2.5D Pointer Tilt + Holographic Foil Sheen + Parallax Charms ---------- */
+  function attachTilt(el) {
+    if (reduceMotion) return;
+    el.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 7.5;
+      const ry = (px - 0.5) * 9.0;
+      el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transform = "";
+    });
+  }
+
+  if (!reduceMotion) {
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        $$(".charm-float").forEach(ch => {
+          const sp = Number(ch.dataset.parallax || 0.05);
+          const dy = Math.max(-28, Math.min(28, (y - 300) * sp));
+          ch.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- Concept Toggle, Skin Switcher, Avatar Flip, Copy Link ---------- */
   $("#why-toggle").addEventListener("click", e => {
     const btn = e.currentTarget;
     const panel = $("#why-panel");
@@ -2045,7 +2321,6 @@ html.og .og-card {
     panel.hidden = open;
   });
 
-  /* ---------- Live 3-Skin Switcher ---------- */
   $$("[data-set-skin]").forEach(btn => {
     btn.addEventListener("click", () => {
       const skin = btn.dataset.setSkin;
@@ -2056,7 +2331,6 @@ html.og .og-card {
     });
   });
 
-  /* ---------- Hero Logo / GlossGenius Portrait Flip ---------- */
   $("#swap-avatar").addEventListener("click", () => {
     const img = $("#hero-art");
     if (state.avatarMode === "logo") {
@@ -2072,7 +2346,6 @@ html.og .og-card {
     }
   });
 
-  /* ---------- Copy Shop Link ---------- */
   $("#share-btn").addEventListener("click", async () => {
     const url = "https://0fftheprint.com/camdyed/";
     try { await navigator.clipboard.writeText(url); } catch {}
@@ -2084,7 +2357,7 @@ html.og .og-card {
     const grid = $("#drop-grid");
     const list = state.filter === "all" ? DROPS : DROPS.filter(d => d.cat === state.filter);
     grid.innerHTML = list.map((d, idx) => `
-      <article class="drop-card">
+      <article class="drop-card tilt-card">
         <button type="button" class="drop-img-btn" data-qv="${d.id}" aria-label="View details for ${d.name}">
           <img src="${d.img}" alt="${d.alt}" width="500" height="500"${idx >= 3 ? ' loading="lazy"' : ''}>
           <span class="drop-badge">${d.badge}</span>
@@ -2106,6 +2379,7 @@ html.og .og-card {
 
     $$("[data-add]", grid).forEach(b => b.addEventListener("click", () => addDropToBag(b.dataset.add)));
     $$("[data-qv]", grid).forEach(b => b.addEventListener("click", () => openDropQuickView(b.dataset.qv)));
+    $$(".tilt-card", grid).forEach(attachTilt);
   }
 
   $$("[data-filter]").forEach(btn => {
@@ -2123,14 +2397,12 @@ html.og .og-card {
     $("#bag-total").textContent = "$" + total + (state.bag.some(i => i.isCustom) ? "+" : "");
     const wrap = $("#bag-items");
     if (!state.bag.length) {
-      wrap.innerHTML = `<p style="margin:12px 0; color:var(--dim); font-size:14.5px;">Your bag is empty. Add a ready-to-ship drop or build a custom piece in the Commission Studio.</p>`;
+      wrap.innerHTML = `<p style="margin:12px 0; color:var(--dim); font-size:15px;">Your bag is empty. Add a ready-to-ship drop or paint a custom piece in the Dye Studio.</p>`;
       return;
     }
     wrap.innerHTML = state.bag.map((item, idx) => `
       <div class="bag-item">
-        ${item.img
-          ? `<img src="${item.img}" alt="${item.name}" width="68" height="68">`
-          : `<div class="bag-thumb-custom" style="background:linear-gradient(135deg, ${item.base}, ${item.acc1})">CUSTOM<br>DYE</div>`}
+        <img src="${item.img}" alt="${item.name}" width="68" height="68">
         <div>
           <h4>${item.name}</h4>
           <p>${item.sub}</p>
@@ -2153,23 +2425,12 @@ html.og .og-card {
     showToast("Added to Bag: " + d.name);
   }
 
-  function setModalLock(locked) {
-    document.documentElement.classList.toggle("lock", locked);
-  }
+  function setModalLock(locked) { document.documentElement.classList.toggle("lock", locked); }
+  $("#open-bag").addEventListener("click", () => { $("#bag-drawer").hidden = false; setModalLock(true); });
+  $("#close-bag").addEventListener("click", () => { $("#bag-drawer").hidden = true; setModalLock(false); });
+  $("#bag-drawer").addEventListener("click", e => { if (e.target === e.currentTarget) { $("#bag-drawer").hidden = true; setModalLock(false); } });
 
-  $("#open-bag").addEventListener("click", () => {
-    $("#bag-drawer").hidden = false;
-    setModalLock(true);
-  });
-  $("#close-bag").addEventListener("click", () => {
-    $("#bag-drawer").hidden = true;
-    setModalLock(false);
-  });
-  $("#bag-drawer").addEventListener("click", e => {
-    if (e.target === e.currentTarget) { $("#bag-drawer").hidden = true; setModalLock(false); }
-  });
-
-  /* ---------- Quick-View Modal (Drops & Top 8) ---------- */
+  /* ---------- Quick-View & Top 8 Lightbox ---------- */
   function openDropQuickView(id) {
     const d = DROPS.find(x => x.id === id);
     if (!d) return;
@@ -2182,13 +2443,10 @@ html.og .og-card {
             <span class="stat-pill" style="border-color:var(--lime); color:var(--lime);">${d.badge}</span>
             <strong style="font:900 32px/1 var(--f-head); color:var(--ink);">$${d.price}</strong>
           </div>
-          <p style="margin:0; font:700 12.5px/1.4 var(--f-mono); color:var(--accent-hi);">${d.specs}</p>
-          <p style="margin:0; font-size:14.5px; color:var(--dim); line-height:1.5;">${d.details}</p>
+          <p style="margin:0; font:700 13px/1.4 var(--f-mono); color:var(--accent-hi);">${d.specs}</p>
+          <p style="margin:0; font-size:15px; color:var(--dim); line-height:1.5;">${d.details}</p>
           <div class="pay-row">
-            <span class="pay-chip">Apple Pay</span>
-            <span class="pay-chip">Cash App</span>
-            <span class="pay-chip">Venmo</span>
-            <span class="pay-chip">Afterpay</span>
+            <span class="pay-chip">Apple Pay</span><span class="pay-chip">Cash App</span><span class="pay-chip">Venmo</span><span class="pay-chip">Afterpay</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
             <button type="button" class="btn btn-primary" id="qv-add-btn">Add to Bag</button>
@@ -2199,15 +2457,8 @@ html.og .og-card {
     `;
     $("#qv-modal").hidden = false;
     setModalLock(true);
-    $("#qv-add-btn").addEventListener("click", () => {
-      addDropToBag(d.id);
-      $("#qv-modal").hidden = true;
-      setModalLock(false);
-    });
-    $("#qv-buy-now").addEventListener("click", () => {
-      $("#qv-modal").hidden = true;
-      openTicketModal(buildSingleDropTicket(d));
-    });
+    $("#qv-add-btn").addEventListener("click", () => { addDropToBag(d.id); $("#qv-modal").hidden = true; setModalLock(false); });
+    $("#qv-buy-now").addEventListener("click", () => { $("#qv-modal").hidden = true; openTicketModal(buildSingleDropTicket(d), null); });
   }
 
   function openTop8Lightbox(idx) {
@@ -2218,9 +2469,9 @@ html.og .og-card {
         <img src="${item.img}" alt="${item.handle} vivid hair look by Cameron" width="500" height="500">
         <div style="display:grid; gap:12px;">
           <span class="stat-pill" style="width:max-content; border-color:var(--lime); color:var(--lime);">${item.tag}</span>
-          <p style="margin:0; font-size:15px; color:var(--ink); line-height:1.5;">${item.note}</p>
-          <p style="margin:0; font-size:13.5px; color:var(--dim);">Want a custom wig or clip-in piece inspired by this dye job? Hit the button below to load these exact colors and pattern straight into the live Commission Studio.</p>
-          <button type="button" class="btn btn-lime" id="prefill-vibe-btn">Commission This Vibe -></button>
+          <p style="margin:0; font-size:15.5px; color:var(--ink); line-height:1.5;">${item.note}</p>
+          <p style="margin:0; font-size:14px; color:var(--dim);">Load these exact colors and pattern straight onto the real-hair Paint Lab so you can customize or paint over it.</p>
+          <button type="button" class="btn btn-lime" id="prefill-vibe-btn">Load Vibe Into Paint Lab -></button>
           <a class="btn btn-ghost" href="https://camdyed.glossgenius.com/services" target="_blank" rel="noopener">Or Book This In-Chair (GlossGenius)</a>
         </div>
       </div>
@@ -2228,35 +2479,303 @@ html.og .og-card {
     $("#qv-modal").hidden = false;
     setModalLock(true);
     $("#prefill-vibe-btn").addEventListener("click", () => {
-      Object.assign(state.comm, item.preset);
+      state.comm.type = item.preset.type;
+      state.comm.pattern = item.preset.pattern;
+      state.comm.base = item.preset.base;
+      state.comm.acc1 = item.preset.acc1;
+      state.comm.paint = item.preset.paint;
+      state.comm.customPainted = false;
+      state.comm.usedColors = new Set([item.preset.base, item.preset.acc1]);
+      setStep(2);
       syncCommissionControls();
-      renderDyeCanvas();
+      applyPresetToPaintLayer();
+      compositeDyeStage();
       $("#qv-modal").hidden = true;
       setModalLock(false);
       $("#commissions").scrollIntoView({ behavior: "smooth" });
-      showToast("Loaded palette: " + item.handle);
+      showToast("Loaded palette into Paint Lab: " + item.handle);
     });
   }
 
   $("#close-qv").addEventListener("click", () => { $("#qv-modal").hidden = true; setModalLock(false); });
-  $("#qv-modal").addEventListener("click", e => {
-    if (e.target === e.currentTarget) { $("#qv-modal").hidden = true; setModalLock(false); }
-  });
+  $("#qv-modal").addEventListener("click", e => { if (e.target === e.currentTarget) { $("#qv-modal").hidden = true; setModalLock(false); } });
 
-  /* ---------- Render Top 8 Grid ---------- */
   function renderTop8() {
     const grid = $("#top8-grid");
     grid.innerHTML = TOP8.map((t, i) => `
-      <button type="button" class="t8-card" data-t8="${i}">
+      <button type="button" class="t8-card tilt-card" data-t8="${i}">
         <span class="t8-name">${t.handle}</span>
         <img src="${t.img}" alt="${t.tag} hair by @cam_dyed" width="500" height="500" loading="lazy">
         <span class="t8-tag">${t.tag}</span>
       </button>
     `).join("");
-    $$("[data-t8]", grid).forEach(b => b.addEventListener("click", () => openTop8Lightbox(Number(b.dataset.t8))));
+    $$("[data-t8]", grid).forEach(b => {
+      b.addEventListener("click", () => openTop8Lightbox(Number(b.dataset.t8)));
+      attachTilt(b);
+    });
   }
 
-  /* ---------- Commission Studio Controls + Live Dye Canvas ---------- */
+  /* ==========================================================================
+     REAL-HAIR PAINT-YOUR-OWN DYE ENGINE (Offscreen Paint Layer + Real Strands)
+     ========================================================================== */
+  const stageCanvas = $("#dye-canvas");
+  const stageCtx = stageCanvas.getContext("2d");
+  const CW = stageCanvas.width, CH = stageCanvas.height;
+
+  // Offscreen canvases for clean dye painting + alpha-clipped real-hair multiply/specular pass
+  const paintCanvas = document.createElement("canvas");
+  paintCanvas.width = CW; paintCanvas.height = CH;
+  const pCtx = paintCanvas.getContext("2d");
+
+  const compCanvas = document.createElement("canvas");
+  compCanvas.width = CW; compCanvas.height = CH;
+  const cCtx = compCanvas.getContext("2d");
+
+  const undoStack = [];
+  function pushUndo() {
+    if (undoStack.length >= 20) undoStack.shift();
+    undoStack.push(pCtx.getImageData(0, 0, CW, CH));
+  }
+
+  function drawLeopardRosette(ctx, x, y, r, fillHex) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((x * 0.03 + y * 0.02) % (Math.PI * 2));
+    // Outer organic broken black leopard ring
+    ctx.fillStyle = "#09040b";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r, r * 0.78, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Glowing inner dye core
+    ctx.fillStyle = fillHex;
+    ctx.beginPath();
+    ctx.ellipse(r * 0.05, 0, r * 0.56, r * 0.42, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function applyPresetToPaintLayer() {
+    const { pattern, base, acc1 } = state.comm;
+    pCtx.save();
+    pCtx.globalCompositeOperation = "source-over";
+    pCtx.clearRect(0, 0, CW, CH);
+    pCtx.fillStyle = base;
+    pCtx.fillRect(0, 0, CW, CH);
+
+    if (pattern === "coontails") {
+      // Bold alternating horizontal raccoon/coontail stripes across the entire piece
+      pCtx.fillStyle = acc1;
+      for (let y = 78; y < CH - 30; y += 54) {
+        pCtx.fillRect(0, y, CW, 24);
+      }
+    } else if (pattern === "split") {
+      pCtx.fillStyle = acc1;
+      pCtx.fillRect(CW * 0.5, 0, CW * 0.5, CH);
+    } else if (pattern === "money-piece") {
+      // Bold center-left & outer face-framing vivid streaks
+      pCtx.fillStyle = acc1;
+      pCtx.fillRect(CW * 0.22, 0, 56, CH);
+      pCtx.fillRect(CW * 0.69, 0, 56, CH);
+    } else if (pattern === "rainbow") {
+      const g = pCtx.createLinearGradient(110, 50, 530, 440);
+      g.addColorStop(0.00, "#ff2ea6");
+      g.addColorStop(0.22, "#ff7a1a");
+      g.addColorStop(0.42, "#ffe600");
+      g.addColorStop(0.62, "#9dff1a");
+      g.addColorStop(0.80, "#00e0d4");
+      g.addColorStop(1.00, "#a23bff");
+      pCtx.fillStyle = g;
+      pCtx.fillRect(0, 0, CW, CH);
+    } else if (pattern === "ombre") {
+      const g = pCtx.createLinearGradient(0, 60, 0, CH - 30);
+      g.addColorStop(0.00, base);
+      g.addColorStop(0.42, base);
+      g.addColorStop(0.82, acc1);
+      g.addColorStop(1.00, acc1);
+      pCtx.fillStyle = g;
+      pCtx.fillRect(0, 0, CW, CH);
+    } else if (pattern === "leopard") {
+      // Base + lush scattered leopard rosettes across the piece
+      const pts = [
+        [200,130,19],[235,200,16],[195,275,20],[225,355,16],
+        [415,135,18],[445,210,16],[410,290,20],[440,360,15],
+        [315,150,21],[340,235,18],[295,310,19],[350,375,16],
+        [155,215,15],[485,220,16],[265,175,15],[375,185,17],
+        [255,370,15],[385,320,16],[315,95,14]
+      ];
+      pts.forEach(([x, y, r]) => drawLeopardRosette(pCtx, x, y, r, acc1));
+    }
+    pCtx.restore();
+    undoStack.length = 0;
+  }
+
+  function compositeDyeStage() {
+    const hairIm = hairImgs[state.comm.type];
+    stageCtx.clearRect(0, 0, CW, CH);
+
+    // 1. Glossy dark Y2K studio backdrop with subtle aura tinted by active dye
+    const aura = stageCtx.createRadialGradient(CW * 0.5, CH * 0.44, 24, CW * 0.5, CH * 0.48, 290);
+    aura.addColorStop(0, state.comm.acc1 + "36");
+    aura.addColorStop(0.55, state.comm.paint + "1c");
+    aura.addColorStop(1, "#07030c");
+    stageCtx.fillStyle = aura;
+    stageCtx.fillRect(0, 0, CW, CH);
+
+    // Subtle 2.5D studio floor perspective grid
+    stageCtx.strokeStyle = "rgba(255, 255, 255, 0.055)";
+    stageCtx.lineWidth = 1;
+    for (let x = 32; x < CW; x += 32) { stageCtx.beginPath(); stageCtx.moveTo(x, 0); stageCtx.lineTo(x, CH); stageCtx.stroke(); }
+    for (let y = 32; y < CH; y += 32) { stageCtx.beginPath(); stageCtx.moveTo(0, y); stageCtx.lineTo(CW, y); stageCtx.stroke(); }
+
+    // Subtle glossy 2.5D acrylic stage glow disc under the hair
+    const floor = stageCtx.createRadialGradient(CW * 0.5, CH - 34, 12, CW * 0.5, CH - 34, 210);
+    floor.addColorStop(0, "rgba(255, 46, 166, .28)");
+    floor.addColorStop(1, "transparent");
+    stageCtx.fillStyle = floor;
+    stageCtx.beginPath();
+    stageCtx.ellipse(CW * 0.5, CH - 34, 210, 26, 0, 0, Math.PI * 2);
+    stageCtx.fill();
+
+    if (!hairIm || !hairIm.complete || !hairIm.naturalWidth) return;
+
+    // 2. Build dyed real-hair layer on compCanvas (strictly clipped to hairIm alpha!)
+    cCtx.clearRect(0, 0, CW, CH);
+    cCtx.globalCompositeOperation = "source-over";
+    cCtx.drawImage(hairIm, 0, 0, CW, CH);
+
+    // Apply paintLayer clipped inside hair silhouette with multiply so every real shadow & strand fiber shows!
+    cCtx.globalCompositeOperation = "source-atop";
+    cCtx.save();
+    // Draw multiply dye pass
+    cCtx.globalCompositeOperation = "multiply";
+    cCtx.drawImage(paintCanvas, 0, 0, CW, CH);
+    // Re-mask strictly to hairIm alpha so multiply doesn't bleed onto transparent backdrop
+    cCtx.globalCompositeOperation = "destination-in";
+    cCtx.drawImage(hairIm, 0, 0, CW, CH);
+    // Specular glossy hair highlight pass on top so strands shine naturally over neon & dark dyes!
+    cCtx.globalCompositeOperation = "screen";
+    cCtx.globalAlpha = 0.24;
+    cCtx.drawImage(hairIm, 0, 0, CW, CH);
+    cCtx.globalCompositeOperation = "soft-light";
+    cCtx.globalAlpha = 0.34;
+    cCtx.drawImage(hairIm, 0, 0, CW, CH);
+    cCtx.restore();
+
+    // 3. Draw floating 2.5D dyed hair piece onto main stage with real studio cast shadow
+    stageCtx.save();
+    stageCtx.shadowColor = "rgba(0, 0, 0, 0.82)";
+    stageCtx.shadowBlur = 24;
+    stageCtx.shadowOffsetY = 14;
+    stageCtx.drawImage(compCanvas, 0, 0, CW, CH);
+    stageCtx.restore();
+
+    // Corner studio tag
+    stageCtx.fillStyle = "rgba(8, 4, 12, 0.80)";
+    stageCtx.fillRect(12, CH - 32, 232, 21);
+    stageCtx.fillStyle = "#b4ff29";
+    stageCtx.font = '700 11px "JetBrains Mono", monospace';
+    stageCtx.fillText("@CAM_DYED · REAL-HAIR DYE LAB", 20, CH - 17);
+  }
+
+  /* ---------- Live Finger / Mouse Painting on the Hair Canvas ---------- */
+  let painting = false;
+  let lastPt = null;
+
+  function canvasPoint(e) {
+    const r = stageCanvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * CW,
+      y: ((e.clientY - r.top) / r.height) * CH
+    };
+  }
+
+  function paintAt(pt, prev) {
+    const { tool, paint, brushSize } = state.comm;
+    pCtx.save();
+    if (tool === "leopard") {
+      drawLeopardRosette(pCtx, pt.x, pt.y, brushSize * 0.72, paint);
+    } else if (tool === "stripe") {
+      // Crisp horizontal coontail stripe band centered on pointer Y
+      const h = Math.max(10, brushSize * 0.72);
+      const w = Math.max(70, brushSize * 4.2);
+      pCtx.fillStyle = paint;
+      pCtx.beginPath();
+      pCtx.roundRect(pt.x - w * 0.5, pt.y - h * 0.5, w, h, 4);
+      pCtx.fill();
+    } else {
+      // Soft Dye Brush or Bleach Lift back to platinum
+      pCtx.strokeStyle = tool === "bleach" ? "#f4eef8" : paint;
+      pCtx.fillStyle = pCtx.strokeStyle;
+      pCtx.lineCap = "round";
+      pCtx.lineJoin = "round";
+      pCtx.lineWidth = brushSize;
+      pCtx.shadowColor = pCtx.strokeStyle;
+      pCtx.shadowBlur = brushSize * 0.25;
+      if (prev) {
+        pCtx.beginPath();
+        pCtx.moveTo(prev.x, prev.y);
+        pCtx.lineTo(pt.x, pt.y);
+        pCtx.stroke();
+      } else {
+        pCtx.beginPath();
+        pCtx.arc(pt.x, pt.y, brushSize * 0.5, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+    }
+    pCtx.restore();
+    state.comm.customPainted = true;
+    state.comm.usedColors.add(tool === "bleach" ? "#f4eef8" : paint);
+    compositeDyeStage();
+    updateEstimate();
+  }
+
+  stageCanvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    stageCanvas.setPointerCapture(e.pointerId);
+    pushUndo();
+    painting = true;
+    const pt = canvasPoint(e);
+    lastPt = pt;
+    paintAt(pt, null);
+  });
+  stageCanvas.addEventListener("pointermove", e => {
+    if (!painting) return;
+    const pt = canvasPoint(e);
+    if (state.comm.tool === "leopard") {
+      const d = Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
+      if (d < state.comm.brushSize * 1.15) return;
+    }
+    paintAt(pt, lastPt);
+    lastPt = pt;
+  });
+  ["pointerup", "pointercancel"].forEach(ev => {
+    stageCanvas.addEventListener(ev, () => { painting = false; lastPt = null; });
+  });
+
+  $("#undo-paint-btn").addEventListener("click", () => {
+    if (!undoStack.length) { showToast("Nothing to undo"); return; }
+    pCtx.putImageData(undoStack.pop(), 0, 0);
+    compositeDyeStage();
+    showToast("Undid last stroke");
+  });
+  $("#reset-paint-btn").addEventListener("click", () => {
+    state.comm.customPainted = false;
+    state.comm.usedColors = new Set([state.comm.base, state.comm.acc1]);
+    applyPresetToPaintLayer();
+    compositeDyeStage();
+    updateEstimate();
+    showToast("Reset canvas to preset");
+  });
+
+  /* ---------- 3-Step Studio Dock Controls ---------- */
+  function setStep(n) {
+    state.step = n;
+    $$("[data-step]").forEach(tab => tab.setAttribute("aria-selected", String(Number(tab.dataset.step) === n)));
+    [1, 2, 3].forEach(i => { $("#pane-" + i).hidden = (i !== n); });
+  }
+  $$("[data-step]").forEach(t => t.addEventListener("click", () => setStep(Number(t.dataset.step))));
+  $$("[data-go-step]").forEach(b => b.addEventListener("click", () => setStep(Number(b.dataset.goStep))));
+
   function initCommissionControls() {
     $("#type-choices").innerHTML = PIECE_TYPES.map(t => `
       <button type="button" class="choice-btn" data-ctype="${t.id}" aria-pressed="${t.id === state.comm.type}">
@@ -2270,42 +2789,61 @@ html.og .og-card {
       </button>
     `).join("");
 
-    const makeSwatches = (containerId, key) => {
-      $(containerId).innerHTML = SWATCHES.map(s => `
-        <button type="button" class="sw-btn" data-sw-key="${key}" data-hex="${s.hex}" aria-label="${s.name}" aria-pressed="${s.hex === state.comm[key]}"><span class="sw-dot" style="background:${s.hex};" aria-hidden="true"></span><span>${s.short}</span></button>
-      `).join("");
-    };
-    makeSwatches("#base-swatches", "base");
-    makeSwatches("#acc1-swatches", "acc1");
-    makeSwatches("#acc2-swatches", "acc2");
+    $("#master-swatches").innerHTML = SWATCHES.map(s => `
+      <button type="button" class="sw-btn" data-hex="${s.hex}" aria-label="${s.name}" aria-pressed="false">
+        <span class="sw-dot" style="background:${s.hex};" aria-hidden="true"></span><span>${s.short}</span>
+      </button>
+    `).join("");
 
     $$("[data-ctype]").forEach(b => b.addEventListener("click", () => {
       state.comm.type = b.dataset.ctype;
       syncCommissionControls();
-      renderDyeCanvas();
+      compositeDyeStage();
     }));
+
     $$("[data-cpat]").forEach(b => b.addEventListener("click", () => {
       state.comm.pattern = b.dataset.cpat;
+      state.comm.customPainted = false;
+      state.comm.usedColors = new Set([state.comm.base, state.comm.acc1]);
+      applyPresetToPaintLayer();
       syncCommissionControls();
-      renderDyeCanvas();
+      compositeDyeStage();
     }));
-    $$("[data-sw-key]").forEach(b => b.addEventListener("click", () => {
-      state.comm[b.dataset.swKey] = b.dataset.hex;
+
+    $$("[data-tool]").forEach(b => b.addEventListener("click", () => {
+      state.comm.tool = b.dataset.tool;
       syncCommissionControls();
-      renderDyeCanvas();
     }));
+
+    $$("[data-col-target]").forEach(b => b.addEventListener("click", () => {
+      state.comm.colTarget = b.dataset.colTarget;
+      syncCommissionControls();
+    }));
+
+    $$("#master-swatches .sw-btn").forEach(b => b.addEventListener("click", () => {
+      const hex = b.dataset.hex;
+      state.comm[state.comm.colTarget] = hex;
+      state.comm.usedColors.add(hex);
+      if (state.comm.colTarget !== "paint") {
+        state.comm.customPainted = false;
+        applyPresetToPaintLayer();
+        compositeDyeStage();
+      }
+      syncCommissionControls();
+    }));
+
+    $("#brush-size").addEventListener("input", e => {
+      state.comm.brushSize = Number(e.target.value);
+      $("#size-val").textContent = String(state.comm.brushSize);
+    });
 
     $("#comm-length").addEventListener("change", e => {
       const opt = e.target.selectedOptions[0];
       state.comm.length = opt.value;
       state.comm.lengthAdd = Number(opt.dataset.add || 0);
       updateEstimate();
-      renderDyeCanvas();
     });
-    $("#comm-fit").addEventListener("change", e => {
-      state.comm.fit = e.target.value;
-      updateEstimate();
-    });
+    $("#comm-fit").addEventListener("change", e => { state.comm.fit = e.target.value; updateEstimate(); });
     $("#comm-speed").addEventListener("change", e => {
       const opt = e.target.selectedOptions[0];
       state.comm.speed = opt.value;
@@ -2317,12 +2855,17 @@ html.og .og-card {
   function syncCommissionControls() {
     $$("[data-ctype]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ctype === state.comm.type)));
     $$("[data-cpat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cpat === state.comm.pattern)));
-    $$("[data-sw-key]").forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.hex.toLowerCase() === state.comm[b.dataset.swKey].toLowerCase()));
-    });
-    $("#base-name").textContent = colorName(state.comm.base);
-    $("#acc1-name").textContent = colorName(state.comm.acc1);
-    $("#acc2-name").textContent = colorName(state.comm.acc2);
+    $$("[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tool === state.comm.tool)));
+    $$("[data-col-target]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colTarget === state.comm.colTarget)));
+    $("#dot-paint").style.background = state.comm.paint;
+    $("#dot-base").style.background = state.comm.base;
+    $("#dot-acc1").style.background = state.comm.acc1;
+
+    const activeHex = state.comm[state.comm.colTarget].toLowerCase();
+    $$("#master-swatches .sw-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hex.toLowerCase() === activeHex)));
+
+    const toolNames = { brush: "Dye Brush", stripe: "Coontail Stripe", leopard: "Leopard Stamp", bleach: "Bleach Lift" };
+    $("#active-tool-readout").textContent = "Tool: " + toolNames[state.comm.tool];
     updateEstimate();
   }
 
@@ -2337,285 +2880,140 @@ html.og .og-card {
     const p = PATTERNS.find(x => x.id === state.comm.pattern);
     const total = getCommissionTotal();
     $("#est-price").textContent = "$" + total + "+";
-    $("#sim-mode-label").textContent = "LIVE DYE SIM · " + p.label.toUpperCase();
+    $("#sim-mode-label").textContent = "LIVE REAL-HAIR STUDIO · " + (state.comm.customPainted ? "CUSTOM PAINTED" : p.label.toUpperCase());
     $("#read-type").textContent = t.label;
-    $("#read-pattern").textContent = p.label;
-    $("#read-colors").textContent = colorName(state.comm.base) + " + " + colorName(state.comm.acc1);
+    $("#read-pattern").textContent = state.comm.customPainted ? p.label + " + Hand-Painted" : p.label;
+    $("#read-colors").textContent = Array.from(state.comm.usedColors).slice(0, 3).map(colorName).join(" + ");
     $("#read-fit").textContent = state.comm.length + '" · ' + (state.comm.speedAdd ? "Rush 7-10d" : "2-3 Weeks");
   }
 
-  /* ---------- Interactive HTML5 Canvas Hair Dye-Pattern Visualizer ---------- */
-  function shadeHex(hex, pct) {
-    const n = parseInt(hex.replace("#", ""), 16);
-    const r = Math.min(255, Math.max(0, ((n >> 16) & 255) + pct));
-    const g = Math.min(255, Math.max(0, ((n >> 8) & 255) + pct));
-    const b = Math.min(255, Math.max(0, (n & 255) + pct));
-    return `rgb(${r},${g},${b})`;
-  }
+  /* ==========================================================================
+     1080x1350 DOWNLOADABLE "CAM_DYED COMMISSION SPEC CARD" PNG GENERATOR
+     ========================================================================== */
+  function generateSpecCardDataUrl() {
+    const sc = document.createElement("canvas");
+    sc.width = 1080; sc.height = 1350;
+    const ctx = sc.getContext("2d");
+    const t = PIECE_TYPES.find(x => x.id === state.comm.type);
+    const p = PATTERNS.find(x => x.id === state.comm.pattern);
+    const est = getCommissionTotal();
+    const ig = ($("#comm-ig").value || "").trim() || "@client";
+    const notes = ($("#comm-notes").value || "").trim() || "None";
+    const cols = Array.from(state.comm.usedColors).slice(0, 5);
 
-  function renderDyeCanvas() {
-    const canvas = $("#dye-canvas");
-    const ctx = canvas.getContext("2d");
-    const W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
+    // Rich dark obsidian studio card with hot-pink & neon-lime double frame
+    ctx.fillStyle = "#0a0510";
+    ctx.fillRect(0, 0, 1080, 1350);
 
-    // Subtle Y2K studio backdrop grid + aura glow
-    const aura = ctx.createRadialGradient(W * .5, H * .44, 18, W * .5, H * .48, 250);
-    aura.addColorStop(0, state.comm.acc1 + "38");
-    aura.addColorStop(.55, state.comm.base + "22");
-    aura.addColorStop(1, "#07030b");
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, 0, W, H);
+    // Subtle radial pink glow
+    const bgGlow = ctx.createRadialGradient(540, 460, 40, 540, 460, 560);
+    bgGlow.addColorStop(0, "rgba(255, 46, 166, 0.24)");
+    bgGlow.addColorStop(1, "rgba(10, 5, 16, 0)");
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, 1080, 1350);
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
-    ctx.lineWidth = 1;
-    for (let x = 28; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 28; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // Double neon frame
+    ctx.strokeStyle = "#b4ff29"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 1032, 1302);
+    ctx.strokeStyle = "#ff2ea6"; ctx.lineWidth = 4; ctx.strokeRect(38, 38, 1004, 1274);
 
-    const { type, pattern, base, acc1, acc2, length } = state.comm;
-    const lenScale = length === "12" ? 0.78 : length === "24" ? 1.08 : 0.94;
-    const rainbowCols = ["#ff2ea6", "#ff7a1a", "#ffe600", "#9dff1a", "#00e0d4", "#a23bff"];
+    // Top bar
+    const barG = ctx.createLinearGradient(40, 40, 1040, 126);
+    barG.addColorStop(0, "#99005c"); barG.addColorStop(0.5, "#67008c"); barG.addColorStop(1, "#a60062");
+    ctx.fillStyle = barG;
+    ctx.fillRect(40, 40, 1000, 88);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '700 28px "Silkscreen", monospace';
+    ctx.fillText("@CAM_DYED · COMMISSION SPEC CARD", 68, 95);
 
-    function drawStrand(x0, y0, x1, y1, cx, cy, width, uNorm, isFront) {
-      ctx.save();
-      ctx.lineCap = "round";
-
-      // Build strand fill gradient based on dye pattern
-      let strokeStyle;
-      if (pattern === "split") {
-        strokeStyle = uNorm < 0.5 ? base : acc1;
-        if (!isFront && Math.abs(uNorm - 0.5) < 0.16) strokeStyle = acc2;
-      } else if (pattern === "money-piece") {
-        const isMoney = (uNorm > 0.34 && uNorm < 0.46) || (uNorm > 0.54 && uNorm < 0.66);
-        if (isMoney) {
-          const g = ctx.createLinearGradient(x0, y0, x1, y1);
-          g.addColorStop(0, acc1);
-          g.addColorStop(0.65, acc1);
-          g.addColorStop(1, acc2);
-          strokeStyle = g;
-        } else {
-          strokeStyle = base;
-        }
-      } else if (pattern === "rainbow") {
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        const shift = Math.floor(uNorm * 3);
-        g.addColorStop(0, rainbowCols[shift % 6]);
-        g.addColorStop(0.35, rainbowCols[(shift + 1) % 6]);
-        g.addColorStop(0.7, rainbowCols[(shift + 2) % 6]);
-        g.addColorStop(1, rainbowCols[(shift + 3) % 6]);
-        strokeStyle = g;
-      } else if (pattern === "ombre") {
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, base);
-        g.addColorStop(0.45, base);
-        g.addColorStop(0.78, acc1);
-        g.addColorStop(1, acc2);
-        strokeStyle = g;
-      } else {
-        // coontails or leopard base
-        strokeStyle = base;
-      }
-
-      // Shadow outline
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.quadraticCurveTo(cx, cy, x1, y1);
-      ctx.strokeStyle = "rgba(0,0,0,0.65)";
-      ctx.lineWidth = width + 3.5;
-      ctx.stroke();
-
-      // Main hair body
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.quadraticCurveTo(cx, cy, x1, y1);
-      ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = width;
-      ctx.stroke();
-
-      // Coontail horizontal stripes clipped onto strand
-      if (pattern === "coontails") {
-        const stripes = 8;
-        for (let s = 1; s < stripes; s += 2) {
-          const tA = s / stripes;
-          const tB = Math.min(0.96, (s + 0.85) / stripes);
-          const pt = t => ({
-            x: (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1,
-            y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1
-          });
-          const p1 = pt(tA), p2 = pt(tB);
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = (s % 4 === 1) ? acc1 : (uNorm > 0.2 && uNorm < 0.8 ? acc1 : acc2);
-          ctx.lineWidth = width * 0.94;
-          ctx.lineCap = "butt";
-          ctx.stroke();
-        }
-      }
-
-      // Scene leopard spots painted along accent strands
-      if (pattern === "leopard" && (isFront || uNorm > 0.25 && uNorm < 0.75)) {
-        for (let k = 0.22; k <= 0.86; k += 0.21) {
-          const px = (1 - k) * (1 - k) * x0 + 2 * (1 - k) * k * cx + k * k * x1;
-          const py = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * cy + k * k * y1;
-          ctx.beginPath();
-          ctx.ellipse(px, py, width * 0.36, width * 0.26, 0.3, 0, Math.PI * 2);
-          ctx.fillStyle = "#08050b";
-          ctx.fill();
-          ctx.beginPath();
-          ctx.ellipse(px, py, width * 0.2, width * 0.14, 0.3, 0, Math.PI * 2);
-          ctx.fillStyle = (Math.round(k * 10) % 2 === 0) ? acc1 : acc2;
-          ctx.fill();
-        }
-      }
-
-      // Glossy hair highlight sheen
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.quadraticCurveTo(cx - width * 0.18, cy, x1, y1);
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = Math.max(1.5, width * 0.16);
-      ctx.lineCap = "round";
-      ctx.stroke();
-      ctx.restore();
+    // Small Cam logo stamp top right
+    if (logoImg.complete && logoImg.naturalWidth) {
+      ctx.drawImage(logoImg, 916, 52, 98, 118);
     }
 
-    // Draw silhouette by piece type
-    if (type === "clip-pair") {
-      // 2 bold clip-in coontail extensions side by side
-      [195, 365].forEach((cxBase, side) => {
-        // Metallic snap clip header
-        ctx.fillStyle = "#d9d4e3";
-        ctx.strokeStyle = "#120919";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(cxBase - 34, 34, 68, 22, 6);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#120919";
-        ctx.fillRect(cxBase - 22, 42, 44, 5);
+    // Center hero render of buyer's exact painted real hair
+    ctx.fillStyle = "#07030c";
+    ctx.fillRect(64, 154, 952, 660);
+    ctx.strokeStyle = "#ff2ea6"; ctx.lineWidth = 3;
+    ctx.strokeRect(64, 154, 952, 660);
+    ctx.drawImage(stageCanvas, 100, 164, 880, 640);
 
-        const bottomY = 56 + 265 * lenScale;
-        for (let i = -3; i <= 3; i++) {
-          const u = (side * 7 + (i + 3)) / 13;
-          const x0 = cxBase + i * 7;
-          const wave = Math.sin(i * 0.9 + side) * 26;
-          drawStrand(x0, 56, cxBase + i * 11 + wave * 0.6, bottomY - Math.abs(i) * 14, cxBase + i * 9 - wave, (56 + bottomY) * 0.5, 19, u, Math.abs(i) <= 1);
-        }
-      });
-    } else if (type === "clip-set") {
-      // Wide 5-piece fanned extension rack
-      ctx.fillStyle = "#d9d4e3";
-      ctx.strokeStyle = "#120919";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(112, 34, 336, 22, 8);
-      ctx.fill();
-      ctx.stroke();
-      const bottomY = 56 + 270 * lenScale;
-      for (let i = 0; i < 16; i++) {
-        const u = i / 15;
-        const x0 = 128 + u * 304;
-        const wave = Math.sin(u * Math.PI * 3) * 28;
-        drawStrand(x0, 56, x0 + (u - 0.5) * 44, bottomY - Math.abs(u - 0.5) * 35, x0 + wave, (56 + bottomY) * 0.52, 22, u, i % 2 === 0);
-      }
-    } else if (type === "spikes") {
-      // Dramatic punk liberty spike fan crown
-      const cx0 = W * 0.5, cy0 = 286;
-      const spikes = 11;
-      for (let i = 0; i < spikes; i++) {
-        const u = i / (spikes - 1);
-        const ang = -Math.PI * 0.92 + u * Math.PI * 0.84;
-        const r = (190 + (i % 2 === 0 ? 34 : 0)) * (0.85 + lenScale * 0.22);
-        const x1 = cx0 + Math.cos(ang) * r;
-        const y1 = cy0 + Math.sin(ang) * r;
-        const mx = cx0 + Math.cos(ang + 0.06) * (r * 0.52);
-        const my = cy0 + Math.sin(ang + 0.06) * (r * 0.52);
-        drawStrand(cx0 + (u - 0.5) * 90, cy0, x1, y1, mx, my, 24, u, true);
-      }
-      // Crown headband base
-      ctx.beginPath();
-      ctx.arc(cx0, cy0 + 18, 72, Math.PI * 1.1, Math.PI * 1.9);
-      ctx.strokeStyle = "#1a1423";
-      ctx.lineWidth = 22;
-      ctx.stroke();
-      ctx.strokeStyle = "#ff2ea6";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-    } else {
-      // Full Lace Wig or Choppy Alt Shag/Mullet Wig on dark mannequin silhouette
-      const cx = W * 0.5;
-      const isShag = type === "shag-wig";
-      const bottomY = isShag ? 265 * lenScale + 36 : 300 * lenScale + 30;
-
-      // Subtle mannequin head neck guide
-      ctx.fillStyle = "#181020";
-      ctx.beginPath();
-      ctx.ellipse(cx, 152, 58, 74, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(cx - 24, 210, 48, 56);
-
-      // Back hair volume
-      const count = isShag ? 18 : 22;
-      for (let i = 0; i < count; i++) {
-        const u = i / (count - 1);
-        const spread = (u - 0.5) * 2;
-        const x0 = cx + spread * 62;
-        const y0 = 64 + Math.abs(spread) * 24;
-        const flare = isShag ? spread * 145 : spread * 126;
-        const strandBot = bottomY - (isShag ? Math.abs(spread) * 65 : Math.abs(spread) * 24);
-        const wave = Math.sin(i * 1.2) * (isShag ? 32 : 22);
-        drawStrand(x0, y0, cx + flare, strandBot, cx + flare * 0.72 + wave, (y0 + strandBot) * 0.52, isShag ? 20 : 23, u, false);
-      }
-
-      // Face-framing front layers & choppy scene bangs
-      for (let i = 0; i < 8; i++) {
-        const u = 0.12 + (i / 7) * 0.76;
-        const spread = (u - 0.5) * 2;
-        const x0 = cx + spread * 40;
-        const y0 = 62 + Math.abs(spread) * 14;
-        const yEnd = Math.abs(spread) < 0.35 ? 128 : (isShag ? 225 : 275) * lenScale;
-        const xEnd = cx + spread * (Math.abs(spread) < 0.35 ? 36 : 92);
-        drawStrand(x0, y0, xEnd, yEnd, cx + spread * 64, (y0 + yEnd) * 0.5, 16, u, true);
-      }
-
-      // Part line shimmer
-      ctx.beginPath();
-      ctx.moveTo(cx, 54);
-      ctx.lineTo(cx, 92);
-      ctx.strokeStyle = "rgba(255,255,255,0.5)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    // Corner pixel tag watermark inside preview
-    ctx.fillStyle = "rgba(8, 4, 12, 0.78)";
-    ctx.fillRect(10, H - 30, 210, 20);
+    // Color Palette Swatch Chips row
     ctx.fillStyle = "#b4ff29";
-    ctx.font = '700 11px "JetBrains Mono", monospace';
-    ctx.fillText("@CAM_DYED · CUSTOM PREVIEW", 18, H - 16);
+    ctx.font = '700 20px "Silkscreen", monospace';
+    ctx.fillText("DYE COLORS USED:", 68, 862);
+    cols.forEach((hex, idx) => {
+      const cx = 68 + idx * 190;
+      ctx.fillStyle = "#170b21";
+      ctx.fillRect(cx, 880, 178, 52);
+      ctx.strokeStyle = "#522048"; ctx.lineWidth = 2;
+      ctx.strokeRect(cx, 880, 178, 52);
+      ctx.fillStyle = hex;
+      ctx.beginPath(); ctx.arc(cx + 26, 906, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#fff6fb";
+      ctx.font = '700 18px "JetBrains Mono", monospace';
+      ctx.fillText(colorName(hex).slice(0, 11), cx + 48, 912);
+    });
+
+    // Spec Details Grid
+    const rows = [
+      ["PIECE TYPE", t.label],
+      ["STYLE", state.comm.customPainted ? p.label + " + Custom Painted" : p.label],
+      ["LENGTH / FIT", state.comm.length + '" · ' + state.comm.fit],
+      ["TURNAROUND", state.comm.speed],
+      ["CLIENT IG", ig],
+      ["EST. TOTAL", "$" + est + "+ (deposit locks slot)"]
+    ];
+    rows.forEach(([k, v], i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const x = 68 + col * 484, y = 958 + row * 82;
+      ctx.fillStyle = "#140a1d";
+      ctx.fillRect(x, y, 464, 68);
+      ctx.strokeStyle = "#4e1f42"; ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, 464, 68);
+      ctx.fillStyle = "#ff72c8";
+      ctx.font = '700 15px "Silkscreen", monospace';
+      ctx.fillText(k, x + 16, y + 26);
+      ctx.fillStyle = i === 5 ? "#b4ff29" : "#ffffff";
+      ctx.font = '700 22px "Inter", sans-serif';
+      ctx.fillText(v.slice(0, 32), x + 16, y + 55);
+    });
+
+    // Notes bar + footer
+    ctx.fillStyle = "#140a1d";
+    ctx.fillRect(68, 1208, 944, 64);
+    ctx.strokeStyle = "#522048"; ctx.strokeRect(68, 1208, 944, 64);
+    ctx.fillStyle = "#e7c2d9";
+    ctx.font = '500 19px "Inter", sans-serif';
+    ctx.fillText("NOTES: " + notes.slice(0, 68), 84, 1247);
+
+    ctx.fillStyle = "#b4ff29";
+    ctx.font = '700 16px "Silkscreen", monospace';
+    ctx.fillText("SEND THIS SPEC CARD TO @CAM_DYED ON IG · SAN ANTONIO, TX", 68, 1304);
+
+    return sc.toDataURL("image/png");
   }
 
-  /* ---------- Ticket Generation (DM + Email Ready) ---------- */
+  /* ---------- Ticket Generation & Modals ---------- */
   function buildCommissionSummary() {
     const t = PIECE_TYPES.find(x => x.id === state.comm.type);
     const p = PATTERNS.find(x => x.id === state.comm.pattern);
     const ig = ($("#comm-ig").value || "").trim() || "(add your @)";
     const notes = ($("#comm-notes").value || "").trim() || "None";
     const est = getCommissionTotal();
+    const cols = Array.from(state.comm.usedColors).map(colorName).join(", ");
     return [
       "=== @CAM_DYED CUSTOM COMMISSION TICKET ===",
       "Piece Type: " + t.label,
-      "Dye Pattern: " + p.label,
-      "Base Color: " + colorName(state.comm.base),
-      "Accent #1: " + colorName(state.comm.acc1),
-      "Accent #2 / Underlayer: " + colorName(state.comm.acc2),
+      "Dye Style: " + (state.comm.customPainted ? p.label + " + Custom Hand-Painted" : p.label),
+      "Colors Used: " + cols,
       "Length: " + state.comm.length + '"',
       "Cap / Attachment: " + state.comm.fit,
       "Turnaround: " + state.comm.speed,
       "Estimated Starting Total: $" + est + "+ (final quote confirmed by Cam)",
       "Client IG: " + ig,
       "Notes: " + notes,
+      "(Attached 1080x1350 painted Spec Card PNG)",
       "=========================================="
     ].join("\n");
   }
@@ -2634,63 +3032,86 @@ html.og .og-card {
 
   function buildBagTicket() {
     const total = state.bag.reduce((s, i) => s + i.price, 0);
-    const lines = [
+    return [
       "=== @CAM_DYED SHOPPING BAG TICKET ===",
       ...state.bag.map((it, i) => `${i + 1}. ${it.name} ($${it.price}${it.isCustom ? "+" : ""}) - ${it.sub}`),
       "-------------------------------------",
       "Estimated Total: $" + total + (state.bag.some(i => i.isCustom) ? "+" : ""),
       "Payment Preference: " + $("#bag-pay").value,
       "====================================="
-    ];
-    return lines.join("\n");
+    ].join("\n");
   }
 
-  function openTicketModal(text) {
+  function openTicketModal(text, specDataUrl) {
     $("#ticket-text").textContent = text;
     $("#email-ticket-link").href = "mailto:cam.dyed@icloud.com?subject=" + encodeURIComponent("CAM_DYED Order / Commission Ticket") + "&body=" + encodeURIComponent(text);
+    const imgEl = $("#spec-card-preview");
+    const dlBtn = $("#download-card-btn");
+    const split = $("#ticket-split");
+    state.latestSpecPngUrl = specDataUrl || null;
+    if (specDataUrl) {
+      imgEl.src = specDataUrl;
+      imgEl.hidden = false;
+      dlBtn.hidden = false;
+      split.classList.add("has-card");
+    } else {
+      imgEl.hidden = true;
+      dlBtn.hidden = true;
+      split.classList.remove("has-card");
+    }
     $("#ticket-modal").hidden = false;
     setModalLock(true);
   }
 
   $("#comm-form").addEventListener("submit", e => {
     e.preventDefault();
-    openTicketModal(buildCommissionSummary());
+    const pngUrl = generateSpecCardDataUrl();
+    openTicketModal(buildCommissionSummary(), pngUrl);
+  });
+
+  $("#download-card-btn").addEventListener("click", () => {
+    if (!state.latestSpecPngUrl) return;
+    const a = document.createElement("a");
+    a.href = state.latestSpecPngUrl;
+    a.download = "CAM_DYED_Commission_Spec_Card.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("Saved 1080x1350 Spec Card PNG");
   });
 
   $("#add-comm-bag").addEventListener("click", () => {
     const t = PIECE_TYPES.find(x => x.id === state.comm.type);
     const p = PATTERNS.find(x => x.id === state.comm.pattern);
+    const thumb = stageCanvas.toDataURL("image/png");
     state.bag.push({
       id: "custom-" + Date.now(),
       name: "Custom " + t.label,
-      sub: `${p.label} · ${colorName(state.comm.base)} + ${colorName(state.comm.acc1)} · ${state.comm.length}"`,
+      sub: `${state.comm.customPainted ? "Hand-Painted" : p.label} · ${state.comm.length}" · ${state.comm.fit}`,
       price: getCommissionTotal(),
-      base: state.comm.base,
-      acc1: state.comm.acc1,
+      img: thumb,
       isCustom: true
     });
     updateBagUI();
-    showToast("Added custom commission to Bag");
+    showToast("Added painted custom piece to Bag");
   });
 
   $("#checkout-btn").addEventListener("click", () => {
     if (!state.bag.length) { showToast("Add an item to your bag first"); return; }
     $("#bag-drawer").hidden = true;
-    openTicketModal(buildBagTicket());
+    const hasCustom = state.bag.some(i => i.isCustom);
+    openTicketModal(buildBagTicket(), hasCustom ? generateSpecCardDataUrl() : null);
   });
 
   $("#copy-ticket-btn").addEventListener("click", async () => {
-    const txt = $("#ticket-text").textContent;
-    try { await navigator.clipboard.writeText(txt); } catch {}
-    showToast("Spec ticket copied! Paste into @cam_dyed DM");
+    try { await navigator.clipboard.writeText($("#ticket-text").textContent); } catch {}
+    showToast("Spec text copied! Paste into @cam_dyed DM");
   });
 
   $("#close-ticket").addEventListener("click", () => { $("#ticket-modal").hidden = true; setModalLock(false); });
-  $("#ticket-modal").addEventListener("click", e => {
-    if (e.target === e.currentTarget) { $("#ticket-modal").hidden = true; setModalLock(false); }
-  });
+  $("#ticket-modal").addEventListener("click", e => { if (e.target === e.currentTarget) { $("#ticket-modal").hidden = true; setModalLock(false); } });
 
-  /* ---------- Render 2007 MySpace Comment Wall ---------- */
+  /* ---------- 2007 MySpace Comment Wall ---------- */
   function renderReviews() {
     const list = $("#cmt-list");
     list.innerHTML = REVIEWS.map(r => `
@@ -2709,7 +3130,6 @@ html.og .og-card {
         </div>
       </article>
     `).join("");
-    // Safely set textContent for every review
     $$(".cmt-text", list).forEach((el, i) => { el.textContent = REVIEWS[i].text; });
   }
 
@@ -2718,14 +3138,12 @@ html.og .og-card {
     const who = ($("#cmt-author").value || "").trim() || "SceneGuest";
     const msg = ($("#cmt-msg").value || "").trim();
     if (!msg) { showToast("Type a comment first"); return; }
-    const vibe = $("#cmt-vibe").value;
-    REVIEWS.unshift({ who, badge: vibe + " (DEMO)", stars: "★★★★★", text: msg });
+    REVIEWS.unshift({ who, badge: $("#cmt-vibe").value + " (DEMO)", stars: "★★★★★", text: msg });
     $("#cmt-msg").value = "";
     renderReviews();
     showToast("Posted to Cam's Comment Wall");
   });
 
-  /* ---------- Escape key closes modals/drawer ---------- */
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     $("#bag-drawer").hidden = true;
@@ -2748,7 +3166,8 @@ html.og .og-card {
   renderTop8();
   initCommissionControls();
   syncCommissionControls();
-  renderDyeCanvas();
+  applyPresetToPaintLayer();
+  compositeDyeStage();
   renderReviews();
   updateBagUI();
 })();
