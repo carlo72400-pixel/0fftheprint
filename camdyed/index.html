@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a060d">
-<script>if (/[?&]og\b/.test(location.search)) document.documentElement.classList.add('og');</script>
+<script>if (/[?&]og\b/.test(location.search)) document.documentElement.classList.add('og'); const _sk = new URLSearchParams(location.search).get('skin'); if (_sk && /^(leopard|rainbow|goth)$/.test(_sk)) document.documentElement.setAttribute('data-skin', _sk);</script>
 <title>@CAM_DYED · Wigs, Hair Pieces &amp; Custom Commissions</title>
 <meta name="description" content="Custom vivid wigs, coontail clip-ins, spiked hair pieces, and interactive paint-your-own dye commissions by Cameron (@cam_dyed) in San Antonio, TX. Concept storefront by 0FF THE PRINT.">
 <meta property="og:type" content="website">
@@ -20,6 +20,7 @@
 <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/saira-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/border-leopard.webp">
 <style>
 @font-face { font-family: "Saira Condensed"; font-weight: 700; font-display: swap; src: url("../assets/fonts/saira-condensed-700.woff2") format("woff2"); }
 @font-face { font-family: "Saira Condensed"; font-weight: 900; font-display: swap; src: url("../assets/fonts/saira-condensed-900.woff2") format("woff2"); }
@@ -63,7 +64,21 @@
   --wallpaper: url("img/bg-leopard.webp");
   --wall-scrim: linear-gradient(rgba(10, 3, 12, .12), rgba(10, 3, 12, .22));
   --punk-tex: url("img/punk-grain.webp");
+  --frame-img: url("img/border-leopard.webp");
+  --frame-slice: 220;
+  --frame-w: 26px;
+  --frame-inset: -6px;
+  --card-frame-w: 16px;
+  --card-frame-inset: -3px;
   --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .26), rgba(255, 46, 166, .16) 28%, rgba(180, 255, 41, .10) 52%, transparent 72%);
+}
+@media (min-width: 960px) {
+  :root {
+    --frame-w: 40px;
+    --frame-inset: -11px;
+    --card-frame-w: 24px;
+    --card-frame-inset: -5px;
+  }
 }
 
 html[data-skin="rainbow"] {
@@ -74,7 +89,7 @@ html[data-skin="rainbow"] {
   --panel-3: #1e143b;
   --ink: #f6fbff;
   --dim: #cbe8ff;
-  --mute: #9fb8d9;
+  --mute: #b8d3f2;
   --accent: #00f0e0;
   --accent-hi: #73fff5;
   --accent-ink: #041317;
@@ -87,6 +102,8 @@ html[data-skin="rainbow"] {
   --bar-text: #06040b;
   --wallpaper: url("img/bg-rainbow.webp");
   --wall-scrim: linear-gradient(rgba(8, 4, 18, .18), rgba(8, 4, 18, .28));
+  --frame-img: url("img/border-rainbow.webp");
+  --frame-slice: 232;
   --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), rgba(0, 240, 224, .18) 30%, rgba(180, 255, 41, .14) 55%, transparent 74%);
 }
 
@@ -98,7 +115,7 @@ html[data-skin="goth"] {
   --panel-3: #1c1b27;
   --ink: #f5f3f8;
   --dim: #d2cddb;
-  --mute: #a59eb3;
+  --mute: #bbb4c9;
   --accent: #ff1f52;
   --accent-hi: #ff6286;
   --accent-ink: #ffffff;
@@ -111,6 +128,8 @@ html[data-skin="goth"] {
   --bar-text: #ffffff;
   --wallpaper: url("img/bg-goth.webp");
   --wall-scrim: linear-gradient(rgba(5, 4, 8, .10), rgba(5, 4, 8, .18));
+  --frame-img: url("img/border-goth.webp");
+  --frame-slice: 206;
   --holo: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), rgba(255, 31, 82, .16) 32%, transparent 68%);
 }
 
@@ -437,31 +456,31 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Main MySpace Page Wrapper: Balanced 2-Column Top + Full-Width Breakout Bands */
 .page-wrap {
-  max-width: 1200px;
-  margin: 22px auto 68px;
-  padding: 0 clamp(10px, 2.5vw, 24px);
+  max-width: 1216px;
+  margin: 26px auto 72px;
+  padding: 0 clamp(14px, 3vw, 28px);
   display: grid;
-  gap: 24px;
+  gap: 30px;
 }
 .shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  gap: 26px;
   align-items: start;
 }
 @media (min-width: 960px) {
   .shell {
-    grid-template-columns: 336px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: 356px minmax(0, 1fr);
+    gap: 30px;
   }
 }
 .col-left, .col-right, .full-stack {
   display: grid;
-  gap: 22px;
+  gap: 28px;
   min-width: 0;
 }
 
-/* Glossy Y2K Acrylic 2.5D Window Module + Punk Zine Halftone/Xerox Texture */
+/* Glossy Y2K Acrylic 2.5D Window Module + Custom Higgsfield 9-Slice Hardware Bezel + Punk Texture */
 .win-wrap {
   position: relative;
   min-width: 0;
@@ -470,11 +489,31 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative;
   background: var(--panel);
   backdrop-filter: blur(12px);
-  border: 2px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 14px;
-  box-shadow: var(--acrylic-shadow);
-  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .86);
+  padding: 10px;
+  overflow: visible;
   min-width: 0;
+}
+@media (min-width: 960px) {
+  .win { padding: 14px; }
+}
+/* Custom Higgsfield 9-slice sculpted border frame wrapping each window & hero banner in real 2.5D */
+.win::before,
+.network-banner::after {
+  content: "";
+  position: absolute;
+  inset: var(--frame-inset);
+  pointer-events: none;
+  z-index: 16;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--frame-w);
+  border-image-source: var(--frame-img);
+  border-image-slice: var(--frame-slice);
+  border-image-repeat: round;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .80));
 }
 .win::after,
 .network-banner::before,
@@ -482,6 +521,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background-image: var(--punk-tex);
   background-size: 220px 220px;
   mix-blend-mode: overlay;
@@ -501,13 +541,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px 18px;
+  border-radius: 7px 7px 0 0;
   background-image: var(--punk-tex), var(--bar-grad);
   background-size: 200px 200px, 100% 100%;
   background-blend-mode: overlay, normal;
   color: var(--bar-text);
-  border-bottom: 2px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42);
+  overflow: hidden;
+}
+@media (min-width: 960px) {
+  .win-bar { padding: 11px 28px; }
 }
 .win-bar::after {
   content: "";
@@ -545,7 +590,10 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
   font: 700 11px/1 var(--f-mono);
 }
-.win-body { padding: 18px; }
+.win-body { padding: 16px 14px 14px; }
+@media (min-width: 960px) {
+  .win-body { padding: 20px 20px 18px; }
+}
 
 /* Floating 2.5D Photoshop-Cutout Charms (Anchored Cleanly to Corners / Logo, Zero Text Overlap) */
 .charm-float {
@@ -560,9 +608,7 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
 @media (min-width: 960px) {
   .charm-float { display: block; }
 }
-.charm-hero-star { width: 64px; height: auto; bottom: -22px; right: -18px; transform: rotate(12deg); }
 .charm-logo-spark { display: block; width: 32px; height: 32px; top: -12px; right: -12px; transform: rotate(8deg); }
-.charm-comm-star { width: 62px; height: auto; bottom: -22px; left: -18px; transform: rotate(-10deg); }
 
 .px-rule {
   height: 8px;
@@ -803,17 +849,20 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
   color: var(--ink);
 }
 
-/* RIGHT RAIL: Glossy Extended Network Hero Banner */
+/* RIGHT RAIL: Glossy Extended Network Hero Banner with Custom Higgsfield 9-Slice Frame */
 .network-banner {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   background: linear-gradient(180deg, rgba(255, 46, 166, .12), rgba(11, 5, 16, .95) 55%), var(--panel);
   backdrop-filter: blur(12px);
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--acrylic-shadow);
-  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .86);
+  padding: 28px 28px;
   text-align: center;
+}
+@media (min-width: 960px) {
+  .network-banner { padding: 34px 40px; }
 }
 .network-kicker {
   margin: 0 0 8px;
@@ -910,25 +959,41 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
 }
 .drop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+  gap: 20px;
   min-height: 760px;
 }
 .drop-card {
+  position: relative;
   background-image: var(--punk-tex), linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 40%);
   background-color: var(--panel-2);
   background-size: 200px 200px, 100% 100%;
   background-blend-mode: overlay, normal;
-  border: 2px solid var(--border-soft);
+  border: 1px solid var(--border-soft);
   border-radius: 12px;
+  padding: 7px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 10px 24px rgba(0, 0, 0, .55);
+  overflow: visible;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .62);
+}
+.drop-card::before,
+.t8-card::before {
+  content: "";
+  position: absolute;
+  inset: var(--card-frame-inset);
+  pointer-events: none;
+  z-index: 12;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--card-frame-w);
+  border-image-source: var(--frame-img);
+  border-image-slice: var(--frame-slice);
+  border-image-repeat: round;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .72));
 }
 .drop-card:hover {
-  border-color: var(--border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 16px 32px rgba(0, 0, 0, .72), 0 0 18px rgba(255, 46, 166, .28);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .78), 0 0 18px rgba(255, 46, 166, .30);
 }
 .drop-img-btn {
   position: relative;
@@ -936,6 +1001,7 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
   width: 100%;
   padding: 0;
   border: 0;
+  border-radius: 6px;
   background: #050208;
   cursor: zoom-in;
   overflow: hidden;
@@ -1335,25 +1401,27 @@ html[data-skin="rainbow"] .win-title { text-shadow: none; }
 .top8-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
+  gap: 18px;
 }
 @media (min-width: 640px) {
   .top8-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .t8-card {
+  position: relative;
   background-image: var(--punk-tex), linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 45%);
   background-color: var(--panel-2);
   background-size: 180px 180px, 100% 100%;
   background-blend-mode: overlay, normal;
-  border: 2px solid var(--border-soft);
+  border: 1px solid var(--border-soft);
   border-radius: 11px;
-  padding: 9px;
+  padding: 13px 12px 12px;
   display: flex;
   flex-direction: column;
   gap: 7px;
   cursor: pointer;
   text-align: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 20px rgba(0, 0, 0, .52);
+  overflow: visible;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .56);
 }
 .t8-card:hover {
   border-color: var(--lime);
@@ -1686,17 +1754,30 @@ html.og .page-wrap,
 html.og .ms-foot { display: none !important; }
 .og-card { display: none; }
 html.og .og-card {
+  position: relative;
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 370px 1fr;
   gap: 28px;
-  width: 1120px;
-  height: 550px;
+  width: 1110px;
+  height: 540px;
   background: #09050e;
-  border: 4px solid #ff2ea6;
-  border-radius: 20px;
-  box-shadow: 0 0 0 6px #09050e, 0 0 0 10px #b4ff29;
-  padding: 30px 36px;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .85);
+  padding: 40px 44px;
   align-items: center;
+}
+html.og .og-card::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 52px;
+  border-image-source: url("img/border-leopard.webp");
+  border-image-slice: 220;
+  border-image-repeat: round;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .8));
 }
 .og-left {
   display: grid;
@@ -1779,7 +1860,7 @@ html.og .og-card {
     <h2>Built for Cameron (@cam_dyed) · Glossy 2.5D MySpace Storefront + Paint-Your-Own Dye Studio</h2>
     <ol>
       <li><b>Photoshop-Photobashed MySpace Wallpapers + 3 Live Skins:</b> Built in Adobe Photoshop from real leopard fur, holographic glitter, gothic lace, and your own cutout Scene Kitty and illustrated portrait, with 1-tap switching between Pink Leopard, Scene Rainbow, and Cyber Goth.</li>
-      <li><b>Glossy Y2K Acrylic 2.5D Craft:</b> Beveled acrylic obsidian windows, specular glass bars, floating Photoshop-cutout charms breaking past window corners, and 2.5D pointer-tilt + holographic foil sheen on every drop and Top 8 card.</li>
+      <li><b>3 Custom 9-Slice Sculpted Hardware Borders + 2.5D Craft:</b> Every skin swaps its own custom-rendered 2.5D border hardware (hot-pink rhinestone chrome for Leopard, liquid Y2K spiked chrome for Scene, forged tarnished steel and oxblood rubies for Goth) over xerox-textured obsidian windows, with 2.5D pointer-tilt and holographic foil sheen on every drop and Top 8 card.</li>
       <li><b>3-Step Paint-Your-Own Real-Hair Dye Studio:</b> Clients pick a real photographic hair silhouette (Coontail Pair, Full Clip-In Set, Shag/Mullet Wig, Long Wavy Wig, Liberty Spikes), tap a Pro Preset OR paint directly on the real hair strands with the Dye Brush, Coontail Stripe Brush, Leopard Rosette Stamp, and Bleach Eraser (auto-clipped strictly inside real hair texture with Undo/Reset).</li>
       <li><b>1080x1350 Downloadable Commission Spec Card PNG:</b> Generates a clean visual salon work-order PNG showing their painted hair piece, exact dye colors, sizing, turnaround, price estimate, and IG handle ready to drop straight into @cam_dyed DMs (plus Stripe/Shopify ready checkout structure).</li>
       <li><b>Top 8 Hair Vault + Real GlossGenius Reviews:</b> Clicking any Top 8 look lets someone pre-load its exact dye palette into the studio; real 5-star client reviews live in a 2007 MySpace Comment Wall alongside your Valour Beauty Lounge booking bridge.</li>
@@ -1942,22 +2023,19 @@ html.og .og-card {
     </section>
   </aside>
 
-  <!-- RIGHT COLUMN: Hero Banner, Pre-Made Drops, 3-Step Dye Studio, Top 8, Comments -->
+  <!-- RIGHT COLUMN: Hero Banner, Pre-Made Drops -->
   <div class="col-right">
-    <div class="win-wrap">
-      <img class="charm-float charm-hero-star" data-parallax="0.02" src="img/charm-heartstar.webp" alt="" aria-hidden="true" width="132" height="130">
-      <section class="network-banner" aria-label="Storefront intro">
-        <p class="network-kicker">★ @CAM_DYED IS IN YOUR EXTENDED NETWORK ★</p>
-        <h2>Custom Vivid Wigs, Coontails &amp; Hair Pieces</h2>
-        <p>Hand-dyed alt hair crafted by a licensed San Antonio color specialist. Grab a ready-to-ship 1-of-1 drop below or paint your own custom piece in the Dye Studio.</p>
-        <div class="stat-strip">
-          <span class="stat-pill"><b>6</b> SAMPLE READY DROPS</span>
-          <span class="stat-pill"><b>LIVE</b> PAINT-YOUR-OWN LAB</span>
-          <span class="stat-pill"><b>97</b> 5-STAR REVIEWS</span>
-          <span class="stat-pill"><b>SA, TX</b> SHIP OR PICKUP</span>
-        </div>
-      </section>
-    </div>
+    <section class="network-banner" aria-label="Storefront intro">
+      <p class="network-kicker">★ @CAM_DYED IS IN YOUR EXTENDED NETWORK ★</p>
+      <h2>Custom Vivid Wigs, Coontails &amp; Hair Pieces</h2>
+      <p>Hand-dyed alt hair crafted by a licensed San Antonio color specialist. Grab a ready-to-ship 1-of-1 drop below or paint your own custom piece in the Dye Studio.</p>
+      <div class="stat-strip">
+        <span class="stat-pill"><b>6</b> SAMPLE READY DROPS</span>
+        <span class="stat-pill"><b>LIVE</b> PAINT-YOUR-OWN LAB</span>
+        <span class="stat-pill"><b>97</b> 5-STAR REVIEWS</span>
+        <span class="stat-pill"><b>SA, TX</b> SHIP OR PICKUP</span>
+      </div>
+    </section>
 
     <!-- LANE 1: PRE-MADE DROP RACK -->
     <section class="win" id="drops" aria-labelledby="drops-heading">
@@ -1985,9 +2063,7 @@ html.og .og-card {
 <!-- FULL-WIDTH BREAKOUT BANDS: Zero Dead Sidebar Space Underneath -->
 <div class="full-stack">
     <!-- LANE 2: 3-STEP PAINT-YOUR-OWN REAL-HAIR COMMISSION STUDIO -->
-    <div class="win-wrap">
-      <img class="charm-float charm-comm-star" data-parallax="-0.02" src="img/charm-heartstar.webp" alt="" aria-hidden="true" width="132" height="130">
-      <section class="win" id="commissions" aria-labelledby="comm-heading">
+    <section class="win" id="commissions" aria-labelledby="comm-heading">
         <div class="win-bar">
           <h2 class="win-title" id="comm-heading">Custom Commission Studio · Paint Your Own Piece</h2>
           <div class="win-ctrls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
@@ -2153,7 +2229,6 @@ html.og .og-card {
           </div>
         </div>
       </section>
-    </div>
 
     <!-- LANE 3: MYSPACE TOP 8 HAIR VAULT -->
     <section class="win" id="top8" aria-labelledby="top8-heading">
@@ -2625,7 +2700,9 @@ html.og .og-card {
     panel.hidden = open;
   });
 
+  const initSkin = document.documentElement.getAttribute("data-skin") || "leopard";
   $$("[data-set-skin]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setSkin === initSkin));
     btn.addEventListener("click", () => {
       const skin = btn.dataset.setSkin;
       document.documentElement.setAttribute("data-skin", skin);
@@ -2634,6 +2711,19 @@ html.og .og-card {
       showToast("Theme switched: " + names[skin]);
     });
   });
+
+  // Warm the alternate skin borders & wallpapers in the background after load so skin swaps are instant
+  window.addEventListener("load", () => {
+    const warm = () => {
+      ["img/border-leopard.webp", "img/border-rainbow.webp", "img/border-goth.webp", "img/bg-rainbow.webp", "img/bg-goth.webp"].forEach(src => {
+        const im = new Image();
+        im.decoding = "async";
+        im.src = src;
+      });
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 1500 });
+    else setTimeout(warm, 900);
+  }, { once: true });
 
   $("#swap-avatar").addEventListener("click", () => {
     const img = $("#hero-art");
