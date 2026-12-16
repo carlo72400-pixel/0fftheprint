@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b0a0c">
+<title>QUEST LOG</title>
+<style>
+@font-face{font-family:"Saira C";src:url("../assets/fonts/saira-condensed-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Saira C";src:url("../assets/fonts/saira-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url("../assets/fonts/inter-400.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{--bg:#0b0a0c;--panel:#141216;--panel2:#1b181e;--line:#2a2530;--bone:#ece6da;--dim:#8f8794;--blood:#c0213a;--gold:#c9a45c;--ok:#74c47a;--warn:#e0a03a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--bone);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3,.cond{font-family:"Saira C",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top h1{font-size:30px;font-weight:900;line-height:1}
+.top h1 span{color:var(--blood)}
+.mute{border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;font-size:13px;color:var(--dim)}
+.clock{font-size:13px;color:var(--dim)}
+/* NOW */
+.now{background:linear-gradient(180deg,#1d1418,#141216);border:1px solid #3a2128;border-radius:16px;padding:16px;margin-bottom:16px}
+.now .lab{font-size:12px;letter-spacing:.14em;color:var(--blood);font-weight:700}
+.now .big{font-family:"Saira C",Impact,sans-serif;font-weight:900;font-size:34px;line-height:1.02;margin:4px 0 2px;text-transform:uppercase}
+.now .when{font-size:15px;color:var(--gold);font-weight:600}
+.now .line{font-size:14px;color:var(--dim);margin-top:4px}
+.now .keys{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;flex:1 1 auto}
+.key.go{background:var(--blood);color:#fff}
+.key.park{background:#1f2a20;color:var(--ok);border:1px solid #2f4a31}
+.key.ghost,.key.info{border:1px solid var(--line);color:var(--bone)}
+.key.paid{background:#1f1912;color:var(--warn);border:1px solid #4a3a1f}
+/* quests */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.q>header{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;min-height:64px}
+.q .day{flex:0 0 56px;text-align:center;border-right:1px solid var(--line);padding-right:10px}
+.q .day b{display:block;font-family:"Saira C",Impact;font-weight:900;font-size:26px;line-height:1}
+.q .day i{font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.q .ttl{flex:1;min-width:0}
+.q .ttl h2{font-size:20px;font-weight:900;line-height:1.05}
+.q .ttl p{font-size:13px;color:var(--dim);margin-top:2px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tag.work{background:#2a2414;color:var(--gold)}
+.tag.trip{background:#2b1218;color:#ff6b80}
+.tag.maybe{background:#1d1d22;color:var(--dim)}
+.tag.done{background:#16261a;color:var(--ok)}
+.q.past{opacity:.45}
+.body{padding:0 14px 14px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
+.path{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;min-height:72px}
+.path b{display:block;font-family:"Saira C",Impact;font-weight:900;font-size:17px;text-transform:uppercase;line-height:1.05}
+.path span{font-size:12px;color:var(--dim)}
+.path.on{border-color:var(--blood);background:#22121a}
+.path.on b{color:#ff6b80}
+.step{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .t{font-family:"Saira C",Impact;font-weight:700;font-size:17px;color:var(--gold);line-height:1.1}
+.step .t small{display:block;font-size:12px;color:var(--dim);font-family:Inter;font-weight:500}
+.step h3{font-size:17px;font-weight:900;line-height:1.1}
+.step p{font-size:14px;color:#c9c2cc;margin-top:3px}
+.step.is-now{background:linear-gradient(90deg,#2a131a 0,transparent 80%);margin:0 -14px;padding-left:14px;padding-right:14px}
+.step.is-now .t{color:#ff6b80}
+.step.ticked h3{text-decoration:line-through;color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.chip.go{background:var(--blood);border-color:var(--blood);color:#fff}
+.chip.park{color:var(--ok);border-color:#2f4a31;background:#152017}
+.chip.paid{color:var(--warn);border-color:#4a3a1f;background:#1f1912}
+.chip.info{color:var(--dim)}
+.tick{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--dim)}
+.step.ticked .tick{color:var(--ok);border-color:#2f4a31}
+.warn{font-size:13px;color:var(--warn);margin-top:6px}
+.tips{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.tips li{list-style:none;font-size:13px;color:#bdb5c0;padding:4px 0 4px 16px;position:relative}
+.tips li:before{content:"✝";position:absolute;left:0;color:var(--blood);font-size:12px}
+.foot{font-size:12px;color:var(--dim);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>QUEST <span>LOG</span></h1><div class="clock" id="clock"></div></div>
+  <button class="mute" id="mute" type="button">Sound on</button>
+</div>
+<section class="now" id="now"></section>
+<main id="quests"></main>
+<p class="foot">Tap GO = Google Maps live traffic from where you are. Green = free parking, orange = paid.</p>
+
+<script>
+/* ============ TRIP CONFIG (swap this block for the next run) ============ */
+window.QUEST = {
+  key: "quest-9113f8",
+  tz: "-06:00",
+  quests: [
+    {
+      id: "afs", date: "2026-12-16", kind: "maybe", tagText: "CALL",
+      title: "Alamo Film Society call",
+      sub: "Google Meet, 45 min hard stop",
+      steps: [
+        { t: "19:00", end: "19:45", title: "Advisory board orientation", line: "Charter due Dec 23. Pick your top 2 committees.",
+          links: [{ label: "Open Meet", url: "https://meet.google.com/xfn-fnbc-bvi" }] }
+      ]
+    },
+    {
+      id: "w1217", date: "2026-12-17", kind: "work", tagText: "WORK",
+      title: "Setup Tech · Kimpton Santo",
+      sub: "8:00 AM to 4:30 PM · black polo, black pants, black shoes",
+      steps: [
+        { t: "06:50", title: "Leave home", line: "Weekday morning rush on I-37 / I-35 into downtown. Budget 45 to 55 min with parking and the walk. Tap GO for the live number.",
+          go: "Kimpton Santo, 431 S Alamo St, San Antonio, TX 78205" },
+        { t: "07:40", title: "Park", line: "Meters are 2 to 3 hr max and enforced 8 AM to 6 PM, so skip street parking for an 8.5 hr shift.",
+          park: [
+            { name: "Convention Center Garage", note: "about $15 day max, 5 to 7 min walk", q: "Convention Center Garage, San Antonio, TX", paid: true },
+            { name: "Hemisfair Garage", note: "first 30 min free, about $25 day max, closest", q: "Hemisfair Garage, 623 Hemisfair Blvd, San Antonio, TX", paid: true },
+            { name: "VIA Brooks Transit Center", note: "FREE park + ride, bus downtown about $1.30 (check GO VIA)", q: "VIA Brooks Transit Center, 3026 Sidney Brooks, San Antonio, TX" }
+          ],
+          warn: "Ask your supervisor if Markey's crew gets parking validation. That beats every option here." },
+        { t: "08:00", end: "16:30", title: "On the clock", line: "Kimpton Santo, 431 S Alamo St." },
+        { t: "16:30", title: "Head home", line: "4:30 PM puts you in the start of evening rush. Leaving by 4:45 beats the worst of it.", go: "Home" }
+      ]
+    },
+    {
+      id: "atx1219", date: "2026-12-19", kind: "trip", tagText: "ATX",
+      title: "Austin day trip · ATX Tunnels",
+      sub: "Clear, 63°F day, 38°F night · sunset 5:33 PM",
+      paths: [
+        {
+          id: "nature", name: "Nature + Art", blurb: "Sculpture park, peacocks, sunset cliff",
+          steps: [
+            { t: "09:00", title: "Leave SA", line: "Saturday I-35 runs about 1 hr 35 to 1 hr 50. Leaving before 10:30 beats the midday clog and the Capital Express work zones in South Austin.",
+              go: "Laguna Gloria, 3809 W 35th St, Austin, TX 78703",
+              stops: [{ name: "Buc-ee's New Braunfels", q: "Buc-ee's, 2760 IH 35 North, New Braunfels, TX" }] },
+            { t: "10:45", end: "12:45", title: "Laguna Gloria", line: "14-acre lakeside sculpture park and a 1916 villa. Adults $10. Saturday hours show 9 AM to 3 PM, double check before you go.",
+              go: "Laguna Gloria, 3809 W 35th St, Austin, TX 78703",
+              park: [{ name: "W 35th St curb", note: "free street parking at the gate", q: "3809 W 35th St, Austin, TX 78703" }],
+              links: [{ label: "Hours", url: "https://thecontemporaryaustin.org/visit/laguna-gloria/" }] },
+            { t: "13:00", end: "14:30", title: "Mayfield Park", line: "Free. Cottage gardens, lily ponds, free-roaming peacocks, trails down to the lake. Next door, walk or a 1 min drive.",
+              go: "Mayfield Park, 3505 W 35th St, Austin, TX 78703",
+              park: [{ name: "Mayfield lot", note: "free, about 20 spots, fills on weekends", q: "Mayfield Park, 3505 W 35th St, Austin, TX 78703" }] },
+            { t: "14:30", end: "16:30", title: "Food + chill", line: "Clarksville / Deep Eddy, 5 min down the road. Late lunch, coffee, rest your legs before the stairs." ,
+              go: "Clarksville, Austin, TX",
+              park: [{ name: "Clarksville streets", note: "Oakland / Powell / Pressler 500 to 600 blocks, free, no limit", q: "600 Pressler St, Austin, TX 78703" }] },
+            { t: "16:45", end: "17:50", title: "Mount Bonnell sunset", line: "102 steps up. Sunset 5:33 PM over Lake Austin. Get there by 4:45, the lot fills.",
+              go: "Mount Bonnell, 3800 Mt Bonnell Rd, Austin, TX 78731",
+              park: [{ name: "Mt Bonnell lot", note: "free, small, overflow on Mt Bonnell Rd", q: "Mount Bonnell, 3800 Mt Bonnell Rd, Austin, TX 78731" }] }
+          ]
+        },
+        {
+          id: "market", name: "Markets + Galleries", blurb: "Indie art bazaar, photo shows, lake trail",
+          steps: [
+            { t: "10:30", title: "Leave SA", line: "Saturday I-35 runs about 1 hr 35 to 1 hr 50. Tap GO right before you walk out.",
+              go: "Palmer Events Center, 900 Barton Springs Rd, Austin, TX 78704",
+              stops: [{ name: "Buc-ee's New Braunfels", q: "Buc-ee's, 2760 IH 35 North, New Braunfels, TX" }] },
+            { t: "12:15", end: "14:15", title: "Armadillo Christmas Bazaar", line: "About 200 indie artists, prints, live music. Palmer Events Center. Check hours and ticket price before you go.",
+              go: "Palmer Events Center, 900 Barton Springs Rd, Austin, TX 78704",
+              park: [{ name: "Palmer Events Center Garage", note: "paid garage on site", q: "Palmer Events Center Garage, Austin, TX", paid: true }],
+              links: [{ label: "Bazaar", url: "https://armadillobazaar.com/" }] },
+            { t: "14:30", end: "15:45", title: "Dougherty Arts Center", line: "Free gallery: What is Sacred? + InstaTX instant photography. Check Saturday gallery hours.",
+              go: "Dougherty Arts Center, 1110 Barton Springs Rd, Austin, TX 78704",
+              park: [{ name: "DAC lot", note: "free lot on site", q: "Dougherty Arts Center, 1110 Barton Springs Rd, Austin, TX 78704" }] },
+            { t: "16:00", end: "17:45", title: "Lady Bird Lake trail sunset", line: "Walk the trail west toward Johnson Creek. That is the same spot as the tunnels, so you scout it in daylight.",
+              go: "Lady Bird Lake Trail, Johnson Creek Trailhead, Austin, TX",
+              park: [{ name: "MoPac 5th St ramp lot", note: "pay station Mon to Fri only = free Saturday", q: "MoPac and W 5th St, Austin, TX 78703" }] }
+          ]
+        }
+      ],
+      steps: [
+        { t: "18:00", end: "19:45", title: "Dinner, East Austin", line: "East 5th / East 6th food trucks. Eat before 8, there is a taco truck at the gallery too." ,
+          go: "East 6th St, Austin, TX" },
+        { t: "20:00", end: "21:35", title: "Strange Mythologies", line: "FREE pop-up gallery night at Haven on 5th: light installs, live painting, FrostByte Film Fest shorts, flash tattoos.",
+          go: "Haven on 5th, 3409 E 5th St, Austin, TX 78702",
+          park: [{ name: "E 5th side streets", note: "free street parking, arrive early, watch driveway signs", q: "3409 E 5th St, Austin, TX 78702" }] },
+        { t: "21:35", title: "Move to the tunnels", line: "About 15 min west. Avoid Zilker: Trail of Lights + the UT playoff game jam it up and the Zilker lots close at 10.",
+          go: "1601 Stephen F Austin Dr, Austin, TX 78703",
+          park: [
+            { name: "Deep Eddy streets", note: "Hearn St to Atlanta St, meters Mon to Fri only = free Sat, 7 to 8 min walk", q: "Hearn St and Lake Austin Blvd, Austin, TX 78703" },
+            { name: "Lot under MoPac by 5th St ramp", note: "free nights + weekends, 3 min walk", q: "MoPac and W 5th St, Austin, TX 78703" },
+            { name: "Clarksville streets", note: "free, no limit, 14 min walk", q: "600 Pressler St, Austin, TX 78703" }
+          ],
+          warn: "Skip Upson + Johnson St (permit only 10 AM to 10 PM) and W 8th 1600 block." },
+        { t: "22:00", end: "00:30", title: "ATX TUNNELS · POP OUT", line: "Johnson Creek tunnel under MoPac. Riot Remedy, Sabre, Mell, Tjay The Joker, Taiiwann, Untitled Flows, Mawrprexxy, Vampvxy, Unklaim, special guest Qori. Free.",
+          go: "1601 Stephen F Austin Dr, Austin, TX 78703",
+          warn: "38°F at night. Heavy jacket. If it rains, skip: it is a creek tunnel.",
+          links: [{ label: "Flyer", url: "https://www.instagram.com/p/DgjJERLCKZI/" }] },
+        { t: "00:30", title: "Drive home", line: "Late night I-35 is about 1 hr 30. Tired? Triple Six Social in San Marcos is open till 3 AM, coffee + reset. No rest areas between ATX and SA.",
+          go: "Home",
+          stops: [{ name: "Triple Six Social", q: "Triple Six Social, 329 Cheatham St, San Marcos, TX" }] }
+      ],
+      tips: [
+        "Bring: jacket, charger, cash for tacos, water.",
+        "Car stays out of Zilker all night. Trail of Lights + game traffic.",
+        "Every GO key gives you the live ETA. That beats any number on this page."
+      ]
+    },
+    {
+      id: "m1221", date: "2026-12-21", kind: "maybe", tagText: "MAYBE",
+      title: "Breakout Room Tech · if assigned",
+      sub: "Marked Available on LASSO, not on your schedule yet",
+      steps: [
+        { t: "09:00", end: "15:00", title: "Mon Dec 21 · Inventory, both hotels", line: "Only if LASSO moves it to My Schedule.", go: "Plaza San Antonio Hotel, 555 S Alamo St, San Antonio, TX 78205" },
+      ]
+    },
+    {
+      id: "m1222", date: "2026-12-22", kind: "maybe", tagText: "MAYBE",
+      title: "Breakout Room Tech · if assigned",
+      sub: "Two open slots: 9 to 3 or 10 to 2",
+      steps: [
+        { t: "09:00", end: "15:00", title: "Tue Dec 22 · Inventory, both hotels", line: "Or the 10 AM to 2 PM slot. Only if LASSO assigns it.", go: "Plaza San Antonio Hotel, 555 S Alamo St, San Antonio, TX 78205" }
+      ]
+    },
+    {
+      id: "w0118", date: "2027-01-18", kind: "work", tagText: "WORK",
+      title: "Setup Tech · Tales of The Cocktail",
+      sub: "10:00 AM to 2:00 PM · Plaza San Antonio",
+      steps: [
+        { t: "09:00", title: "Leave home", line: "MLK Day. San Antonio's MLK March is one of the biggest in the country and closes east side streets in the morning. Tap GO early and follow the reroute.",
+          go: "Plaza San Antonio Hotel, 555 S Alamo St, San Antonio, TX 78205" },
+        { t: "09:40", title: "Park", line: "City meters can be free on city holidays. Check the meter sticker or the SAPark app before you trust it.",
+          park: [
+            { name: "Hemisfair Garage", note: "across the street, first 30 min free, about $25 max", q: "Hemisfair Garage, 623 Hemisfair Blvd, San Antonio, TX", paid: true },
+            { name: "Convention Center Garage", note: "about $15 day max", q: "Convention Center Garage, San Antonio, TX", paid: true }
+          ] },
+        { t: "10:00", end: "14:00", title: "On the clock", line: "Plaza San Antonio Hotel & Spa, 555 S Alamo St." }
+      ]
+    },
+    {
+      id: "w0119", date: "2027-01-19", kind: "work", tagText: "WORK",
+      title: "Strike Tech · Tales of The Cocktail",
+      sub: "5:30 PM to 9:30 PM · Plaza San Antonio",
+      steps: [
+        { t: "16:30", title: "Leave home", line: "Evening rush into downtown. Budget 45 min plus parking.", go: "Plaza San Antonio Hotel, 555 S Alamo St, San Antonio, TX 78205" },
+        { t: "17:15", title: "Park on the street", line: "Meters stop charging at 6 PM. Pay 45 min on a S Alamo / Nueva St meter and the rest of the night is free.",
+          park: [{ name: "S Alamo St meters", note: "pay till 6 PM, then free", q: "S Alamo St and E Nueva St, San Antonio, TX 78205" }] },
+        { t: "17:30", end: "21:30", title: "On the clock", line: "Strike. Plaza San Antonio Hotel & Spa." },
+        { t: "21:30", title: "Head home", line: "Clear roads at night.", go: "Home" }
+      ]
+    }
+  ]
+};
+</script>
+
+<script>
+/* ============ QUEST LOG ENGINE (generic, no trip text below) ============ */
+(function () {
+  var C = window.QUEST, K = C.key;
+  function load(n, d) { try { var v = localStorage.getItem(K + "-" + n); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(n, v) { try { localStorage.setItem(K + "-" + n, JSON.stringify(v)); } catch (e) {} }
+  var ticks = load("ticks", {}), picks = load("paths", {}), open = load("open", {}), sound = load("snd", true);
+
+  /* sound */
+  var ac = null;
+  function blip(f) {
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.value = f || 660;
+      g.gain.setValueAtTime(0.07, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.09);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1);
+    } catch (e) {}
+  }
+  var muteBtn = document.getElementById("mute");
+  function paintMute() { muteBtn.textContent = sound ? "Sound on" : "Sound off"; }
+  muteBtn.addEventListener("click", function () { sound = !sound; save("snd", sound); paintMute(); blip(880); });
+  paintMute();
+  document.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button") && e.target.id !== "mute") blip(); });
+
+  /* maps */
+  function dir(dest, stops) {
+    var u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest);
+    if (stops && stops.length) u += "&waypoints=" + encodeURIComponent(stops.map(function (s) { return s.q; }).join("|"));
+    return u;
+  }
+  function find(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+  /* time */
+  function at(date, hm) { return new Date(date + "T" + hm + ":00" + C.tz); }
+  function addDay(date) { var d = new Date(date + "T12:00:00" + C.tz); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+  function fmt(hm) { var p = hm.split(":"), h = +p[0], m = p[1]; var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m + " " + ap; }
+  function stepsOf(q) {
+    var list = [];
+    if (q.paths) { var pid = picks[q.id] || q.paths[0].id; q.paths.forEach(function (p) { if (p.id === pid) list = list.concat(p.steps); }); }
+    return list.concat(q.steps || []);
+  }
+  function timed(q) {
+    var out = [], date = q.date, prev = -1;
+    stepsOf(q).forEach(function (s, i) {
+      var h = +s.t.split(":")[0];
+      if (h < prev - 6) date = addDay(date);
+      prev = h;
+      var st = at(date, s.t), en = null;
+      if (s.end) { var eh = +s.end.split(":")[0]; en = at(eh < h ? addDay(date) : date, s.end); }
+      out.push({ s: s, i: i, start: st, end: en, q: q });
+    });
+    for (var j = 0; j < out.length; j++) if (!out[j].end) out[j].end = out[j + 1] ? out[j + 1].start : new Date(out[j].start.getTime() + 30 * 60000);
+    return out;
+  }
+  function until(ms) {
+    var m = Math.round(ms / 60000); if (m < 1) return "now";
+    var d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    if (d) return "in " + d + "d " + h + "h";
+    return "in " + (h ? h + "h " : "") + mm + "m";
+  }
+  var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"], MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function keysFor(s, cls) {
+    var h = "";
+    if (s.go) h += '<a class="' + cls + ' go" target="_blank" rel="noopener" href="' + dir(s.go, s.stops) + '">GO' + (s.stops ? " + stop" : "") + "</a>";
+    (s.park || []).forEach(function (p) {
+      h += '<a class="' + cls + " " + (p.paid ? "paid" : "park") + '" target="_blank" rel="noopener" href="' + find(p.q) + '">' + (p.paid ? "$ " : "P ") + esc(p.name) + "</a>";
+    });
+    (s.links || []).forEach(function (l) { h += '<a class="' + cls + ' info" target="_blank" rel="noopener" href="' + esc(l.url) + '">' + esc(l.label) + "</a>"; });
+    return h;
+  }
+
+  function render() {
+    var now = new Date(), all = [], openCount = 0;
+    document.getElementById("clock").textContent = now.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    var html = "";
+    C.quests.forEach(function (q) {
+      var T = timed(q), last = T[T.length - 1], past = last && last.end < now;
+      all = all.concat(T);
+      var d = new Date(q.date + "T12:00:00" + C.tz);
+      var isOpen = open[q.id] !== undefined ? open[q.id] : (!past && openCount++ < 3);
+      html += '<article class="q' + (past ? " past" : "") + '" data-q="' + q.id + '">';
+      html += '<header data-tog="' + q.id + '"><div class="day"><i>' + DOW[d.getDay()] + "</i><b>" + d.getDate() + "</b><i>" + MON[d.getMonth()] + "</i></div>";
+      html += '<div class="ttl"><h2>' + esc(q.title) + "</h2><p>" + esc(q.sub) + "</p></div>";
+      html += '<span class="tag ' + (past ? "done" : q.kind) + '">' + (past ? "DONE" : esc(q.tagText)) + "</span></header>";
+      html += '<div class="body"' + (isOpen ? "" : " hidden") + ">";
+      if (q.paths) {
+        var pid = picks[q.id] || q.paths[0].id;
+        html += '<div class="paths">';
+        q.paths.forEach(function (p) { html += '<button type="button" class="path' + (p.id === pid ? " on" : "") + '" data-path="' + q.id + "|" + p.id + '"><b>' + esc(p.name) + "</b><span>" + esc(p.blurb) + "</span></button>"; });
+        html += "</div>";
+      }
+      T.forEach(function (x) {
+        var s = x.s, id = q.id + ":" + (picks[q.id] || "") + ":" + s.t + ":" + s.title, on = x.start <= now && now < x.end;
+        html += '<div class="step' + (on ? " is-now" : "") + (ticks[id] ? " ticked" : "") + '">';
+        html += '<div class="t">' + fmt(s.t) + (s.end ? "<small>to " + fmt(s.end) + "</small>" : "") + "</div><div>";
+        html += "<h3>" + esc(s.title) + "</h3>" + (s.line ? "<p>" + esc(s.line) + "</p>" : "");
+        (s.park || []).forEach(function (p) { html += '<p style="font-size:13px;color:var(--dim)">' + (p.paid ? "$ " : "FREE · ") + esc(p.name) + ": " + esc(p.note) + "</p>"; });
+        if (s.warn) html += '<p class="warn">⚠ ' + esc(s.warn) + "</p>";
+        html += '<div class="row">' + keysFor(s, "chip") + '<button type="button" class="tick" data-tick="' + esc(id) + '">' + (ticks[id] ? "✓ Done" : "Done?") + "</button></div>";
+        html += "</div></div>";
+      });
+      if (q.tips) { html += '<ul class="tips">'; q.tips.forEach(function (t) { html += "<li>" + esc(t) + "</li>"; }); html += "</ul>"; }
+      html += "</div></article>";
+    });
+    document.getElementById("quests").innerHTML = html;
+
+    /* NOW card */
+    all.sort(function (a, b) { return a.start - b.start; });
+    var cur = null, nxt = null;
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].start <= now && now < all[i].end) cur = all[i];
+      if (all[i].start > now) { nxt = all[i]; break; }
+    }
+    var n = document.getElementById("now"), pick = cur || nxt, h2 = "";
+    if (!pick) { n.innerHTML = '<div class="lab">ALL CLEAR</div><div class="big">Quest log done</div>'; return; }
+    var d2 = pick.start, dayTxt = DOW[d2.getDay()] + " " + MON[d2.getMonth()] + " " + d2.getDate();
+    h2 += '<div class="lab">' + (cur ? "RIGHT NOW · " + esc(pick.q.title) : "NEXT UP · " + esc(pick.q.title)) + "</div>";
+    h2 += '<div class="big">' + esc(pick.s.title) + "</div>";
+    h2 += '<div class="when">' + dayTxt + " · " + fmt(pick.s.t) + (cur ? "" : " · " + until(pick.start - now)) + "</div>";
+    if (cur && nxt) h2 += '<div class="line">Then: ' + esc(nxt.s.title) + " at " + fmt(nxt.s.t) + " (" + until(nxt.start - now) + ")</div>";
+    var k = keysFor(pick.s, "key"); if (!k && nxt && cur) k = keysFor(nxt.s, "key");
+    if (k) h2 += '<div class="keys">' + k + "</div>";
+    n.innerHTML = h2;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tog],[data-path],[data-tick]"); if (!t) return;
+    if (t.dataset.tog) { var b = t.parentNode.querySelector(".body"); open[t.dataset.tog] = b.hidden; save("open", open); b.hidden = !b.hidden; return; }
+    if (t.dataset.path) { var p = t.dataset.path.split("|"); picks[p[0]] = p[1]; save("paths", picks); render(); return; }
+    if (t.dataset.tick) { ticks[t.dataset.tick] = !ticks[t.dataset.tick]; save("ticks", ticks); render(); }
+  });
+  render();
+  setInterval(render, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
+})();
+</script>
+</body>
+</html>
