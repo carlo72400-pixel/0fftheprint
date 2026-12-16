@@ -5,6 +5,22 @@
   ],
   "items": [
     {
+      "slug": "afs-the-inception",
+      "title": "The Inception",
+      "kind": "CUT",
+      "line": "Night one of the Alamo Film Society at Alamo City Studios: courtyard speeches, booth talks, and carolers in the lounge.",
+      "src": "https://carlo72400-pixel.github.io/0tp-media-4/video/2026-12-12-alamo-film-society/afs-the-inception.mp4",
+      "poster": "afs-1212/afs-the-inception.jpg",
+      "thumb": "afs-1212/afs-the-inception-cover.jpg",
+      "w": 900,
+      "h": 720,
+      "dur": "1:20",
+      "from": "ALAMO FILM SOCIETY · Alamo City Studios",
+      "link": "inception/",
+      "date": "2026-12-12",
+      "up": "2026-12-15"
+    },
+    {
       "slug": "dfts-01-dye-for-the-scene",
       "title": "Issue 01 · Dye For The Scene",
       "kind": "CUT",

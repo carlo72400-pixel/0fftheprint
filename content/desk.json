@@ -1,6 +1,66 @@
 {
   "items": [
     {
+      "title": "The Inception: Night One Of The Alamo Film Society",
+      "kicker": "THE SCENE",
+      "dek": "Alamo Film Society opened its doors at Alamo City Studios on Dec 12 with courtyard speeches, booth talks, Victorian carolers, and a packed room of working crew.",
+      "date": "12.15.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/the-inception-alamo-film-society/thumb.jpg",
+      "link": "word/the-inception-alamo-film-society/",
+      "num": "0TP-066",
+      "shelf": "nights"
+    },
+    {
+      "title": "Bloodbath At Midnight: The Last Two Weeks Of 2026",
+      "kicker": "THE CALENDAR",
+      "dek": "Emo Nite at Paper Tiger, Krampus Fest in San Marcos, Trippie Redd at the Aztec, and a vampire Blade Rave at The Rock Box on New Year's Eve.",
+      "date": "12.15.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/bloodbath-at-midnight-2026/thumb.jpg",
+      "link": "word/bloodbath-at-midnight-2026/",
+      "num": "0TP-065",
+      "shelf": "dates"
+    },
+    {
+      "title": "Winterfest 2026 Drops Thursday",
+      "kicker": "THE SHOP",
+      "dek": "Fortnite Winterfest 2026 launches Thursday, Dec 17 through Jan 8 with a Sony Pictures Animation short, the returning Cozy Lodge cabin, and daily free presents.",
+      "date": "12.15.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/winterfest-2026-drops-thursday/thumb.jpg",
+      "link": "word/winterfest-2026-drops-thursday/",
+      "num": "0TP-064",
+      "shelf": "culture"
+    },
+    {
+      "title": "OsamaSon Scored Sonic 4",
+      "kicker": "THE RECORD",
+      "dek": "OsamaSon surprise-dropped Too Fast 4 You! on Dec 10 for the Sonic the Hedgehog 4 soundtrack, bringing blown-out rage 808s straight into a studio blockbuster.",
+      "date": "12.15.26",
+      "lanes": [
+        "story"
+      ],
+      "dept": "story",
+      "platform": "SITE",
+      "thumb": "word/osamason-scored-sonic-4/thumb.jpg",
+      "link": "word/osamason-scored-sonic-4/",
+      "num": "0TP-063",
+      "shelf": "culture"
+    },
+    {
       "title": "Five Nights On St. Mary's",
       "kicker": "THE CALENDAR",
       "dek": "Paper Tiger stacks five straight nights of punk, hardcore and underground rap starting Dec 4, Krampus lucha hits El Luchador Dec 5, and Frost Children hit Austin Dec 12.",

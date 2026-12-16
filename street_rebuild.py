@@ -34,7 +34,11 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-KIT = "/Users/vmp/Google Drive/My Drive/03_PROJECTS/0ff-the-print/the-street/_build/site-build-2026-11-12"
+KIT = (
+    "/Users/vmp/Google Drive/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12"
+    if os.path.isdir("/Users/vmp/Google Drive/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12")
+    else "/Users/vmp/Google Drive/My Drive/03_PROJECTS/0ff-the-print/the-street/_build/site-build-2026-11-12"
+)
 PY = "/usr/bin/python3"          # the Mac's own Python: it has Pillow, which the kit needs
 
 # what the street is built from, inside the repo

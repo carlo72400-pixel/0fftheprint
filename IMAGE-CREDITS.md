@@ -107,3 +107,10 @@ would read as an endorsement he never gave.
 Before 8/27 all six were typographic cards built here, no photographs, under the
 old no-third-party-stills rule. They are in git history. They were built for 16:9
 and broke when the tile went 4:5, which is what prompted the swap.
+
+## 2026-12-15 Update (0TP-063 to 0TP-066 + /inception/)
+- `0TP-063` (`word/osamason-scored-sonic-4/`): Osamason at Majestic Theatre, Detroit, MI (April 13, 2025) by MultiEditor03 (CC0). Cropped and restyled.
+- `0TP-064` (`word/winterfest-2026-drops-thursday/`): Aurora over Paniqsigvik shelter cabin at Selawik National Wildlife Refuge by USFWSAlaska (Public domain). Cropped and restyled.
+- `0TP-065` (`word/bloodbath-at-midnight-2026/`): Empire Control Room Austin 2019 by Larry D. Moore (CC BY 4.0). Cropped and restyled.
+- `0TP-066` (`word/the-inception-alamo-film-society/`): Alamo Film Society Launch Night at Alamo City Studios, Dec 12, 2026. Shot and graded by Gianni Ortiz (@vamppsych) for 0FF THE PRINT.
+- `inception/`: Alamo Film Society Launch Night (Dec 12, 2026, Alamo City Studios). 8-slide carousel + 17 Tungsten 2383 stills + 5:4 film by Gianni Ortiz (@vamppsych) for 0FF THE PRINT.

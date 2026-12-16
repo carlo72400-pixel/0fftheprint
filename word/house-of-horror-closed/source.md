@@ -2,7 +2,7 @@
 
 Eleven years. Four period nightmares on the board, one more locked for Christmas Day, and now the guy who built modern folk horror says he's stepping off the ride.
 
-Last time we checked in on [Werwulf](../the-wolf-keeps-a-calendar/), Focus Features was dropping every trailer and poster on a full moon. Now Eggers sat down for a November 19 masterclass at Cinemex Antara in Mexico City and dropped the real twist himself. He told the room he doesn't want to keep running Robert Eggers' House of Horror on purpose.
+Last time we checked in on [Werwulf](https://0fftheprint.com/word/the-wolf-keeps-a-calendar/), Focus Features was dropping every trailer and poster on a full moon. Now Eggers sat down for a November 19 masterclass at Cinemex Antara in Mexico City and dropped the real twist himself. He told the room he doesn't want to keep running Robert Eggers' House of Horror on purpose.
 
 ## Why he's walking off the monster lot
 

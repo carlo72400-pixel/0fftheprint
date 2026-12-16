@@ -1,6 +1,6 @@
 > Spotted: Fortnite telling everybody it's ending the chapter system on Saturday, and Toronto's biggest billboard practically giving away who's under the mask.
 
-Two months ago we wrote that [the item shop is the new MTV](../the-item-shop-is-the-new-mtv/). On Saturday, December 5, Epic is turning off chapters altogether.
+Two months ago we wrote that [the item shop is the new MTV](https://0fftheprint.com/word/the-item-shop-is-the-new-mtv/). On Saturday, December 5, Epic is turning off chapters altogether.
 
 The live event is called Out of Time. Doors open at 12:20 PM Texas time and the show starts at 1:00 PM sharp (2:00 PM Eastern). It closes out Chapter 7 and merges OG Season X right into the same finale. After the dust clears, the next era isn't Chapter 8. Beebom confirmed Epic is launching Fortnite Infinite Season 1, with First Person View confirmed and an Avengers Doomsday tie-in landing the same day.
 
