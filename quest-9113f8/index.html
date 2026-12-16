@@ -10,7 +10,7 @@
 @font-face{font-family:"Saira C";src:url("../assets/fonts/saira-condensed-900.woff2") format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Saira C";src:url("../assets/fonts/saira-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Inter";src:url("../assets/fonts/inter-400.woff2") format("woff2");font-weight:400 800;font-display:swap}
-:root{--bg:#09080a;--panel:#131115;--panel2:#1a171d;--line:#29242e;--bone:#ece6da;--dim:#8f8794;--blood:#c0213a;--blood2:#ff5a72;--gold:#c9a45c;--gold2:#f0d08a;--ok:#74c47a;--warn:#e7a43c;--call:#8fc7ff;--k-work:#c9a45c;--k-trip:#ff5a72;--k-maybe:#7d7684;--k-call:#8fc7ff}
+:root{--bg:#09080a;--panel:#131115;--panel2:#1a171d;--line:#29242e;--bone:#ece6da;--dim:#8f8794;--blood:#c0213a;--blood2:#ff5a72;--gold:#c9a45c;--gold2:#f0d08a;--ok:#74c47a;--warn:#e7a43c;--call:#8fc7ff;--k-work:#c9a45c;--k-trip:#ff5a72;--k-maybe:#7d7684;--k-call:#8fc7ff;--k-show:#c58cff}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{background:var(--bg);color:var(--bone);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -67,11 +67,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dd.today{border-color:var(--blood);box-shadow:0 0 0 1px var(--blood) inset,0 0 14px rgba(192,33,58,.35)}
 .dd.has{background:linear-gradient(180deg,#1f1a22,#161318);border-color:#2f2934}
 .dd.sel{background:#2a121a;border-color:var(--blood2)}
-.dots{display:flex;gap:3px;margin-top:2px;height:6px}
-.dots i{width:6px;height:6px;border-radius:50%}
+.dots{display:flex;gap:1px;margin-top:1px;height:16px;align-items:center}
+.dots i{font-style:normal;font-size:13px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 .dd .wx{position:absolute;top:3px;right:5px;font-size:9px;font-family:Inter;color:var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--dim);margin:10px 2px 0}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.legend span{font-size:12px}.legend b{font-weight:400;font-size:14px}
 .sel-day{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .sel-day h3{font-size:16px;font-weight:900;color:var(--gold2)}
 .sel-day .it{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .q .ttl p{font-size:13px;color:var(--dim);margin-top:2px}
 .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--kc,var(--blood));box-shadow:0 0 8px var(--kc,var(--blood));transition:width .5s ease}
 .q{border-left:3px solid var(--kc,var(--line))}
-.q.k-work{--kc:var(--k-work)}.q.k-trip{--kc:var(--k-trip)}.q.k-maybe{--kc:var(--k-maybe)}.q.k-call{--kc:var(--k-call)}
+.q.k-work{--kc:var(--k-work)}.q.k-trip{--kc:var(--k-trip)}.q.k-maybe{--kc:var(--k-maybe)}.q.k-call{--kc:var(--k-call)}.q.k-show{--kc:var(--k-show)}
 .tag{font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:999px;white-space:nowrap;color:var(--kc);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
 .tag.done{color:var(--ok)}
 .q.past{opacity:.42}
@@ -307,6 +307,33 @@ window.QUEST = {
       ]
     },
     {
+      id: "cc1227", date: "2026-12-27", kind: "show", tagText: "SHOW",
+      title: "Clown Church · How the Grinch Saved New Year's",
+      sub: "Rah Rah Room · 21+ · $20 online, $25 at the door",
+      steps: [
+        { t: "18:30", title: "Leave home", line: "Sunday night, light traffic. About 25 to 35 min up to San Pedro Ave. Grab tickets online first, $5 cheaper.",
+          go: "Rah Rah Room, 6322 San Pedro Ave, San Antonio, TX 78216" },
+        { t: "19:00", title: "Doors + market", line: "Costumes encouraged: Seussian or any holiday character. Buy the NYE add-on here, it's 67% off with this ticket.",
+          go: "Rah Rah Room, 6322 San Pedro Ave, San Antonio, TX 78216",
+          park: [{ name: "Rah Rah Room lot", note: "free, small, fills fast. Get there by 7", q: "Rah Rah Room, 6322 San Pedro Ave, San Antonio, TX 78216" }],
+          warn: "Drinking? Rideshare. The venue says the same." },
+        { t: "20:00", end: "23:00", title: "SHOW", line: "Clown Church Variety. End time is a guess.",
+          links: [{ label: "Flyer", url: "https://www.instagram.com/p/DgdwGeECPmD/" }] }
+      ]
+    },
+    {
+      id: "cc1231", date: "2026-12-31", kind: "show", tagText: "NYE",
+      title: "Clown Church · NYE Party",
+      sub: "Rah Rah Room · 21+ · costumes",
+      steps: [
+        { t: "20:00", end: "01:00", title: "NYE PARTY", line: "Time is not posted yet. Check the flyer / @clownchurchvariety before you leave. Discount comes with Dec 27 tickets.",
+          go: "Rah Rah Room, 6322 San Pedro Ave, San Antonio, TX 78216",
+          park: [{ name: "Rah Rah Room lot", note: "free, small, NYE = full early", q: "Rah Rah Room, 6322 San Pedro Ave, San Antonio, TX 78216" }],
+          warn: "NYE: rideshare there and back. Surge pricing after midnight, book the ride home before 12:30.",
+          links: [{ label: "Flyer", url: "https://www.instagram.com/p/DgdwGeECPmD/" }] }
+      ]
+    },
+    {
       id: "w0118", date: "2027-01-18", kind: "work", tagText: "WORK",
       title: "Setup Tech · Tales of The Cocktail",
       sub: "10:00 AM to 2:00 PM · Plaza San Antonio",
@@ -443,6 +470,8 @@ window.QUEST = {
   }
 
   /* ---------- pieces ---------- */
+  var EMO = C.emoji || { work: "&#x1F4BC;", trip: "&#x1F697;", show: "&#x1F921;", maybe: "&#x2754;", call: "&#x1F4DE;" };
+  var EMOL = C.emojiLabel || { work: "Work", trip: "Trip", show: "Show", maybe: "Maybe", call: "Call" };
   var ICON = {
     leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 5-14 15-14-1 9-6 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
     frame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M6 16l4-5 3 3 2-2 3 4"/><circle cx="15.5" cy="8.5" r="1.3"/></svg>',
@@ -469,6 +498,7 @@ window.QUEST = {
     var map = {};
     C.quests.forEach(function (q) {
       timed(q).forEach(function (x) {
+        if (x.date !== q.date && +x.s.t.split(":")[0] < 6) return;
         var d = x.date; (map[d] = map[d] || { kinds: {}, items: [] });
         map[d].kinds[q.kind] = 1; map[d].items.push(x);
       });
@@ -488,10 +518,10 @@ window.QUEST = {
       var key = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"), info = qd[key];
       var cls = "dd" + (key < today ? " past" : "") + (key === today ? " today" : "") + (info ? " has" : "") + (key === selDay ? " sel" : "");
       var dots = "";
-      if (info) Object.keys(info.kinds).forEach(function (k) { dots += '<i style="background:var(--k-' + k + ')"></i>'; });
+      if (info) Object.keys(info.kinds).forEach(function (k) { dots += "<i>" + (EMO[k] || "&#x2022;") + "</i>"; });
       h += info ? '<button type="button" class="' + cls + '" data-day="' + key + '">' + d + '<span class="dots">' + dots + "</span></button>" : '<span class="' + cls + '">' + d + '<span class="dots"></span></span>';
     }
-    h += '</div><div class="legend"><span><i style="background:var(--k-work)"></i>Work</span><span><i style="background:var(--k-trip)"></i>Trip</span><span><i style="background:var(--k-maybe)"></i>Maybe</span><span><i style="background:var(--k-call)"></i>Call</span></div>';
+    h += '</div><div class="legend">' + Object.keys(EMO).map(function (k) { return "<span><b>" + EMO[k] + "</b> " + EMOL[k] + "</span>"; }).join("") + "</div>";
     if (selDay && qd[selDay]) {
       var p = selDay.split("-");
       h += '<div class="sel-day"><h3>' + MON[+p[1] - 1] + " " + (+p[2]) + "</h3>";
@@ -539,7 +569,7 @@ window.QUEST = {
       html += '<article class="card q k-' + q.kind + (past ? " past" : "") + '" id="q-' + q.id + '">';
       html += '<header data-tog="' + q.id + '"><div class="day"><i>' + DOW[d.getUTCDay()] + "</i><b>" + d.getUTCDate() + "</b><i>" + MON[d.getUTCMonth()] + "</i></div>";
       html += '<div class="ttl"><h2>' + esc(q.title) + "</h2><p>" + esc(q.sub) + "</p></div>";
-      html += '<span class="tag' + (past ? " done" : "") + '">' + (past ? "DONE" : esc(q.tagText)) + '</span><span class="prog" style="width:' + Math.round(100 * done / T.length) + '%"></span></header>';
+      html += '<span class="tag' + (past ? " done" : "") + '">' + (past ? "DONE" : (EMO[q.kind] ? EMO[q.kind] + " " : "") + esc(q.tagText)) + '</span><span class="prog" style="width:' + Math.round(100 * done / T.length) + '%"></span></header>';
       html += '<div class="body"' + (isOpen ? "" : " hidden") + ">";
       if (q.wx) { html += '<div class="wxbar">'; q.wx.forEach(function (w) { html += "<span>" + esc(w) + "</span>"; }); html += "</div>"; }
       if (q.paths) {
