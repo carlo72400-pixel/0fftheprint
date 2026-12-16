@@ -15,7 +15,7 @@
 const BUILD = '20261215185854';
 const SHELL = 'wall-shell-' + BUILD;
 const IMGS = 'wall-img-v1';
-const PRECACHE = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js", "../supabase-config.js?v=f1348482", "../assets/js/desk.js?v=e5ad04a5"];
+const PRECACHE = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js", "../supabase-config.js?v=f1348482", "../assets/js/desk.js?v=e5ad04a5", "coven.ac5d68f270.css", "coven.980f8012c2.js"];
 const IMG_CAP = 450;
 
 self.addEventListener('install', e => {
@@ -119,7 +119,7 @@ self.addEventListener('fetch', e => {
   if (/supabase\.co$/.test(url.hostname)) return;                                  // logins and the key: always live
   if (url.origin === location.origin && url.pathname === '/wall/cal.ics') { e.respondWith(calendar(url)); return; }
   if (req.mode === 'navigate' && url.origin === location.origin && (url.pathname === '/wall/' || url.pathname === '/wall/index.html')) { e.respondWith(pageFirst(e)); return; }
-  if (url.hostname === 'carlo72400-pixel.github.io' && url.pathname.startsWith('/0tp-wall/')) { e.respondWith(imageFirst(e)); return; }
+  if (url.hostname === 'carlo72400-pixel.github.io' || u.hostname === 'cdn.0fftheprint.com' && url.pathname.startsWith('/0tp-wall/')) { e.respondWith(imageFirst(e)); return; }
   if (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'
       || (url.origin === location.origin && /\.(js|css|png|svg|webp|webmanifest)$/.test(url.pathname))
       || (url.origin === location.origin && url.pathname.startsWith('/wall/') && /\.json$/.test(url.pathname))) { e.respondWith(staleWhileRevalidate(e)); return; }
