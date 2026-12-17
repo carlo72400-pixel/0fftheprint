@@ -343,7 +343,7 @@ h1{
   padding:8px 10px;background:#0b0d0b;border-top:1px solid var(--line);
   font:500 11px/1.3 var(--f-mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase;
 }
-.clinic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.clinic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .clinic-mod{background:var(--surface);border:1px solid var(--line);padding:16px}
 .clinic-mod b{display:block;font:700 12px/1.2 var(--f-mono);letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
 .clinic-mod h4{font-family:var(--f-serif);font-weight:700;font-size:24px;margin:0 0 6px;color:var(--ink)}
@@ -423,6 +423,9 @@ footer{
   .reel-mount{flex-direction:row;justify-content:flex-start}
   .prop-reel{width:84px;height:84px}
   .top-mid{display:none}
+}
+@media (max-width:600px){
+  .clinic-grid{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .hero-inner{padding:18px 14px 16px}
@@ -679,35 +682,40 @@ footer{
     <div class="clinic-copy">
       <div>
         <span class="badge crimson">BUILD, NEVER GENERATE</span>
-        <h3>Real cameras, real actors, real light.</h3>
-        <p>Good indie filmmaking stays human. Zero AI-generated video slop, zero synthetic faces, and zero shortcuts that replace being on set with a crew.</p>
-        <p>Where the new generation pulls ahead is workflow speed. Every month starts with a tight 15-minute clinic on optimizing pre-vis, audio cleanup, rough-cut assembly, and DaVinci Resolve color so small crews ship in 48 hours instead of stalling for months.</p>
+        <h3>Real cameras on set. Custom AI pipelines in post.</h3>
+        <p>Keep the movie 100% human: real cameras, real actors, real light, zero AI-generated video slop, and zero shortcuts that replace being on set with a crew.</p>
+        <p>Where the next generation pulls ahead is under the hood. Right now is the Wild West of open-source filmmaking tools. With <strong>MCP connectors</strong> (universal plugs that let AI talk straight to the apps you already use) and new tools dropping on GitHub every day, you can wire AI directly into DaVinci Resolve, Adobe, or Blender and customize your pipeline to move as fast as you think. Build your own LUTs, build your own workflow optimizations, and cut out the grunt work. Get with it or get left behind.</p>
       </div>
       <div class="bolex-row">
         <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
-        <span class="bolex-note">CELLULOID DISCIPLINE × MODERN SPEED: shoot with intention on any camera (Super 8, 16mm, phone, or cinema rig), finish fast in DaVinci Resolve Studio.</span>
+        <span class="bolex-note">CELLULOID DISCIPLINE × CUSTOM PIPELINE SPEED: shoot with intention on any camera (Super 8, 16mm, phone, or cinema rig), wire up your own tools in post.</span>
       </div>
     </div>
     <figure class="clinic-photo">
       <img src="fx6-hero.webp" alt="Gianni Ortiz operating a Sony FX6 cinema camera on set in San Antonio" width="1200" height="718" decoding="async">
-      <figcaption class="clinic-cap">On Set · Sony FX6 + Resolve Studio Pipeline</figcaption>
+      <figcaption class="clinic-cap">On Set · Sony FX6 + Custom Resolve / MCP Pipeline</figcaption>
     </figure>
   </div>
   <div class="clinic-grid">
     <article class="clinic-mod">
-      <b>CLINIC 01 · PRE-PRODUCTION</b>
-      <h4>Shot Blocking &amp; Pre-Vis</h4>
-      <p>Map your room, lock lens choices, and cut the fat before shoot day so a 3-minute script wraps clean in one evening.</p>
+      <b>CLINIC 01 · CONNECT YOUR APPS</b>
+      <h4>MCP &amp; GitHub Connectors</h4>
+      <p>Plug AI directly into whatever NLE or design tool you already run (DaVinci Resolve, Premiere, After Effects, Photoshop, Blender) so your software works for you instead of waiting on corporate updates.</p>
     </article>
     <article class="clinic-mod">
-      <b>CLINIC 02 · FAST ASSEMBLY</b>
-      <h4>Clean Audio &amp; Story Cuts</h4>
-      <p>Transcript-assisted rough cuts, stem separation for clean dialogue, and tight pacing that grabs attention in the first 5 seconds.</p>
+      <b>CLINIC 02 · BUILD YOUR OWN LOOKS</b>
+      <h4>Custom LUTs &amp; Color Math</h4>
+      <p>Stop buying recycled preset packs. Build your own .cube film-print LUTs and DCTL shaders (custom color plugins written straight for Resolve) dialed to your exact camera and lighting.</p>
     </article>
     <article class="clinic-mod">
-      <b>CLINIC 03 · RESOLVE FINISH</b>
-      <h4>Color Grade &amp; OFS Export</h4>
-      <p>Custom film-print LUTs in DaVinci Resolve Studio, true skin tones under mixed room lights, and theater-safe loudness.</p>
+      <b>CLINIC 03 · AUTOMATE THE GRUNT WORK</b>
+      <h4>Custom Speed Pipelines</h4>
+      <p>Wire up your own ingest, audio stem cleanup, transcript rough cuts, and theater-safe OFS exports so a tiny crew ships in 24 to 48 hours instead of stalling for months.</p>
+    </article>
+    <article class="clinic-mod">
+      <b>CLINIC 04 · THE WILD WEST DROP</b>
+      <h4>Fresh Open-Source Builds</h4>
+      <p>New scripts and connectors hit GitHub every single week. Every meet-up we break down what actually works on real footage and hand the room the exact playbook.</p>
     </article>
   </div>
 
