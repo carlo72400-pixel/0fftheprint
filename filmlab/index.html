@@ -198,23 +198,76 @@ h1{
 .sec-h h2 .num{color:var(--sage);margin-right:8px}
 .sec-meta{font:600 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-/* 23-Day Sprint Cards + Real Kodak Canister Gear Bar */
-.sprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+/* 4-Week Production Cycle + Weekly BTS Flywheel */
+.cycle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .step-card{
   background:var(--surface);border:1px solid var(--line);padding:18px 16px;
-  display:flex;flex-direction:column;gap:8px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
 }
 .step-tag{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-hi)}
-.step-card h3{font-family:var(--f-serif);font-weight:700;font-size:26px;line-height:1.05;margin:0;color:var(--ink)}
+.step-card h3{font-family:var(--f-serif);font-weight:700;font-size:26px;line-height:1.05;margin:6px 0 6px;color:var(--ink)}
 .step-card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.bts-pill{
+  padding:10px 11px;border-top:1px solid var(--line);background:rgba(147,179,141,.07);
+  font-size:13px;line-height:1.45;color:var(--ink-soft);
+}
+.bts-pill b{
+  display:block;font:700 10px/1.2 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:4px;
+}
+.bts-banner{
+  margin-top:14px;padding:16px 18px;border:1px solid var(--line-gold);
+  background:linear-gradient(90deg, rgba(229,190,118,.10), rgba(14,18,14,.94));
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.bts-banner p{margin:0;max-width:740px;font-size:14.5px;color:var(--ink-soft)}
+.bts-banner strong{color:var(--ink)}
 .gear-bar{
-  margin-top:14px;padding:14px 16px;border:1px solid rgba(147,179,141,.38);
+  margin-top:12px;padding:14px 16px;border:1px solid rgba(147,179,141,.38);
   background:linear-gradient(90deg, rgba(147,179,141,.10), rgba(14,18,14,.92));
   display:flex;align-items:center;gap:16px;
 }
 .prop-kodak{width:84px;flex:0 0 84px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
 .gear-text{font:500 12.5px/1.55 var(--f-mono);color:var(--sage-hi)}
 .gear-text strong{color:var(--ink)}
+
+/* Interactive Multiple-Choice Stakes Picker (Team Vote) */
+.stakes-intro{color:var(--ink-soft);max-width:740px;margin:0 0 16px;font-size:15px}
+.stakes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:14px}
+.stake-card{
+  appearance:none;text-align:left;cursor:pointer;width:100%;
+  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line);
+  padding:18px 16px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .15s,background .15s,transform .12s;
+}
+.stake-card:hover{border-color:rgba(147,179,141,.55)}
+.stake-card[aria-pressed="true"]{
+  border-color:var(--sage-hi);border-top-color:var(--sage-hi);
+  background:linear-gradient(180deg, rgba(147,179,141,.15), rgba(14,18,14,.95));
+}
+.stake-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.stake-id{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.stake-chk{
+  display:inline-flex;align-items:center;justify-content:center;min-width:86px;min-height:28px;padding:0 10px;
+  border:1px solid var(--line);border-radius:999px;font:700 10px/1 var(--f-mono);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(10,12,10,.7);
+}
+.stake-card[aria-pressed="true"] .stake-chk{
+  background:var(--sage);border-color:var(--sage-hi);color:#090b09;
+}
+.stake-card h3{
+  font-family:var(--f-serif);font-weight:700;font-size:26px;line-height:1.08;margin:0;color:var(--ink);
+}
+.stake-card p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.stake-twist{
+  padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sage-hi);
+}
+.stake-twist b{color:var(--gold);font:700 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.stakes-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:14px 16px;background:rgba(12,15,12,.92);border:1px solid var(--line);
+}
+.stakes-status{font:600 12px/1.4 var(--f-mono);color:var(--gold);flex:1 1 240px}
 
 /* Genre Roadmap */
 .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:18px}
@@ -425,63 +478,144 @@ footer{
       <div class="slate-cell">
         <span class="slate-k">Kick-Off Meeting</span>
         <span class="slate-v">Thu Jan 14, 2027 · 7:00 PM</span>
-        <span class="slate-s">No experience needed · All ages welcome</span>
+        <span class="slate-s">Pick genre, draft crews, plan Month 1</span>
       </div>
       <div class="slate-cell">
-        <span class="slate-k">First Premiere Night</span>
-        <span class="slate-v">Official Film Saturday #77</span>
-        <span class="slate-s">Sat Feb 6, 2027 · 23-day sprint</span>
+        <span class="slate-k">Production Pace</span>
+        <span class="slate-v">Full 4-Week Film Cycle</span>
+        <span class="slate-s">Wk 1 Pre-Pro · Wk 2 Shoot · Wk 3 Post · Screening</span>
       </div>
       <div class="slate-cell">
-        <span class="slate-k">Runtime Rule</span>
-        <span class="slate-v">30 Seconds to 3 Minutes</span>
-        <span class="slate-s">Tight story, finished audio &amp; color</span>
+        <span class="slate-k">Runtime &amp; BTS</span>
+        <span class="slate-v">30s to 3 Min + Weekly BTS</span>
+        <span class="slate-s">Every shoot feeds the monthly social loop</span>
       </div>
       <div class="slate-cell">
         <span class="slate-k">Home Base</span>
         <span class="slate-v">Alamo City Studios</span>
-        <span class="slate-s">8533 Fairhaven St, San Antonio, TX</span>
+        <span class="slate-s">8533 Fairhaven St · OFS #77 Feb 6</span>
       </div>
     </div>
 
     <div class="rail-bar bot" aria-hidden="true"></div>
   </section>
 
-  <!-- 01: THE 23-DAY MONTHLY SPRINT -->
+  <!-- 01: THE REAL 4-WEEK PRODUCTION CYCLE + WEEKLY BTS FLYWHEEL -->
   <div class="sec-h">
-    <h2><span class="num">01</span>The Monthly 23-Day Sprint</h2>
-    <span class="sec-meta">Create · Collaborate · Screen · Repeat</span>
+    <h2><span class="num">01</span>The 4-Week Cycle &amp; BTS Flywheel</h2>
+    <span class="sec-meta">Real Film Time · Weekly Social Drops</span>
   </div>
-  <div class="sprint-grid">
+  <div class="cycle-grid">
     <article class="step-card">
-      <span class="step-tag">Night 1 · Jan 14 (7 PM)</span>
-      <h3>Pitch &amp; Draft Crews</h3>
-      <p>15-minute workflow clinic, reveal the month's genre and twist, pitch 60-second ideas, and form 3-to-5 person crews on the spot.</p>
+      <div>
+        <span class="step-tag">Meet-Up Day · Kick-Off</span>
+        <h3>Lock Genre &amp; Draft Crews</h3>
+        <p>Discuss ideas as a room, spin or lock the month's genre, form teams, and run a tight 15-minute workflow clinic.</p>
+      </div>
+      <div class="bts-pill">
+        <b>BTS Drop · Week 0</b>
+        30s Genre Spin &amp; Crew Draft Reel from Alamo City Studios announcing what San Antonio is building this month.
+      </div>
     </article>
     <article class="step-card">
-      <span class="step-tag">Days 2 to 15</span>
-      <h3>Shoot One Weekend</h3>
-      <p>Keep the footprint tiny. One location, one evening or weekend shoot, real actors, real cameras, and zero months-long pre-production bloat.</p>
+      <div>
+        <span class="step-tag">Week 1 · Pre-Production</span>
+        <h3>Plan, Cast &amp; Scout</h3>
+        <p>Real film takes prep. Lock your 1-to-3 page script, confirm cast and crew, secure your location, and map your shot list.</p>
+      </div>
+      <div class="bts-pill">
+        <b>BTS Drop · Week 1</b>
+        Table-read, prop-hunt, and location-scout clips showing the real process from scratch with zero gatekeeping.
+      </div>
     </article>
     <article class="step-card">
-      <span class="step-tag">Days 16 to 21</span>
-      <h3>48-Hour Post Finish</h3>
-      <p>Cut tight inside 30s to 3:00, clean dialogue, lock color in DaVinci Resolve, and export a clean theater-ready master.</p>
+      <div>
+        <span class="step-tag">Week 2 · Production</span>
+        <h3>Roll Cameras On Set</h3>
+        <p>A full week to book shoot day(s) that fit real schedules. Real cameras, real actors, practical lighting, and no rushed panic.</p>
+      </div>
+      <div class="bts-pill">
+        <b>BTS Drop · Week 2</b>
+        On-set chaos, lighting setups, and live takes. CTA on every post: "Look what we are shooting now. Pull up next month."
+      </div>
     </article>
     <article class="step-card">
-      <span class="step-tag">Screening · Feb 6 (OFS #77)</span>
-      <h3>Big Screen Premiere</h3>
-      <p>Watch your cut with a live San Antonio crowd at Official Film Saturday, trade notes, celebrate the room, and roll straight into Month 2.</p>
+      <div>
+        <span class="step-tag">Week 3 · Post-Production</span>
+        <h3>Edit, Mix &amp; Color</h3>
+        <p>Cut tight inside 30 seconds to 3 minutes, clean dialogue, finish color in DaVinci Resolve, and deliver a theater-ready master.</p>
+      </div>
+      <div class="bts-pill">
+        <b>BTS Drop · Week 3</b>
+        Before/after Resolve color sliders and 15-second film teasers so every crew brings friends to pack Screening Night.
+      </div>
     </article>
+    <article class="step-card">
+      <div>
+        <span class="step-tag">End of Month / Next Month</span>
+        <h3>Watch Live &amp; Settle Stakes</h3>
+        <p>Premiere every completed micro-short on the big screen (Official Film Saturday / Lab Night), trade notes, and crown the month's winner.</p>
+      </div>
+      <div class="bts-pill">
+        <b>BTS Drop · Screening</b>
+        Live crowd reactions, stakes finale clip, and full micro-shorts online recruiting new talent for the next month.
+      </div>
+    </article>
+  </div>
+  <div class="bts-banner">
+    <p><strong>WHY BTS IS THE ENGINE:</strong> Most local film clubs go dark for 30 days between screenings. Shooting the behind-the-scenes every week turns each micro-short into ongoing social proof across <strong>@alamofilmsociety</strong>, <strong>@beyondthecanvasproductions</strong>, and <strong>@0fftheprint</strong>, pulling fresh actors, DPs, editors, and audiences into the room every single month.</p>
+    <a class="btn ghost" href="#stakes">Pick Screening Stakes &darr;</a>
   </div>
   <div class="gear-bar">
     <img class="prop-kodak" src="prop-kodak-can.webp" alt="" aria-hidden="true" width="380" height="254" decoding="async">
-    <div class="gear-text"><strong>ALL FORMATS WELCOME:</strong> Super 8 · 8mm · Camcorders · Film Stills · Phones · Digital Cinema Rigs. Whether you want to direct, act, shoot, edit, mix sound, or learn from scratch, there is a seat at the table.</div>
+    <div class="gear-text"><strong>ALL FORMATS WELCOME:</strong> Super 8 · 8mm · Camcorders · Film Stills · Phones · Digital Cinema Rigs. Directing, acting, camera, sound, or editing: no experience needed.</div>
   </div>
 
-  <!-- 02: MONTHLY GENRE CHALLENGE + INTERACTIVE SPINNER -->
+  <!-- 02: TEAM VOTE: SCREENING NIGHT STAKES (MULTIPLE CHOICE) -->
+  <div class="sec-h" id="stakes">
+    <h2><span class="num">02</span>Add Stakes: Team Multiple Choice</h2>
+    <span class="sec-meta">Pick One or Mash Them Together</span>
+  </div>
+  <p class="stakes-intro">To make screening night loud, competitive, and clip-worthy (high-energy creator stakes without burning cash out of pocket), tap one or more options below so Tomas, Max, and the team can lock the Month 1 format together.</p>
+  <div class="stakes-grid" role="group" aria-label="Screening Night Stakes Options">
+    <button type="button" class="stake-card" data-stake="Option A: The Pot + Golden Slate + Penalty Wheel" aria-pressed="true">
+      <div class="stake-top">
+        <span class="stake-id">Option A · Cash + Comedy</span>
+        <span class="stake-chk">Selected</span>
+      </div>
+      <h3>The Pot &amp; Penalty Wheel</h3>
+      <p>Optional $5 to $10 team buy-in (or local sponsor pot) goes to the month's winner alongside <strong>The Golden Slate</strong>, a real signed wooden clapperboard passed to every champion.</p>
+      <div class="stake-twist"><b>Stakes:</b>Late or last-place teams spin a live Penalty Wheel on stage for next month (Flip Cam shoot, one unbroken take, no tripod, or winner picks a cursed prop).</div>
+    </button>
+
+    <button type="button" class="stake-card" data-stake="Option B: Studio Upgrade Ladder + Secret Bounties" aria-pressed="false">
+      <div class="stake-top">
+        <span class="stake-id">Option B · Craft Perks</span>
+        <span class="stake-chk">Tap to Pick</span>
+      </div>
+      <h3>Upgrade Ladder &amp; Bounties</h3>
+      <p>Winning Month 1 unlocks real production firepower for Month 2: bonus Alamo City Studios stage/cyc-wall hours, first pick of gear/props, or a full 0FF THE PRINT feature drop.</p>
+      <div class="stake-twist"><b>Stakes:</b>Drop 3 Secret Side Bounties each month (Best 10s Scare, Best Practical FX Under $20, Hardest Plot Twist) so even a first-timer on an iPhone can steal a prize.</div>
+    </button>
+
+    <button type="button" class="stake-card" data-stake="Option C: Filmmaker Fight Night (1v1 Bracket + Winner Rigs Next Rule)" aria-pressed="false">
+      <div class="stake-top">
+        <span class="stake-id">Option C · Live Crowd Energy</span>
+        <span class="stake-chk">Tap to Pick</span>
+      </div>
+      <h3>Filmmaker Fight Night</h3>
+      <p>Crews draw blind Mystery Envelopes on Meet-Up Day ($0 vs $50 budget, 1 actor only, zero dialogue). On Screening Night, shorts go 1v1 head-to-head in a live audience vote.</p>
+      <div class="stake-twist"><b>Stakes:</b>Every crew brings friends to swing the live bracket, and the night's champion gets to rig ONE mandatory rule for the entire room next month.</div>
+    </button>
+  </div>
+  <div class="stakes-bar">
+    <span class="stakes-status" id="stakes-status" aria-live="polite">Selected: Option A: The Pot + Golden Slate + Penalty Wheel</span>
+    <button type="button" class="btn primary" id="copy-stakes-btn">Copy Team Pick</button>
+  </div>
+
+  <!-- 03: MONTHLY GENRE CHALLENGE + INTERACTIVE SPINNER -->
   <div class="sec-h" id="spinner">
-    <h2><span class="num">02</span>Monthly Genre Challenge</h2>
+    <h2><span class="num">03</span>Monthly Genre Challenge</h2>
     <span class="sec-meta">Fresh Theme Every Month</span>
   </div>
   <div class="roadmap">
@@ -536,9 +670,9 @@ footer{
     </div>
   </section>
 
-  <!-- 03: BUILD, NEVER GENERATE WORKFLOW CLINIC -->
+  <!-- 04: BUILD, NEVER GENERATE WORKFLOW CLINIC -->
   <div class="sec-h">
-    <h2><span class="num">03</span>Next-Gen Workflow Clinic</h2>
+    <h2><span class="num">04</span>Next-Gen Workflow Clinic</h2>
     <span class="sec-meta">15-Minute Lab Skill Drops</span>
   </div>
   <div class="clinic-hero">
@@ -577,9 +711,9 @@ footer{
     </article>
   </div>
 
-  <!-- 04: PROOF OF CONCEPT (VOLUME + AFS LAUNCH) -->
+  <!-- 05: PROOF OF CONCEPT (VOLUME + AFS LAUNCH) -->
   <div class="sec-h">
-    <h2><span class="num">04</span>Proof of Concept</h2>
+    <h2><span class="num">05</span>Proof of Concept</h2>
     <span class="sec-meta">What 3 Minutes Can Hit Like</span>
   </div>
   <div class="proof-grid">
@@ -602,9 +736,9 @@ footer{
     </article>
   </div>
 
-  <!-- 05: MEET THE LAB LEAD (GIANNI ORTIZ ONE-SHEET) -->
+  <!-- 06: MEET THE LAB LEAD (GIANNI ORTIZ ONE-SHEET) -->
   <div class="sec-h">
-    <h2><span class="num">05</span>Micro-Short Lead</h2>
+    <h2><span class="num">06</span>Micro-Short Lead</h2>
     <span class="sec-meta">Gianni Ortiz · @vamppsych</span>
   </div>
   <section class="lead-grid" aria-label="Gianni Ortiz Introduction">
@@ -769,6 +903,51 @@ footer{
       });
     } else {
       copyMsg.textContent = txt;
+    }
+  });
+
+  /* Multiple-Choice Team Stakes Picker */
+  var stakeCards = Array.prototype.slice.call(document.querySelectorAll('.stake-card'));
+  var stakeStatus = document.getElementById('stakes-status');
+  var copyStakesBtn = document.getElementById('copy-stakes-btn');
+
+  function getSelectedStakes(){
+    return stakeCards.filter(function(c){ return c.getAttribute('aria-pressed') === 'true'; })
+      .map(function(c){ return c.getAttribute('data-stake'); });
+  }
+  function syncStakes(){
+    var sel = getSelectedStakes();
+    stakeCards.forEach(function(c){
+      var on = c.getAttribute('aria-pressed') === 'true';
+      var chk = c.querySelector('.stake-chk');
+      if(chk) chk.textContent = on ? 'Selected' : 'Tap to Pick';
+    });
+    stakeStatus.textContent = sel.length
+      ? ('Selected (' + sel.length + '): ' + sel.join(' + '))
+      : 'Tap one or more options above to pick or mash up our screening stakes.';
+  }
+  stakeCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var next = card.getAttribute('aria-pressed') !== 'true';
+      card.setAttribute('aria-pressed', String(next));
+      playClip(sfxShutter);
+      syncStakes();
+    });
+  });
+  copyStakesBtn.addEventListener('click', function(){
+    playClip(sfxShutter);
+    var sel = getSelectedStakes();
+    var msg = sel.length
+      ? ('SA FILM LAB STAKES VOTE: ' + sel.join(' + ') + ' | https://0fftheprint.com/filmlab/#stakes')
+      : 'SA FILM LAB STAKES: Let us mix all 3 options | https://0fftheprint.com/filmlab/#stakes';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){
+        stakeStatus.textContent = 'Copied team vote to clipboard.';
+      }).catch(function(){
+        stakeStatus.textContent = msg;
+      });
+    } else {
+      stakeStatus.textContent = msg;
     }
   });
 
