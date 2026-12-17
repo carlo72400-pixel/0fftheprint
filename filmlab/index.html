@@ -348,6 +348,23 @@ h1{
 .clinic-mod b{display:block;font:700 12px/1.2 var(--f-mono);letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
 .clinic-mod h4{font-family:var(--f-serif);font-weight:700;font-size:24px;margin:0 0 6px;color:var(--ink)}
 .clinic-mod p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.warroom-box{
+  margin-top:14px;padding:20px;border:1px solid var(--line-gold);
+  background:linear-gradient(135deg, rgba(229,190,118,.09), rgba(14,18,14,.95) 55%, rgba(147,179,141,.09));
+}
+.warroom-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.warroom-box h4{
+  font-family:var(--f-serif);font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.05;
+  margin:4px 0 10px;color:var(--ink);
+}
+.warroom-box > p{margin:0 0 14px;color:var(--ink-soft);max-width:820px;font-size:15px}
+.warroom-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.wr-pill{background:rgba(10,12,10,.88);border:1px solid var(--line);padding:12px 13px}
+.wr-pill b{
+  display:block;font:700 10.5px/1.2 var(--f-mono);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sage-hi);margin-bottom:5px;
+}
+.wr-pill span{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
 
 /* Proof Reels (VOLUME + Inception) */
 .proof-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
@@ -717,6 +734,32 @@ footer{
       <h4>Fresh Open-Source Builds</h4>
       <p>New scripts and connectors hit GitHub every single week. Every meet-up we break down what actually works on real footage and hand the room the exact playbook.</p>
     </article>
+  </div>
+  <div class="warroom-box">
+    <div class="warroom-head">
+      <span class="badge gold">LIVE PROOF · BUILT IN-HOUSE</span>
+      <span class="sec-meta">DEMOED LIVE AT SA FILM LAB / OFS</span>
+    </div>
+    <h4>WarRoom OS: Our Custom Shoot &amp; Post Studio</h4>
+    <p>Instead of waiting on software companies to build the exact tool we wished existed, we built our own standalone dark infinite-canvas studio app tailored 100% to how we shoot, review, and deliver. We will pull it up live in the room to show what is possible when you build your own workflow.</p>
+    <div class="warroom-pills">
+      <div class="wr-pill">
+        <b>Infinite Review Canvas</b>
+        <span>Selects, side-by-side color grades, song auditions, and playable cuts with frame-pinned timecode notes on Mac and phone.</span>
+      </div>
+      <div class="wr-pill">
+        <b>Director Ink + Live MCP</b>
+        <span>Circle keepers, drop crop boxes, or sketch swaps directly on the board and watch edits update live over MCP connectors.</span>
+      </div>
+      <div class="wr-pill">
+        <b>Built-In Studio Tools</b>
+        <span>Multi-track timeline, Mini-Photoshop layers, 3D WebGL2 Relight Studio, and Fusion VFX node chains built right into one desk.</span>
+      </div>
+      <div class="wr-pill">
+        <b>1-Click Resolve Handoff</b>
+        <span>Push graded selects, cuts, and Fusion rigs straight into DaVinci Resolve Studio 21 with zero manual folder hunting.</span>
+      </div>
+    </div>
   </div>
 
   <!-- 05: PROOF OF CONCEPT (VOLUME + AFS LAUNCH) -->
