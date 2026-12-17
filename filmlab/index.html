@@ -586,6 +586,42 @@ footer{
   .contact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contact-frame:nth-child(n+3){display:none}
 }
+
+/* Section 04: Two-Tab Clinic Track Switcher */
+.track-tabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-bottom:16px;
+}
+.track-tab{
+  appearance:none;text-align:left;cursor:pointer;
+  padding:14px 16px;min-height:64px;
+  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line);
+  display:flex;flex-direction:column;gap:4px;
+  transition:border-color .15s,background .15s;
+}
+.track-tab:hover{border-color:rgba(147,179,141,.55)}
+.track-tab[aria-selected="true"]{
+  border-color:var(--sage-hi);border-top-color:var(--sage-hi);
+  background:linear-gradient(180deg, rgba(147,179,141,.18), rgba(14,18,14,.96));
+}
+.track-tab.opt[aria-selected="true"]{
+  border-color:var(--gold);border-top-color:var(--gold);
+  background:linear-gradient(180deg, rgba(229,190,118,.15), rgba(14,18,14,.96));
+}
+.track-tab .tk{font:700 10.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-hi)}
+.track-tab.opt .tk{color:var(--gold)}
+.track-tab .tt{font-family:var(--f-serif);font-weight:700;font-size:24px;line-height:1.08;color:var(--ink)}
+.track-tab .ts{font-size:12.5px;color:var(--muted)}
+.track-panel[hidden]{display:none}
+.clinic-mod{overflow:hidden}
+.clinic-mod .card-plate{margin:-16px -16px 12px;aspect-ratio:16/9}
+.track-nudge{
+  margin-top:14px;padding:14px 16px;border:1px solid var(--line-gold);
+  background:rgba(229,190,118,.07);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.track-nudge p{margin:0;font-size:14px;color:var(--ink-soft)}
+@media (max-width:680px){.track-tabs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -693,7 +729,7 @@ footer{
         <img class="card-plate" src="found/crew.webp" alt="Overhead view of a film crew preparing on set">
         <span class="step-tag">Meet-Up Day · Kick-Off</span>
         <h3>Lock Genre &amp; Draft Crews</h3>
-        <p>Spin the month's genre, draft local teams, and run a tight 15-minute workflow clinic.</p>
+        <p>Spin the month's genre, draft local teams, and pick a 15-minute skill clinic (traditional craft, or optional next-gen post).</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Week 0</b>
@@ -869,33 +905,101 @@ footer{
     <div class="in">
       <p class="pk">SA Film Lab Manifesto</p>
       <h3>Build, <em>Never</em> Generate.</h3>
-      <p>Real cameras. Real actors. Real light. Custom post pipelines wired to move as fast as you think.</p>
+      <p>Real cameras. Real actors. Real light. Core traditional craft for everyone, plus an optional post-workflow clinic for builders.</p>
     </div>
   </div>
 
-  <!-- 04: BUILD, NEVER GENERATE WORKFLOW CLINIC -->
-  <div class="sec-h">
-    <h2><span class="num">04</span>Next-Gen Workflow Clinic</h2>
-    <span class="sec-meta">15-Minute Lab Skill Drops</span>
+  <!-- 04: MONTHLY SKILL CLINICS (TWO-TRACK: CLASSIC CORE + OPTIONAL NEXT-GEN OPT-IN) -->
+  <div class="sec-h" id="clinics">
+    <h2><span class="num">04</span>Monthly Skill Clinics</h2>
+    <span class="sec-meta">Traditional Core · Optional Opt-In Post</span>
   </div>
-  <div class="clinic-hero">
-    <div class="clinic-copy">
-      <div>
-        <span class="badge crimson">BUILD, NEVER GENERATE</span>
-        <h3>Real cameras on set. Custom AI pipelines in post.</h3>
-        <p><strong>Keep the movie 100% human:</strong> real cameras, real actors, real light, zero AI video slop.</p>
-        <p><strong>Pull ahead under the hood:</strong> wire <strong>MCP connectors</strong> (universal plugs linking AI straight to DaVinci Resolve, Adobe, or Blender) and open-source GitHub scripts to build custom LUTs and kill the grunt work. Get with it or get left behind.</p>
+
+  <div class="track-tabs" role="tablist" aria-label="Choose a clinic track">
+    <button type="button" class="track-tab" role="tab" id="tab-classic" aria-selected="true" aria-controls="track-classic">
+      <span class="tk">Track A · Core Default · 0% AI</span>
+      <span class="tt">Classic Film Craft</span>
+      <span class="ts">Framing, composition, practical light, sound, and traditional editing. For everyone.</span>
+    </button>
+    <button type="button" class="track-tab opt" role="tab" id="tab-nextgen" aria-selected="false" aria-controls="track-nextgen">
+      <span class="tk">Track B · Optional Opt-In · Stay 15 Min After</span>
+      <span class="tt">Next-Gen Workflow Clinic</span>
+      <span class="ts">Custom post pipelines, MCP connectors, LUTs, and WarRoom OS. Totally optional.</span>
+    </button>
+  </div>
+
+  <!-- TRACK A: CLASSIC FILM CRAFT (DEFAULT, 0% AI) -->
+  <div class="track-panel" id="track-classic" role="tabpanel" aria-labelledby="tab-classic">
+    <div class="clinic-hero">
+      <div class="clinic-copy">
+        <div>
+          <span class="badge">CORE TRACK · 100% TRADITIONAL · 0% AI</span>
+          <h3>Master the frame before anything else.</h3>
+          <p><strong>No AI, no code, no pressure.</strong> The core monthly clinic focuses strictly on timeless filmmaking fundamentals: where to put the camera, how to light a real room on a tiny budget, how to capture clean sound, and how to cut and color a movie by hand.</p>
+          <p>Whether you shoot on an iPhone, a MiniDV camcorder, Super 8, or a Sony FX6, these are the skills that make a 3-minute short feel like real cinema on the big screen.</p>
+        </div>
+        <div class="bolex-row">
+          <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
+          <span class="bolex-note">THE FOUNDATION COMES FIRST: every single screening entry is judged on story, framing, performance, and pacing, regardless of which track you sit in.</span>
+        </div>
       </div>
-      <div class="bolex-row">
-        <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
-        <span class="bolex-note">CELLULOID DISCIPLINE × CUSTOM PIPELINE SPEED: shoot with intention on any camera (Super 8, 16mm, phone, or cinema rig), wire up your own tools in post.</span>
-      </div>
+      <figure class="clinic-photo">
+        <img src="fx6-hero.webp" alt="Gianni Ortiz operating a Sony FX6 cinema camera on set in San Antonio" width="1200" height="718" decoding="async">
+        <figcaption class="clinic-cap">On Set · Sony FX6 · Framing, Blocking &amp; Real Light</figcaption>
+      </figure>
     </div>
-    <figure class="clinic-photo">
-      <img src="fx6-hero.webp" alt="Gianni Ortiz operating a Sony FX6 cinema camera on set in San Antonio" width="1200" height="718" decoding="async">
-      <figcaption class="clinic-cap">On Set · Sony FX6 + Custom Resolve / MCP Pipeline</figcaption>
-    </figure>
+    <div class="clinic-grid">
+      <article class="clinic-mod">
+        <img class="card-plate" src="found/set.webp" alt="Cinema camera rig on set">
+        <b>CORE 01 · THE FRAME</b>
+        <h4>Framing &amp; Composition</h4>
+        <p>Lens choice, blocking, headroom, wide-then-push-in coverage, and telling a complete visual story inside 30 seconds to 3 minutes without over-explaining.</p>
+      </article>
+      <article class="clinic-mod">
+        <img class="card-plate" src="found/stage.webp" alt="Soundstage cyc-wall and lighting setup">
+        <b>CORE 02 · LIGHTING</b>
+        <h4>Practical &amp; Low-Budget Light</h4>
+        <p>Shape shadows with one practical lamp, control contrast in real San Antonio rooms, and expose skin cleanly without needing a massive grip truck.</p>
+      </article>
+      <article class="clinic-mod">
+        <img class="card-plate" src="found/crew.webp" alt="Overhead view of a film crew on set">
+        <b>CORE 03 · ON SET</b>
+        <h4>Sound &amp; Set Discipline</h4>
+        <p>Tight shot lists, slating, directing actors and friends, clean location dialogue, and grabbing room tone so your edit saves itself later.</p>
+      </article>
+      <article class="clinic-mod">
+        <img class="card-plate" src="found/splicer.webp" alt="Steenbeck 35mm film editing rollers">
+        <b>CORE 04 · TRADITIONAL POST</b>
+        <h4>Editing, Color &amp; Sound Mix</h4>
+        <p>Cutting by rhythm and feel, manual color wheels and primaries in DaVinci Resolve (or any NLE), basic dialogue/music balancing, and theater-safe OFS exports.</p>
+      </article>
+    </div>
+    <div class="track-nudge">
+      <p><strong>Want to geek out on custom post pipelines?</strong> Not everyone wants AI in their workflow, and that is 100% respected. For crews who do want to opt in, stay 15 minutes after for Track B.</p>
+      <button type="button" class="btn ghost" id="jump-nextgen">View Optional Track B &rarr;</button>
+    </div>
   </div>
+
+  <!-- TRACK B: NEXT-GEN WORKFLOW CLINIC (OPTIONAL OPT-IN) -->
+  <div class="track-panel" id="track-nextgen" role="tabpanel" aria-labelledby="tab-nextgen" hidden>
+    <div class="clinic-hero">
+      <div class="clinic-copy">
+        <div>
+          <span class="badge gold">OPTIONAL OPT-IN · ZERO AI-GENERATED VIDEO</span>
+          <h3>Real cameras on set. Custom pipelines in post.</h3>
+          <p><strong>Totally optional:</strong> built for crews who want to wire custom tools under the hood. Stay 15 minutes after the core clinic or skip it completely, zero pressure. The movie itself stays 100% human: real cameras, real actors, real light.</p>
+          <p>Inside this opt-in breakout, we look at how to connect <strong>MCP connectors</strong> (universal plugs linking AI straight to DaVinci Resolve, Adobe, or Blender) and open-source GitHub scripts to build custom LUTs and remove repetitive post busywork.</p>
+        </div>
+        <div class="bolex-row">
+          <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
+          <span class="bolex-note">CELLULOID DISCIPLINE × CUSTOM PIPELINE SPEED: shoot with intention on any camera, wire up your own tools in post only if you want to.</span>
+        </div>
+      </div>
+      <figure class="clinic-photo">
+        <img src="warroom-timeline.webp" alt="WarRoom OS multi-track timeline interface" width="1280" height="800" decoding="async">
+        <figcaption class="clinic-cap">Optional Breakout · Custom Resolve / MCP Pipeline Demo</figcaption>
+      </figure>
+    </div>
   <div class="clinic-grid">
     <article class="clinic-mod">
       <b>CLINIC 01 · CONNECT YOUR APPS</b>
@@ -1013,6 +1117,7 @@ footer{
       </div>
     </div>
   </div>
+  </div><!-- /track-nextgen -->
 
   <!-- KINETIC TICKER 2 -->
   <div class="fl-ticker dark" aria-hidden="true">
@@ -1261,6 +1366,31 @@ footer{
       stakeStatus.textContent = msg;
     }
   });
+
+  /* Section 04: Two-Track Clinic Switcher */
+  var tabClassic = document.getElementById('tab-classic');
+  var tabNextgen = document.getElementById('tab-nextgen');
+  var panelClassic = document.getElementById('track-classic');
+  var panelNextgen = document.getElementById('track-nextgen');
+  var jumpNextgen = document.getElementById('jump-nextgen');
+  function setTrack(which){
+    var isClassic = which === 'classic';
+    tabClassic.setAttribute('aria-selected', String(isClassic));
+    tabNextgen.setAttribute('aria-selected', String(!isClassic));
+    panelClassic.hidden = !isClassic;
+    panelNextgen.hidden = isClassic;
+  }
+  if(tabClassic && tabNextgen){
+    tabClassic.addEventListener('click', function(){ playClip(sfxShutter); setTrack('classic'); });
+    tabNextgen.addEventListener('click', function(){ playClip(sfxShutter); setTrack('nextgen'); });
+  }
+  if(jumpNextgen){
+    jumpNextgen.addEventListener('click', function(){
+      playClip(sfxShutter);
+      setTrack('nextgen');
+      document.getElementById('clinics').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 
   /* Lightbox for One-Sheet + WarRoom OS Screenshots */
   var lb = document.getElementById('lb');
