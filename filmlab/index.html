@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SA FILM LAB: Micro Short Film Club · 0FF THE PRINT</title>
+<meta name="description" content="Monthly 30-second to 3-minute micro-short film club at Alamo City Studios. Monthly genre challenges, Build Never Generate workflow clinic, and big-screen premieres at Official Film Saturday.">
+<link rel="canonical" href="https://0fftheprint.com/filmlab/">
+<meta name="theme-color" content="#0a0c0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0FF THE PRINT">
+<meta property="og:title" content="SA FILM LAB: Micro Short Film Club (30s to 3 Min)">
+<meta property="og:description" content="One micro-short every month at Alamo City Studios. Kick-off Thu Jan 14, 2027 at 7 PM. First premiere at Official Film Saturday #77 on Feb 6.">
+<meta property="og:url" content="https://0fftheprint.com/filmlab/">
+<meta property="og:image" content="https://0fftheprint.com/filmlab/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SA Film Lab: Micro Short Film Club at Alamo City Studios, San Antonio.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Saira+Condensed:wght@800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0a0c0a;
+  --surface:rgba(17,21,17,.90);
+  --surface-2:rgba(24,30,24,.94);
+  --line:#283328;
+  --line-gold:rgba(229,190,118,.38);
+  --ink:#f4efe4;
+  --ink-soft:#d8d5cb;
+  --muted:#adb6a8;
+  --sage:#93b38d;
+  --sage-hi:#bad9b4;
+  --sage-dim:rgba(147,179,141,.16);
+  --gold:#e5be76;
+  --crimson:#911c22;
+  --f-serif:'Cormorant Garamond',Didot,Georgia,serif;
+  --f-display:'Saira Condensed',sans-serif;
+  --f-body:'Inter',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font:15.5px/1.62 var(--f-body);
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 85% 36% at 50% 0%, rgba(147,179,141,.16), transparent 62%),
+    radial-gradient(ellipse 65% 30% at 88% 18%, rgba(229,190,118,.08), transparent 58%),
+    url('bg-darkroom-paper.webp');
+  background-repeat:no-repeat,no-repeat,repeat;
+  background-size:100% 100%,100% 100%,640px 640px;
+}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sage-hi);outline-offset:3px}
+
+/* Topbar */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));
+  background:rgba(10,12,10,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;
+  border-radius:999px;border:1px solid rgba(147,179,141,.42);background:var(--surface);
+  font:700 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+}
+.back-btn:hover{border-color:var(--sage-hi);color:var(--sage-hi)}
+.top-mid{
+  font:600 11px/1.2 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sage-hi);text-align:center;
+}
+.sfx-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;
+  font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.sfx-btn[aria-pressed="true"]{border-color:rgba(147,179,141,.52);color:var(--sage-hi)}
+
+/* Layout shell */
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 76px}
+
+/* 35mm Real Sprocket-Rail Hero Shell */
+.film-shell{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(147,179,141,.46);
+  background:linear-gradient(180deg, rgba(16,21,16,.94), rgba(10,12,10,.96));
+  box-shadow:0 28px 72px rgba(0,0,0,.68);
+}
+.rail-bar{
+  height:30px;width:100%;
+  background-image:url('filmstrip-rail.webp');
+  background-repeat:repeat-x;
+  background-size:auto 30px;
+  background-position:center;
+  border-bottom:1px solid rgba(147,179,141,.28);
+  opacity:.95;
+}
+.rail-bar.bot{border-bottom:0;border-top:1px solid rgba(147,179,141,.28)}
+.hero-inner{
+  position:relative;
+  display:grid;grid-template-columns:1.28fr .72fr;gap:22px;align-items:center;
+  padding:26px 24px 22px;
+}
+.kick-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;
+  border:1px solid rgba(147,179,141,.48);background:var(--sage-dim);
+  font:700 11px/1.2 var(--f-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--sage-hi);
+}
+.badge.gold{border-color:var(--line-gold);background:rgba(229,190,118,.12);color:var(--gold)}
+.badge.crimson{border-color:rgba(244,239,228,.22);background:var(--crimson);color:var(--ink)}
+
+h1{
+  font-family:var(--f-serif);font-weight:700;
+  font-size:clamp(50px,10.5vw,94px);line-height:.88;letter-spacing:-.015em;
+  margin:4px 0 8px;color:var(--ink);
+}
+.hero-sub{
+  font-family:var(--f-display);font-weight:900;
+  font-size:clamp(22px,4.2vw,34px);line-height:1.05;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sage-hi);margin:0 0 14px;
+}
+.hero-lede{color:var(--ink-soft);font-size:16px;margin:0 0 22px;max-width:600px}
+
+/* Real Photographed Hero Clapperboard + Booth Stack (2.5D depth) */
+.hero-stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:260px;padding:8px 0;
+}
+.hero-booth-frame{
+  width:100%;border:1px solid var(--line-gold);background:#080a08;padding:6px;
+  box-shadow:0 18px 42px rgba(0,0,0,.62);transform:rotate(1.4deg);
+}
+.hero-booth-frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-booth-cap{
+  padding:6px 4px 2px;font:600 10px/1.2 var(--f-mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;
+}
+.prop-clapper{
+  width:min(220px,62%);margin:-26px 0 0 auto;position:relative;z-index:2;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.78));
+  transform:rotate(-5deg);
+}
+
+/* Action Buttons */
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 19px;border-radius:4px;text-decoration:none;cursor:pointer;
+  font:700 12.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;
+  transition:transform .12s,border-color .15s,background .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--sage);color:#090b09;border:1px solid var(--sage-hi)}
+.btn.primary:hover{background:var(--sage-hi)}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border:1px solid rgba(229,190,118,.44)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.subtle{background:transparent;color:var(--sage-hi);border:1px solid rgba(147,179,141,.40)}
+.btn.subtle:hover{background:var(--sage-dim)}
+
+/* Spec Slate Bar */
+.slate-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;
+  border-top:1px solid var(--line);padding:16px 24px 20px;background:rgba(8,10,8,.55);
+}
+.slate-cell{
+  background:rgba(13,16,13,.88);border:1px solid var(--line);padding:12px 14px;
+}
+.slate-k{
+  display:block;font:700 10.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.slate-v{display:block;font-weight:600;font-size:14.5px;color:var(--ink)}
+.slate-s{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* Section Headers */
+.sec-h{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+  border-top:1px solid var(--line);padding-top:28px;margin:48px 0 18px;
+}
+.sec-h h2{
+  font-family:var(--f-display);font-weight:900;
+  font-size:clamp(28px,5vw,42px);line-height:1;letter-spacing:.05em;text-transform:uppercase;
+  margin:0;color:var(--ink);
+}
+.sec-h h2 .num{color:var(--sage);margin-right:8px}
+.sec-meta{font:600 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+/* 23-Day Sprint Cards + Real Kodak Canister Gear Bar */
+.sprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step-card{
+  background:var(--surface);border:1px solid var(--line);padding:18px 16px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.step-tag{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-hi)}
+.step-card h3{font-family:var(--f-serif);font-weight:700;font-size:26px;line-height:1.05;margin:0;color:var(--ink)}
+.step-card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.gear-bar{
+  margin-top:14px;padding:14px 16px;border:1px solid rgba(147,179,141,.38);
+  background:linear-gradient(90deg, rgba(147,179,141,.10), rgba(14,18,14,.92));
+  display:flex;align-items:center;gap:16px;
+}
+.prop-kodak{width:84px;flex:0 0 84px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.gear-text{font:500 12.5px/1.55 var(--f-mono);color:var(--sage-hi)}
+.gear-text strong{color:var(--ink)}
+
+/* Genre Roadmap */
+.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:18px}
+.month-card{
+  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sage);padding:18px 16px;
+}
+.month-card.m2{border-top-color:var(--gold)}
+.month-card.m3{border-top-color:#c67d6f}
+.m-k{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.month-card h3{
+  font-family:var(--f-display);font-weight:900;font-size:28px;letter-spacing:.04em;
+  text-transform:uppercase;margin:6px 0 6px;color:var(--ink);
+}
+.month-card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+
+/* Interactive 1-Tap Genre & Twist Spinner + Real Spinning 16mm Film Reel! */
+.spinner-box{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(19,25,19,.95), rgba(11,14,11,.98));
+  border:1px solid rgba(147,179,141,.50);padding:22px 20px;
+}
+.spin-layout{display:grid;grid-template-columns:156px 1fr;gap:20px;align-items:center}
+.reel-mount{display:flex;flex-direction:column;align-items:center;gap:8px}
+.prop-reel{
+  width:146px;height:146px;object-fit:contain;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.74));
+  transition:transform .68s cubic-bezier(.22,1,.36,1);
+}
+.reel-lbl{font:700 10px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.spin-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.spin-title{
+  font-family:var(--f-display);font-weight:900;font-size:26px;letter-spacing:.06em;
+  text-transform:uppercase;margin:0;color:var(--sage-hi);
+}
+.spin-sub{font:500 12px/1.3 var(--f-mono);color:var(--muted)}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:16px}
+.reel{
+  background:rgba(8,10,8,.92);border:1px solid var(--line);padding:13px 13px 15px;
+  transition:border-color .15s,transform .12s;
+}
+.reel.rolling{border-color:var(--gold);transform:scale(1.01)}
+.reel-k{
+  display:block;font:700 10.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:7px;
+}
+.reel-v{
+  display:block;font-family:var(--f-serif);font-weight:700;font-size:25px;line-height:1.1;color:var(--ink);
+  min-height:28px;
+}
+.spin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.copy-msg{font:600 12px/1 var(--f-mono);color:var(--sage-hi);min-height:16px}
+
+/* Build Never Generate Clinic + Real FX6 Photo + Real Bolex 16mm Camera */
+.clinic-hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch;
+  background:var(--surface);border:1px solid var(--line);padding:20px;margin-bottom:14px;
+}
+.clinic-copy{position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.clinic-copy h3{
+  font-family:var(--f-serif);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.02;
+  margin:12px 0 12px;color:var(--ink);
+}
+.clinic-copy p{margin:0 0 12px;color:var(--ink-soft)}
+.bolex-row{
+  display:flex;align-items:center;gap:14px;margin-top:8px;padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.prop-bolex{width:92px;flex:0 0 92px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.72))}
+.bolex-note{font:500 12px/1.45 var(--f-mono);color:var(--gold)}
+.clinic-photo{border:1px solid var(--line-gold);overflow:hidden;background:#080908;display:flex;flex-direction:column}
+.clinic-photo img{width:100%;height:100%;object-fit:cover}
+.clinic-cap{
+  padding:8px 10px;background:#0b0d0b;border-top:1px solid var(--line);
+  font:500 11px/1.3 var(--f-mono);letter-spacing:.1em;color:var(--gold);text-transform:uppercase;
+}
+.clinic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.clinic-mod{background:var(--surface);border:1px solid var(--line);padding:16px}
+.clinic-mod b{display:block;font:700 12px/1.2 var(--f-mono);letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
+.clinic-mod h4{font-family:var(--f-serif);font-weight:700;font-size:24px;margin:0 0 6px;color:var(--ink)}
+.clinic-mod p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+
+/* Proof Reels (VOLUME + Inception) */
+.proof-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.vid-card{background:var(--surface);border:1px solid var(--line);padding:14px}
+.yt-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050605;border:1px solid var(--line)}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-meta{margin-top:12px}
+.vid-meta h3{font-family:var(--f-serif);font-weight:700;font-size:28px;margin:0 0 4px}
+.vid-meta p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.afs-card{
+  background:var(--surface);border:1px solid var(--line);padding:14px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.afs-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.afs-card h3{font-family:var(--f-serif);font-weight:700;font-size:26px;margin:0;line-height:1.1}
+.afs-card p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+/* Lab Lead + Resolve One-Sheet */
+.lead-grid{
+  display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:22px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);padding:20px;
+}
+.sheet-btn{
+  appearance:none;border:1px solid var(--line-gold);background:#090a09;padding:0;
+  cursor:zoom-in;width:100%;display:block;position:relative;overflow:hidden;
+}
+.sheet-btn img{width:100%;height:auto;aspect-ratio:3/4}
+.sheet-hint{
+  display:block;padding:9px 10px;background:#0d0f0d;border-top:1px solid var(--line);
+  font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;
+}
+.lead-copy h3{font-family:var(--f-serif);font-weight:700;font-size:36px;line-height:1;margin:8px 0 6px}
+.lead-role{font:600 12px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sage-hi);margin:0 0 14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat-box{background:rgba(10,12,10,.88);border:1px solid var(--line);padding:12px 10px}
+.stat-box strong{display:block;font-family:var(--f-serif);font-weight:700;font-size:32px;line-height:1;color:var(--ink)}
+.stat-box span{display:block;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+
+/* Lightbox */
+.lb{
+  position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;
+  background:rgba(5,7,5,.94);padding:16px;
+}
+.lb.open{display:flex}
+.lb-in{max-width:min(94vw,640px);max-height:92vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lb-in img{max-width:100%;max-height:80vh;width:auto;height:auto;border:1px solid var(--line-gold)}
+.lb-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lb-bar span{font:600 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--gold)}
+.lb-close{
+  min-width:44px;min-height:44px;padding:0 16px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--sage);color:var(--ink);
+  font:700 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* Footer */
+footer{
+  margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+  font:500 12px/1.7 var(--f-mono);color:var(--muted);
+  display:flex;flex-direction:column;gap:12px;
+}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px}
+.foot-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 13px;
+  border:1px solid var(--line);border-radius:4px;background:var(--surface);
+  color:var(--sage-hi);text-decoration:none;font:600 11.5px/1 var(--f-mono);
+}
+.foot-links a:hover{border-color:var(--sage-hi)}
+
+@media (max-width:860px){
+  .hero-inner,.clinic-hero,.proof-grid,.lead-grid,.spin-layout{grid-template-columns:1fr}
+  .hero-stage{min-height:auto;padding-top:4px}
+  .prop-clapper{width:min(210px,62%);margin:-40px auto 0}
+  .reel-mount{flex-direction:row;justify-content:flex-start}
+  .prop-reel{width:84px;height:84px}
+  .top-mid{display:none}
+}
+@media (max-width:520px){
+  .hero-inner{padding:18px 14px 16px}
+  .slate-grid{padding:14px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .cta-row .btn{width:100%}
+  .gear-bar{flex-direction:column;align-items:flex-start}
+  .prop-kodak{width:68px;flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.reel,.prop-reel{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back-btn" href="../" aria-label="Back to 0FF THE PRINT">&lsaquo; 0FF THE PRINT</a>
+  <span class="top-mid">SA FILM LAB · MICRO SHORT FILM CLUB</span>
+  <button type="button" class="sfx-btn" id="sfx-toggle" aria-pressed="true" aria-label="Toggle 35mm click sound effects">SFX: ON</button>
+</header>
+
+<main class="wrap">
+  <section class="film-shell" aria-label="SA Film Lab Overview">
+    <div class="rail-bar" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="kick-row">
+          <span class="badge">BEYOND THE CANVAS × ALAMO FILM SOCIETY</span>
+          <span class="badge gold">0FF THE PRINT LAB HUB</span>
+        </div>
+        <h1>SA Film Lab</h1>
+        <p class="hero-sub">Micro Short Film Club · 30 Seconds to 3 Minutes</p>
+        <p class="hero-lede">One complete micro-short every single month. Meet at Alamo City Studios, spin a fresh genre challenge, team up with local crew, and premiere your finished cut on the big screen at Official Film Saturday.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://beyondthecanvas.org/pages/sign-up-to-attend" target="_blank" rel="noopener">RSVP for Jan 14 Kick-Off &rarr;</a>
+          <a class="btn ghost" href="https://maps.google.com/?q=8533+Fairhaven+St,+San+Antonio,+TX+78229" target="_blank" rel="noopener">Alamo City Studios (Maps)</a>
+          <a class="btn subtle" href="#spinner">Spin a Prompt &darr;</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-booth-frame">
+          <div class="hero-booth-cap" style="padding:2px 4px 6px"><span>ALAMO CITY STUDIOS · SATX</span><span>35MM LAB</span></div>
+          <img src="afs-booth.webp" alt="Filmmakers talking inside the Beyond The Canvas control booth at Alamo City Studios" width="960" height="540" decoding="async">
+        </div>
+        <img class="prop-clapper" src="prop-clapper.webp" alt="" aria-hidden="true" width="480" height="356" decoding="async">
+      </div>
+    </div>
+
+    <div class="slate-grid">
+      <div class="slate-cell">
+        <span class="slate-k">Kick-Off Meeting</span>
+        <span class="slate-v">Thu Jan 14, 2027 · 7:00 PM</span>
+        <span class="slate-s">No experience needed · All ages welcome</span>
+      </div>
+      <div class="slate-cell">
+        <span class="slate-k">First Premiere Night</span>
+        <span class="slate-v">Official Film Saturday #77</span>
+        <span class="slate-s">Sat Feb 6, 2027 · 23-day sprint</span>
+      </div>
+      <div class="slate-cell">
+        <span class="slate-k">Runtime Rule</span>
+        <span class="slate-v">30 Seconds to 3 Minutes</span>
+        <span class="slate-s">Tight story, finished audio &amp; color</span>
+      </div>
+      <div class="slate-cell">
+        <span class="slate-k">Home Base</span>
+        <span class="slate-v">Alamo City Studios</span>
+        <span class="slate-s">8533 Fairhaven St, San Antonio, TX</span>
+      </div>
+    </div>
+
+    <div class="rail-bar bot" aria-hidden="true"></div>
+  </section>
+
+  <!-- 01: THE 23-DAY MONTHLY SPRINT -->
+  <div class="sec-h">
+    <h2><span class="num">01</span>The Monthly 23-Day Sprint</h2>
+    <span class="sec-meta">Create · Collaborate · Screen · Repeat</span>
+  </div>
+  <div class="sprint-grid">
+    <article class="step-card">
+      <span class="step-tag">Night 1 · Jan 14 (7 PM)</span>
+      <h3>Pitch &amp; Draft Crews</h3>
+      <p>15-minute workflow clinic, reveal the month's genre and twist, pitch 60-second ideas, and form 3-to-5 person crews on the spot.</p>
+    </article>
+    <article class="step-card">
+      <span class="step-tag">Days 2 to 15</span>
+      <h3>Shoot One Weekend</h3>
+      <p>Keep the footprint tiny. One location, one evening or weekend shoot, real actors, real cameras, and zero months-long pre-production bloat.</p>
+    </article>
+    <article class="step-card">
+      <span class="step-tag">Days 16 to 21</span>
+      <h3>48-Hour Post Finish</h3>
+      <p>Cut tight inside 30s to 3:00, clean dialogue, lock color in DaVinci Resolve, and export a clean theater-ready master.</p>
+    </article>
+    <article class="step-card">
+      <span class="step-tag">Screening · Feb 6 (OFS #77)</span>
+      <h3>Big Screen Premiere</h3>
+      <p>Watch your cut with a live San Antonio crowd at Official Film Saturday, trade notes, celebrate the room, and roll straight into Month 2.</p>
+    </article>
+  </div>
+  <div class="gear-bar">
+    <img class="prop-kodak" src="prop-kodak-can.webp" alt="" aria-hidden="true" width="380" height="254" decoding="async">
+    <div class="gear-text"><strong>ALL FORMATS WELCOME:</strong> Super 8 · 8mm · Camcorders · Film Stills · Phones · Digital Cinema Rigs. Whether you want to direct, act, shoot, edit, mix sound, or learn from scratch, there is a seat at the table.</div>
+  </div>
+
+  <!-- 02: MONTHLY GENRE CHALLENGE + INTERACTIVE SPINNER -->
+  <div class="sec-h" id="spinner">
+    <h2><span class="num">02</span>Monthly Genre Challenge</h2>
+    <span class="sec-meta">Fresh Theme Every Month</span>
+  </div>
+  <div class="roadmap">
+    <article class="month-card">
+      <span class="m-k">Month 01 · Jan 14 &rarr; Feb 6</span>
+      <h3>Horror / Thriller</h3>
+      <p>One dark corridor, one practical light, pure tension. Horror thrives on low budgets and sharp editing.</p>
+    </article>
+    <article class="month-card m2">
+      <span class="m-k">Month 02 · Feb &rarr; Mar</span>
+      <h3>Deadpan Comedy</h3>
+      <p>Fast timing, awkward silence, and one escalating gag that pays off before the 3-minute clock hits zero.</p>
+    </article>
+    <article class="month-card m3">
+      <span class="m-k">Month 03 · Mar &rarr; Apr</span>
+      <h3>Found Footage</h3>
+      <p>Camcorders, MiniDV, Super 8, or phone tape. Real San Antonio rooms cut with raw documentary energy.</p>
+    </article>
+  </div>
+
+  <section class="spinner-box" aria-label="Live Micro-Short Prompt Spinner">
+    <div class="spin-layout">
+      <div class="reel-mount">
+        <img class="prop-reel" id="reel-img" src="prop-film-reel.webp" alt="16mm cinema film reel" width="420" height="414" decoding="async">
+        <span class="reel-lbl">16MM STAGE WHEEL</span>
+      </div>
+      <div>
+        <div class="spin-head">
+          <h3 class="spin-title">Live Stage Prompt Spinner</h3>
+          <span class="spin-sub">Tap to test a genre, prop, and camera constraint for Jan 14</span>
+        </div>
+        <div class="reels">
+          <div class="reel" id="r-genre">
+            <span class="reel-k">01 · Genre</span>
+            <span class="reel-v" id="v-genre">Horror / Thriller</span>
+          </div>
+          <div class="reel" id="r-prop">
+            <span class="reel-k">02 · Required Prop</span>
+            <span class="reel-v" id="v-prop">A single flashlight</span>
+          </div>
+          <div class="reel" id="r-rule">
+            <span class="reel-k">03 · Camera Constraint</span>
+            <span class="reel-v" id="v-rule">One practical light only</span>
+          </div>
+        </div>
+        <div class="spin-actions">
+          <button type="button" class="btn primary" id="spin-btn">Spin New Challenge</button>
+          <button type="button" class="btn ghost" id="copy-btn">Copy Prompt</button>
+          <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: BUILD, NEVER GENERATE WORKFLOW CLINIC -->
+  <div class="sec-h">
+    <h2><span class="num">03</span>Next-Gen Workflow Clinic</h2>
+    <span class="sec-meta">15-Minute Lab Skill Drops</span>
+  </div>
+  <div class="clinic-hero">
+    <div class="clinic-copy">
+      <div>
+        <span class="badge crimson">BUILD, NEVER GENERATE</span>
+        <h3>Real cameras, real actors, real light.</h3>
+        <p>Good indie filmmaking stays human. Zero AI-generated video slop, zero synthetic faces, and zero shortcuts that replace being on set with a crew.</p>
+        <p>Where the new generation pulls ahead is workflow speed. Every month starts with a tight 15-minute clinic on optimizing pre-vis, audio cleanup, rough-cut assembly, and DaVinci Resolve color so small crews ship in 48 hours instead of stalling for months.</p>
+      </div>
+      <div class="bolex-row">
+        <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
+        <span class="bolex-note">CELLULOID DISCIPLINE × MODERN SPEED: shoot with intention on any camera (Super 8, 16mm, phone, or cinema rig), finish fast in DaVinci Resolve Studio.</span>
+      </div>
+    </div>
+    <figure class="clinic-photo">
+      <img src="fx6-hero.webp" alt="Gianni Ortiz operating a Sony FX6 cinema camera on set in San Antonio" width="1200" height="718" decoding="async">
+      <figcaption class="clinic-cap">On Set · Sony FX6 + Resolve Studio Pipeline</figcaption>
+    </figure>
+  </div>
+  <div class="clinic-grid">
+    <article class="clinic-mod">
+      <b>CLINIC 01 · PRE-PRODUCTION</b>
+      <h4>Shot Blocking &amp; Pre-Vis</h4>
+      <p>Map your room, lock lens choices, and cut the fat before shoot day so a 3-minute script wraps clean in one evening.</p>
+    </article>
+    <article class="clinic-mod">
+      <b>CLINIC 02 · FAST ASSEMBLY</b>
+      <h4>Clean Audio &amp; Story Cuts</h4>
+      <p>Transcript-assisted rough cuts, stem separation for clean dialogue, and tight pacing that grabs attention in the first 5 seconds.</p>
+    </article>
+    <article class="clinic-mod">
+      <b>CLINIC 03 · RESOLVE FINISH</b>
+      <h4>Color Grade &amp; OFS Export</h4>
+      <p>Custom film-print LUTs in DaVinci Resolve Studio, true skin tones under mixed room lights, and theater-safe loudness.</p>
+    </article>
+  </div>
+
+  <!-- 04: PROOF OF CONCEPT (VOLUME + AFS LAUNCH) -->
+  <div class="sec-h">
+    <h2><span class="num">04</span>Proof of Concept</h2>
+    <span class="sec-meta">What 3 Minutes Can Hit Like</span>
+  </div>
+  <div class="proof-grid">
+    <div class="vid-card">
+      <div class="yt-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/pQ0W-conqwE" title="VOLUME (3:10 narrative short film by Gianni Ortiz)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="vid-meta">
+        <span class="badge gold" style="margin-bottom:8px">COURSE DIRECTOR'S AWARD · DIRECTING</span>
+        <h3>VOLUME (3:10 Short Film)</h3>
+        <p>Written, directed, and edited by Gianni Ortiz (Full Sail University, 2026). Proof that a full visual story with real actors and sharp comedy hits hard right on the 3-minute micro-short mark.</p>
+      </div>
+    </div>
+    <article class="afs-card">
+      <img src="acs-sign.webp" alt="Alamo City Studios sign lit at night during the Dec 12 Alamo Film Society Launch" width="960" height="540" decoding="async">
+      <span class="badge">NIGHT ONE · DEC 12, 2026</span>
+      <h3>The Inception: AFS Launch</h3>
+      <p>Shot Saturday night at Alamo City Studios and delivered inside 24 hours: 5:4 4K story-first recap film, 8-slide 35mm light-table carousel, and 17 Tungsten 2383 stills.</p>
+      <a class="btn ghost" href="../inception/">Watch The Inception Drop &rarr;</a>
+    </article>
+  </div>
+
+  <!-- 05: MEET THE LAB LEAD (GIANNI ORTIZ ONE-SHEET) -->
+  <div class="sec-h">
+    <h2><span class="num">05</span>Micro-Short Lead</h2>
+    <span class="sec-meta">Gianni Ortiz · @vamppsych</span>
+  </div>
+  <section class="lead-grid" aria-label="Gianni Ortiz Introduction">
+    <button type="button" class="sheet-btn" id="open-sheet" aria-label="Zoom Gianni Ortiz Indie One-Sheet Press Card">
+      <img src="onesheet.webp" alt="Gianni Ortiz Criterion-style Indie One-Sheet Press Card built in DaVinci Resolve Studio 21.2" width="960" height="1280" decoding="async">
+      <span class="sheet-hint">Tap to Inspect Full One-Sheet</span>
+    </button>
+    <div class="lead-copy">
+      <span class="badge gold">BUILT 100% IN DAVINCI RESOLVE STUDIO 21.2</span>
+      <h3>Gianni Ortiz</h3>
+      <p class="lead-role">Director · Shooter · Editor · Colorist · B.S. Digital Cinematography (Mar 2027)</p>
+      <p>San Antonio filmmaker running 0FF THE PRINT and teaming up with Tomas Vasquez (Beyond The Canvas Productions) and Alamo Film Society to turn SA Film Lab into a fast, consistent monthly film engine.</p>
+      <div class="stat-row">
+        <div class="stat-box"><strong>942</strong><span>IG Followers (2.35x)</span></div>
+        <div class="stat-box"><strong>92</strong><span>Posts · +64 in 4 Mos</span></div>
+        <div class="stat-box"><strong>24-48h</strong><span>Typical Delivery</span></div>
+      </div>
+      <div class="cta-row" style="margin-top:18px;margin-bottom:0">
+        <a class="btn primary" href="https://beyondthecanvas.org/pages/sign-up-to-attend" target="_blank" rel="noopener">Join Jan 14 Kick-Off &rarr;</a>
+        <a class="btn ghost" href="Gianni_Ortiz_PressCard.pdf" target="_blank" rel="noopener">Download Press Card PDF</a>
+        <a class="btn subtle" href="../portfolio/">Full Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>SA FILM LAB: MICRO SHORT FILM CLUB</strong> · Hosted by Beyond The Canvas Productions (Tomas Vasquez),
+      Official Film Saturday, and Alamo Film Society at Alamo City Studios (8533 Fairhaven St, San Antonio, TX).
+    </div>
+    <div class="foot-links">
+      <a href="https://www.beyondthecanvas.org" target="_blank" rel="noopener">Beyond The Canvas</a>
+      <a href="mailto:maxwellf828@gmail.com">Contact: Maxwell Flores</a>
+      <a href="mailto:officialfilmsaturday@gmail.com">Official Film Saturday</a>
+      <a href="https://www.instagram.com/vamppsych/" target="_blank" rel="noopener">Lab Lead: @vamppsych</a>
+    </div>
+    <div style="opacity:.75;font-size:11px">
+      Real film hardware props via Wikimedia Commons (CC0 / CC BY / CC BY-SA: 16mm Film Reel, Bolex Paillard 16mm, Kodak 135 Canister, Clapperboard). Original photography &amp; Resolve One-Sheet by Gianni Ortiz.
+    </div>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gianni Ortiz One-Sheet Full Preview">
+  <div class="lb-in">
+    <div class="lb-bar">
+      <span>GIANNI ORTIZ · INDIE ONE-SHEET (1440×1920)</span>
+      <button type="button" class="lb-close" id="lb-close">Close</button>
+    </div>
+    <img src="onesheet-full.jpg" alt="Gianni Ortiz Indie One-Sheet Press Card full resolution">
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Real mechanical film SFX (with silent fail-safe + 1-tap mute) */
+  var sfxOn = true;
+  var sfxBtn = document.getElementById('sfx-toggle');
+  var sfxAdvance = new Audio('sfx/film_advance.mp3');
+  var sfxShutter = new Audio('sfx/camera_shutter.mp3');
+  sfxAdvance.volume = 0.42;
+  sfxShutter.volume = 0.48;
+
+  function playClip(audioEl){
+    if(!sfxOn) return;
+    try{
+      audioEl.currentTime = 0;
+      var p = audioEl.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+
+  sfxBtn.addEventListener('click', function(){
+    sfxOn = !sfxOn;
+    sfxBtn.setAttribute('aria-pressed', String(sfxOn));
+    sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+    if(sfxOn) playClip(sfxShutter);
+  });
+
+  /* Live 1-Tap Genre & Twist Spinner + Real 16mm Reel Rotation */
+  var GENRES = [
+    'Horror / Thriller',
+    'Deadpan Comedy',
+    'Found Footage / Camcorder',
+    'Silent Visual Parable',
+    'Lo-Fi Sci-Fi',
+    'Late-Night Noir',
+    'Psychological Loop',
+    'Mockumentary'
+  ];
+  var PROPS = [
+    'A single flashlight',
+    'A ringing landline phone',
+    'A locked studio door',
+    'An unlabeled VHS tape',
+    'A handwritten receipt',
+    'A ticking watch',
+    'A spilled drink',
+    'A pair of keys'
+  ];
+  var RULES = [
+    'One practical light only',
+    'No spoken dialogue',
+    'One unbroken take',
+    'Under 90 seconds flat',
+    'Shot in one single room',
+    '5:4 boxy cinema frame',
+    'Hard cuts only (no fades)',
+    'First-person POV camera'
+  ];
+
+  var vG = document.getElementById('v-genre');
+  var vP = document.getElementById('v-prop');
+  var vR = document.getElementById('v-rule');
+  var reelImg = document.getElementById('reel-img');
+  var reelDeg = 0;
+  var reels = [document.getElementById('r-genre'), document.getElementById('r-prop'), document.getElementById('r-rule')];
+  var spinBtn = document.getElementById('spin-btn');
+  var copyBtn = document.getElementById('copy-btn');
+  var copyMsg = document.getElementById('copy-msg');
+  var spinning = false;
+
+  function pick(arr, cur){
+    var next = arr[Math.floor(Math.random() * arr.length)];
+    if(next === cur && arr.length > 1) return arr[(arr.indexOf(cur) + 1) % arr.length];
+    return next;
+  }
+
+  spinBtn.addEventListener('click', function(){
+    if(spinning) return;
+    spinning = true;
+    copyMsg.textContent = '';
+    playClip(sfxAdvance);
+    reelDeg += 540 + Math.floor(Math.random() * 180);
+    reelImg.style.transform = 'rotate(' + reelDeg + 'deg)';
+    reels.forEach(function(r){ r.classList.add('rolling'); });
+    var ticks = 0;
+    var timer = setInterval(function(){
+      ticks++;
+      vG.textContent = GENRES[Math.floor(Math.random() * GENRES.length)];
+      vP.textContent = PROPS[Math.floor(Math.random() * PROPS.length)];
+      vR.textContent = RULES[Math.floor(Math.random() * RULES.length)];
+      if(ticks >= 10){
+        clearInterval(timer);
+        vG.textContent = pick(GENRES, vG.textContent);
+        vP.textContent = pick(PROPS, vP.textContent);
+        vR.textContent = pick(RULES, vR.textContent);
+        reels.forEach(function(r){ r.classList.remove('rolling'); });
+        playClip(sfxShutter);
+        spinning = false;
+      }
+    }, 55);
+  });
+
+  copyBtn.addEventListener('click', function(){
+    playClip(sfxShutter);
+    var txt = 'SA FILM LAB PROMPT (30s to 3:00): Genre: ' + vG.textContent + ' | Prop: ' + vP.textContent + ' | Rule: ' + vR.textContent + ' | https://0fftheprint.com/filmlab/';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        copyMsg.textContent = 'Copied to clipboard.';
+      }).catch(function(){
+        copyMsg.textContent = txt;
+      });
+    } else {
+      copyMsg.textContent = txt;
+    }
+  });
+
+  /* Lightbox for full Resolve One-Sheet */
+  var lb = document.getElementById('lb');
+  var openBtn = document.getElementById('open-sheet');
+  var closeBtn = document.getElementById('lb-close');
+  function closeLb(){ lb.classList.remove('open'); }
+  openBtn.addEventListener('click', function(){
+    playClip(sfxShutter);
+    lb.classList.add('open');
+    closeBtn.focus();
+  });
+  closeBtn.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+})();
+</script>
+</body>
+</html>
