@@ -56,6 +56,7 @@ body{
     url('bg-darkroom-paper.webp');
   background-repeat:no-repeat,no-repeat,repeat;
   background-size:100% 100%,100% 100%,640px 640px;
+  overflow-x:clip;
 }
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
@@ -199,7 +200,8 @@ h1{
 .sec-meta{font:600 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
 /* 4-Week Production Cycle + Weekly BTS Flywheel */
-.cycle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cycle-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:980px){.cycle-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .step-card{
   background:var(--surface);border:1px solid var(--line);padding:18px 16px;
   display:flex;flex-direction:column;justify-content:space-between;gap:12px;
@@ -508,7 +510,81 @@ footer{
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.reel,.prop-reel{transition:none}
+  .btn,.reel,.prop-reel,.fl-ticker-track,.contact-frame img{transition:none;animation:none}
+}
+
+/* Visual-first upgrades: kinetic 35mm ticker, contact sheet, archival card plates, poster */
+.fl-ticker{
+  width:100vw;position:relative;left:50%;margin-left:-50vw;
+  background:var(--sage);color:#090b09;
+  border-top:1px solid var(--sage-hi);border-bottom:1px solid var(--sage-hi);
+  overflow:hidden;padding:9px 0;margin-top:26px;
+}
+.fl-ticker.dark{background:#070907;color:var(--gold);border-color:var(--line-gold);margin-top:38px}
+.fl-ticker-track{
+  display:flex;width:max-content;animation:flTick 32s linear infinite;
+  font:900 19px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;
+}
+.fl-ticker-track span{padding-right:34px;white-space:nowrap}
+.fl-ticker-track em{font-style:normal;opacity:.68}
+@keyframes flTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.contact-strip{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+  margin-top:18px;padding:12px;
+  background:rgba(8,10,8,.9);border:1px solid var(--line);
+}
+.contact-frame{
+  margin:0;border:1px solid rgba(147,179,141,.32);background:#050605;overflow:hidden;
+}
+.contact-frame img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  transition:transform .28s ease;
+}
+.contact-frame:hover img{transform:scale(1.05)}
+.contact-frame figcaption{
+  padding:5px 7px;font:700 9.5px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sage-hi);display:flex;justify-content:space-between;gap:4px;
+  border-top:1px solid var(--line);
+}
+.contact-frame figcaption i{font-style:normal;color:var(--gold)}
+
+.card-plate{
+  width:calc(100% + 32px);max-width:none;margin:-18px -16px 12px;
+  aspect-ratio:16/9;object-fit:cover;display:block;
+  border-bottom:1px solid var(--line);background:#060706;
+}
+.stake-card .card-plate{margin:-18px -16px 10px}
+.month-card .card-plate{margin:-18px -16px 12px;aspect-ratio:16/10}
+.step-card,.stake-card,.month-card{overflow:hidden}
+.pos-top{object-position:center 18%}
+.pos-mid{object-position:center 32%}
+
+.fl-poster{
+  position:relative;overflow:hidden;margin:34px 0 0;
+  border:1px solid var(--line-gold);background:#060806;
+  padding:clamp(28px,5vw,52px) 22px;text-align:center;
+}
+.fl-poster .bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 28%;opacity:.26;pointer-events:none;
+}
+.fl-poster .in{position:relative;z-index:2;max-width:780px;margin:0 auto}
+.fl-poster .pk{font:700 11px/1.2 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.fl-poster h3{
+  font-family:var(--f-serif);font-weight:700;font-size:clamp(30px,5.6vw,58px);
+  line-height:.94;text-transform:uppercase;margin:0 0 10px;color:var(--ink);
+}
+.fl-poster h3 em{font-style:italic;color:var(--sage-hi)}
+.fl-poster p{margin:0;font:500 12.5px/1.5 var(--f-mono);color:var(--ink-soft)}
+
+@media (max-width:760px){
+  .contact-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .contact-frame:nth-child(n+4){display:none}
+}
+@media (max-width:480px){
+  .contact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-frame:nth-child(n+3){display:none}
 }
 </style>
 </head>
@@ -574,6 +650,38 @@ footer{
     <div class="rail-bar bot" aria-hidden="true"></div>
   </section>
 
+  <!-- KINETIC 35MM TICKER 1 -->
+  <div class="fl-ticker" aria-hidden="true">
+    <div class="fl-ticker-track">
+      <span>SA FILM LAB &nbsp;&bull;&nbsp; <em>JAN 14, 2027 · 7 PM</em> &nbsp;&bull;&nbsp; ALAMO CITY STUDIOS &nbsp;&bull;&nbsp; <em>30S TO 3 MIN</em> &nbsp;&bull;&nbsp; ONE MICRO-SHORT EVERY MONTH &nbsp;&bull;&nbsp; <em>OFS #77 PREMIERE FEB 6</em> &nbsp;&bull;&nbsp;</span>
+      <span>SA FILM LAB &nbsp;&bull;&nbsp; <em>JAN 14, 2027 · 7 PM</em> &nbsp;&bull;&nbsp; ALAMO CITY STUDIOS &nbsp;&bull;&nbsp; <em>30S TO 3 MIN</em> &nbsp;&bull;&nbsp; ONE MICRO-SHORT EVERY MONTH &nbsp;&bull;&nbsp; <em>OFS #77 PREMIERE FEB 6</em> &nbsp;&bull;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- 5-FRAME 35MM ARCHIVAL CONTACT SHEET -->
+  <div class="contact-strip" aria-label="Classic cinema mood strip">
+    <figure class="contact-frame">
+      <img src="found/trip.webp" alt="A Trip to the Moon 1902 title card">
+      <figcaption><i>01A</i><span>1902 · IDEA</span></figcaption>
+    </figure>
+    <figure class="contact-frame">
+      <img src="found/horror.webp" alt="Nosferatu 1922 silhouette poster">
+      <figcaption><i>02A</i><span>1922 · HORROR</span></figcaption>
+    </figure>
+    <figure class="contact-frame">
+      <img src="found/comedy.webp" alt="Buster Keaton The General 1926 poster" class="pos-top">
+      <figcaption><i>03A</i><span>1926 · COMEDY</span></figcaption>
+    </figure>
+    <figure class="contact-frame">
+      <img src="found/found.webp" alt="Man with a Movie Camera 1929 eye inside lens">
+      <figcaption><i>04A</i><span>1929 · CAMERA</span></figcaption>
+    </figure>
+    <figure class="contact-frame">
+      <img src="found/metropolis.webp" alt="Metropolis 1927 poster detail" class="pos-mid">
+      <figcaption><i>05A</i><span>1927 · SCALE</span></figcaption>
+    </figure>
+  </div>
+
   <!-- 01: THE REAL 4-WEEK PRODUCTION CYCLE + WEEKLY BTS FLYWHEEL -->
   <div class="sec-h">
     <h2><span class="num">01</span>The 4-Week Cycle &amp; BTS Flywheel</h2>
@@ -582,57 +690,62 @@ footer{
   <div class="cycle-grid">
     <article class="step-card">
       <div>
+        <img class="card-plate" src="afs-booth.webp" alt="Filmmakers talking in the studio booth">
         <span class="step-tag">Meet-Up Day · Kick-Off</span>
         <h3>Lock Genre &amp; Draft Crews</h3>
-        <p>Discuss ideas as a room, spin or lock the month's genre, form teams, and run a tight 15-minute workflow clinic.</p>
+        <p>Spin the month's genre, draft local teams, and run a tight 15-minute workflow clinic.</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Week 0</b>
-        30s Genre Spin &amp; Crew Draft Reel from Alamo City Studios announcing what San Antonio is building this month.
+        30s Genre Spin &amp; Crew Draft Reel from Alamo City Studios.
       </div>
     </article>
     <article class="step-card">
       <div>
+        <img class="card-plate" src="found/trip.webp" alt="A Trip to the Moon 1902 title card">
         <span class="step-tag">Week 1 · Pre-Production</span>
         <h3>Plan, Cast &amp; Scout</h3>
-        <p>Real film takes prep. Lock your 1-to-3 page script, confirm cast and crew, secure your location, and map your shot list.</p>
+        <p>Lock your 1-to-3 page script, confirm cast, lock locations, and map your shot list.</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Week 1</b>
-        Table-read, prop-hunt, and location-scout clips showing the real process from scratch with zero gatekeeping.
+        Table-read, prop-hunt, and scout clips with zero gatekeeping.
       </div>
     </article>
     <article class="step-card">
       <div>
+        <img class="card-plate" src="found/set.webp" alt="Cinema camera rig on set">
         <span class="step-tag">Week 2 · Production</span>
         <h3>Roll Cameras On Set</h3>
-        <p>A full week to book shoot day(s) that fit real schedules. Real cameras, real actors, practical lighting, and no rushed panic.</p>
+        <p>A full week to book shoot days. Real cameras, real actors, practical light, zero panic.</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Week 2</b>
-        On-set chaos, lighting setups, and live takes. CTA on every post: "Look what we are shooting now. Pull up next month."
+        On-set chaos, lighting setups, and live takes: "Pull up next month."
       </div>
     </article>
     <article class="step-card">
       <div>
+        <img class="card-plate" src="found/splicer.webp" alt="Steenbeck 35mm film editing rollers">
         <span class="step-tag">Week 3 · Post-Production</span>
         <h3>Edit, Mix &amp; Color</h3>
-        <p>Cut tight inside 30 seconds to 3 minutes, clean dialogue, finish color in DaVinci Resolve, and deliver a theater-ready master.</p>
+        <p>Cut tight inside 30s to 3 min, clean dialogue, finish color in Resolve, export theater-ready.</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Week 3</b>
-        Before/after Resolve color sliders and 15-second film teasers so every crew brings friends to pack Screening Night.
+        Before/after Resolve sliders and 15s teasers to pack Screening Night.
       </div>
     </article>
     <article class="step-card">
       <div>
+        <img class="card-plate" src="found/cinema.webp" alt="Glowing neon movie theater marquee at night">
         <span class="step-tag">End of Month / Next Month</span>
         <h3>Watch Live &amp; Settle Stakes</h3>
-        <p>Premiere every completed micro-short on the big screen (Official Film Saturday / Lab Night), trade notes, and crown the month's winner.</p>
+        <p>Premiere every finished cut on the big screen (OFS / Lab Night) and crown the winner.</p>
       </div>
       <div class="bts-pill">
         <b>BTS Drop · Screening</b>
-        Live crowd reactions, stakes finale clip, and full micro-shorts online recruiting new talent for the next month.
+        Live crowd reactions, stakes finale clip, and full shorts online.
       </div>
     </article>
   </div>
@@ -653,6 +766,7 @@ footer{
   <p class="stakes-intro">To make screening night loud, competitive, and clip-worthy (high-energy creator stakes without burning cash out of pocket), tap one or more options below so Tomas, Max, and the team can lock the Month 1 format together.</p>
   <div class="stakes-grid" role="group" aria-label="Screening Night Stakes Options">
     <button type="button" class="stake-card" data-stake="Option A: The Pot + Golden Slate + Penalty Wheel" aria-pressed="true">
+      <img class="card-plate pos-top" src="found/caligari.webp" alt="The Cabinet of Dr. Caligari 1920 still">
       <div class="stake-top">
         <span class="stake-id">Option A · Cash + Comedy</span>
         <span class="stake-chk">Selected</span>
@@ -663,6 +777,7 @@ footer{
     </button>
 
     <button type="button" class="stake-card" data-stake="Option B: Studio Upgrade Ladder + Secret Bounties" aria-pressed="false">
+      <img class="card-plate" src="found/set.webp" alt="Cinema camera rig on set">
       <div class="stake-top">
         <span class="stake-id">Option B · Craft Perks</span>
         <span class="stake-chk">Tap to Pick</span>
@@ -673,6 +788,7 @@ footer{
     </button>
 
     <button type="button" class="stake-card" data-stake="Option C: Filmmaker Fight Night (1v1 Bracket + Winner Rigs Next Rule)" aria-pressed="false">
+      <img class="card-plate pos-top" src="found/fight.webp" alt="Stag at Sharkey's 1909 boxing painting">
       <div class="stake-top">
         <span class="stake-id">Option C · Live Crowd Energy</span>
         <span class="stake-chk">Tap to Pick</span>
@@ -694,19 +810,22 @@ footer{
   </div>
   <div class="roadmap">
     <article class="month-card">
+      <img class="card-plate" src="found/horror.webp" alt="Nosferatu 1922 silhouette poster">
       <span class="m-k">Month 01 · Jan 14 &rarr; Feb 6</span>
       <h3>Horror / Thriller</h3>
-      <p>One dark corridor, one practical light, pure tension. Horror thrives on low budgets and sharp editing.</p>
+      <p>One dark corridor, one practical light, pure tension. Sharp editing beats big budgets.</p>
     </article>
     <article class="month-card m2">
+      <img class="card-plate pos-top" src="found/comedy.webp" alt="Buster Keaton The General 1926 poster">
       <span class="m-k">Month 02 · Feb &rarr; Mar</span>
       <h3>Deadpan Comedy</h3>
-      <p>Fast timing, awkward silence, and one escalating gag that pays off before the 3-minute clock hits zero.</p>
+      <p>Fast timing, awkward silence, and one escalating gag before the 3-minute clock hits zero.</p>
     </article>
     <article class="month-card m3">
+      <img class="card-plate" src="found/found.webp" alt="Man with a Movie Camera 1929 eye inside lens">
       <span class="m-k">Month 03 · Mar &rarr; Apr</span>
       <h3>Found Footage</h3>
-      <p>Camcorders, MiniDV, Super 8, or phone tape. Real San Antonio rooms cut with raw documentary energy.</p>
+      <p>Camcorders, MiniDV, Super 8, or phone tape. Real San Antonio rooms, raw energy.</p>
     </article>
   </div>
 
@@ -744,6 +863,16 @@ footer{
     </div>
   </section>
 
+  <!-- METROPOLIS DARKROOM POSTER -->
+  <div class="fl-poster" aria-hidden="true">
+    <img class="bg" src="found/metropolis.webp" alt="">
+    <div class="in">
+      <p class="pk">SA Film Lab Manifesto</p>
+      <h3>Build, <em>Never</em> Generate.</h3>
+      <p>Real cameras. Real actors. Real light. Custom post pipelines wired to move as fast as you think.</p>
+    </div>
+  </div>
+
   <!-- 04: BUILD, NEVER GENERATE WORKFLOW CLINIC -->
   <div class="sec-h">
     <h2><span class="num">04</span>Next-Gen Workflow Clinic</h2>
@@ -754,8 +883,8 @@ footer{
       <div>
         <span class="badge crimson">BUILD, NEVER GENERATE</span>
         <h3>Real cameras on set. Custom AI pipelines in post.</h3>
-        <p>Keep the movie 100% human: real cameras, real actors, real light, zero AI-generated video slop, and zero shortcuts that replace being on set with a crew.</p>
-        <p>Where the next generation pulls ahead is under the hood. Right now is the Wild West of open-source filmmaking tools. With <strong>MCP connectors</strong> (universal plugs that let AI talk straight to the apps you already use) and new tools dropping on GitHub every day, you can wire AI directly into DaVinci Resolve, Adobe, or Blender and customize your pipeline to move as fast as you think. Build your own LUTs, build your own workflow optimizations, and cut out the grunt work. Get with it or get left behind.</p>
+        <p><strong>Keep the movie 100% human:</strong> real cameras, real actors, real light, zero AI video slop.</p>
+        <p><strong>Pull ahead under the hood:</strong> wire <strong>MCP connectors</strong> (universal plugs linking AI straight to DaVinci Resolve, Adobe, or Blender) and open-source GitHub scripts to build custom LUTs and kill the grunt work. Get with it or get left behind.</p>
       </div>
       <div class="bolex-row">
         <img class="prop-bolex" src="prop-bolex.webp" alt="" aria-hidden="true" width="420" height="390" decoding="async">
@@ -885,6 +1014,14 @@ footer{
     </div>
   </div>
 
+  <!-- KINETIC TICKER 2 -->
+  <div class="fl-ticker dark" aria-hidden="true">
+    <div class="fl-ticker-track">
+      <span>REAL CAMERAS &nbsp;&bull;&nbsp; <em>REAL ACTORS</em> &nbsp;&bull;&nbsp; REAL LIGHT &nbsp;&bull;&nbsp; <em>RESOLVE + MCP PIPELINES</em> &nbsp;&bull;&nbsp; 24 TO 48H DELIVERY &nbsp;&bull;&nbsp; <em>ZERO AI VIDEO SLOP</em> &nbsp;&bull;&nbsp;</span>
+      <span>REAL CAMERAS &nbsp;&bull;&nbsp; <em>REAL ACTORS</em> &nbsp;&bull;&nbsp; REAL LIGHT &nbsp;&bull;&nbsp; <em>RESOLVE + MCP PIPELINES</em> &nbsp;&bull;&nbsp; 24 TO 48H DELIVERY &nbsp;&bull;&nbsp; <em>ZERO AI VIDEO SLOP</em> &nbsp;&bull;&nbsp;</span>
+    </div>
+  </div>
+
   <!-- 05: PROOF OF CONCEPT (VOLUME + AFS LAUNCH) -->
   <div class="sec-h">
     <h2><span class="num">05</span>Proof of Concept</h2>
@@ -950,7 +1087,7 @@ footer{
       <a href="https://www.instagram.com/vamppsych/" target="_blank" rel="noopener">Lab Lead: @vamppsych</a>
     </div>
     <div style="opacity:.75;font-size:11px">
-      Real film hardware props via Wikimedia Commons (CC0 / CC BY / CC BY-SA: 16mm Film Reel, Bolex Paillard 16mm, Kodak 135 Canister, Clapperboard). Original photography &amp; Resolve One-Sheet by Gianni Ortiz.
+      Real film hardware props via Wikimedia Commons (CC0 / CC BY / CC BY-SA: 16mm Film Reel, Bolex Paillard 16mm, Kodak 135 Canister, Clapperboard). Archival cinema stills (Public Domain / LoC): <em>A Trip to the Moon</em> (1902), <em>Stag at Sharkey's</em> (1909), <em>The Cabinet of Dr. Caligari</em> (1920), <em>Nosferatu</em> (1922), <em>The General</em> (1926), <em>Metropolis</em> (1927), <em>Man with a Movie Camera</em> (1929), Steenbeck 938, Chicago Theater marquee (LoC Margolies), and ARRI Alexa rig (Wikimedia). Original photography &amp; Resolve One-Sheet by Gianni Ortiz.
     </div>
   </footer>
 </main>
