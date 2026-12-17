@@ -365,6 +365,58 @@ h1{
   color:var(--sage-hi);margin-bottom:5px;
 }
 .wr-pill span{display:block;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.wr-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.wr-shot-btn{
+  appearance:none;text-align:left;cursor:zoom-in;width:100%;padding:0;
+  background:#090b09;border:1px solid var(--line-gold);overflow:hidden;
+  display:flex;flex-direction:column;transition:border-color .15s,transform .12s;
+}
+.wr-shot-btn:hover{border-color:var(--sage-hi);transform:translateY(-2px)}
+.wr-shot-btn img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.wr-shot-meta{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.wr-shot-meta b{
+  font:700 10.5px/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+}
+.wr-shot-meta strong{font-family:var(--f-serif);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink)}
+.wr-shot-meta span{font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.wr-zoom-tag{
+  margin-top:4px;font:600 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sage-hi);
+}
+.wr-subhead{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+  border-top:1px solid var(--line);padding-top:18px;margin:18px 0 12px;
+}
+.wr-subhead h5{
+  font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.06em;
+  text-transform:uppercase;margin:0;color:var(--ink);
+}
+.wr-subhead span{font:600 10.5px/1.2 var(--f-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.wr-flow{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;
+  margin-bottom:18px;
+}
+.wr-node{
+  background:rgba(10,12,10,.92);border:1px solid rgba(147,179,141,.36);border-top:3px solid var(--sage);
+  padding:13px 12px;display:flex;flex-direction:column;gap:5px;
+}
+.wr-node.gold{border-top-color:var(--gold)}
+.wr-node-k{font:700 10px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.wr-node strong{font-family:var(--f-serif);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink)}
+.wr-node p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.wr-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font:700 18px/1 var(--f-mono);color:var(--sage-hi);padding:0 2px;
+}
+.wr-diy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wr-diy{
+  background:rgba(10,12,10,.88);border:1px solid var(--line);padding:14px 14px;
+}
+.wr-diy b{
+  display:block;font:700 10.5px/1.2 var(--f-mono);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px;
+}
+.wr-diy strong{display:block;font-family:var(--f-serif);font-weight:700;font-size:22px;line-height:1.1;color:var(--ink);margin-bottom:5px}
+.wr-diy p{margin:0;font-size:13.5px;line-height:1.48;color:var(--ink-soft)}
 
 /* Proof Reels (VOLUME + Inception) */
 .proof-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
@@ -434,7 +486,9 @@ footer{
 .foot-links a:hover{border-color:var(--sage-hi)}
 
 @media (max-width:860px){
-  .hero-inner,.clinic-hero,.proof-grid,.lead-grid,.spin-layout{grid-template-columns:1fr}
+  .hero-inner,.clinic-hero,.proof-grid,.lead-grid,.spin-layout,.wr-shots{grid-template-columns:1fr}
+  .wr-flow{grid-template-columns:1fr;gap:6px}
+  .wr-arrow{transform:rotate(90deg);padding:2px 0}
   .hero-stage{min-height:auto;padding-top:4px}
   .prop-clapper{width:min(210px,62%);margin:-40px auto 0}
   .reel-mount{flex-direction:row;justify-content:flex-start}
@@ -442,7 +496,7 @@ footer{
   .top-mid{display:none}
 }
 @media (max-width:600px){
-  .clinic-grid{grid-template-columns:1fr}
+  .clinic-grid,.wr-diy-grid{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .hero-inner{padding:18px 14px 16px}
@@ -742,22 +796,91 @@ footer{
     </div>
     <h4>WarRoom OS: Our Custom Shoot &amp; Post Studio</h4>
     <p>Instead of waiting on software companies to build the exact tool we wished existed, we built our own standalone dark infinite-canvas studio app tailored 100% to how we shoot, review, and deliver. We will pull it up live in the room to show what is possible when you build your own workflow.</p>
-    <div class="warroom-pills">
-      <div class="wr-pill">
-        <b>Infinite Review Canvas</b>
-        <span>Selects, side-by-side color grades, song auditions, and playable cuts with frame-pinned timecode notes on Mac and phone.</span>
+
+    <div class="wr-shots">
+      <button type="button" class="wr-shot-btn" data-lb-src="warroom-design.webp" data-lb-title="WARROOM OS · DESIGN &amp; RELIGHT STUDIO (LIVE CAPTURE)" aria-label="Zoom WarRoom OS Design and Relight Studio screenshot">
+        <img src="warroom-design.webp" alt="WarRoom OS Design Studio showing the SA Film Lab One-Sheet with live layers, photo FX, and Photoshop handoff" width="1280" height="800" decoding="async">
+        <div class="wr-shot-meta">
+          <b>01 · DESIGN &amp; RELIGHT STUDIO</b>
+          <strong>Layers, 3D Relight &amp; PS Handoff</strong>
+          <span>Real layered comps, 3D WebGL2 relighting, Fusion VFX Lab, and 1-click push straight into Photoshop or Resolve.</span>
+          <span class="wr-zoom-tag">Tap to Zoom &rarr;</span>
+        </div>
+      </button>
+      <button type="button" class="wr-shot-btn" data-lb-src="warroom-hex.webp" data-lb-title="WARROOM OS · 462-SPELL HEX DECK VISUAL FX BINDER" aria-label="Zoom WarRoom OS HEX DECK FX Binder screenshot">
+        <img src="warroom-hex.webp" alt="WarRoom OS HEX DECK showing 462 interactive visual FX and film transition recipes with raw vs FX sliders" width="1280" height="800" decoding="async">
+        <div class="wr-shot-meta">
+          <b>02 · 462-SPELL FX BINDER</b>
+          <strong>Live Recipe Library</strong>
+          <span>Interactive before/after cards for film burns, whip blurs, halation, and wipes with 1-click send to Timeline, Fusion, or PS.</span>
+          <span class="wr-zoom-tag">Tap to Zoom &rarr;</span>
+        </div>
+      </button>
+      <button type="button" class="wr-shot-btn" data-lb-src="warroom-timeline.webp" data-lb-title="WARROOM OS · MULTI-TRACK TIMELINE &amp; RESOLVE BRIDGE" aria-label="Zoom WarRoom OS Multi-Track Timeline screenshot">
+        <img src="warroom-timeline.webp" alt="WarRoom OS Multi-Track Timeline showing video, FX, text, dialogue cleanup, auto-ducking, and Resolve export" width="1280" height="800" decoding="async">
+        <div class="wr-shot-meta">
+          <b>03 · MULTI-TRACK TIMELINE</b>
+          <strong>Fast Cuts &amp; Resolve Bridge</strong>
+          <span>Dialogue cleanup, music auto-ducking, beat-grid snapping, and 1-click handoff straight into DaVinci Resolve Studio 21.</span>
+          <span class="wr-zoom-tag">Tap to Zoom &rarr;</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="wr-subhead">
+      <h5>How WarRoom OS Works (Architecture Map)</h5>
+      <span>100% Local · Zero Subscriptions · Live MCP</span>
+    </div>
+    <div class="wr-flow" aria-label="WarRoom OS 4-stage pipeline architecture">
+      <div class="wr-node">
+        <span class="wr-node-k">01 · Real Footage</span>
+        <strong>Your Local Drive</strong>
+        <p>FX6, Super 8, phone, and audio stay on your own SSD. Nothing gets uploaded to a third-party cloud.</p>
       </div>
-      <div class="wr-pill">
-        <b>Director Ink + Live MCP</b>
-        <span>Circle keepers, drop crop boxes, or sketch swaps directly on the board and watch edits update live over MCP connectors.</span>
+      <div class="wr-arrow" aria-hidden="true">&rarr;</div>
+      <div class="wr-node gold">
+        <span class="wr-node-k">02 · Custom Web UI</span>
+        <strong>WarRoom OS Desk</strong>
+        <p>A dark HTML/JS app running locally on Mac + phone over Wi-Fi: review boards, director ink, FX binder, and timeline.</p>
       </div>
-      <div class="wr-pill">
-        <b>Built-In Studio Tools</b>
-        <span>Multi-track timeline, Mini-Photoshop layers, 3D WebGL2 Relight Studio, and Fusion VFX node chains built right into one desk.</span>
+      <div class="wr-arrow" aria-hidden="true">&rarr;</div>
+      <div class="wr-node">
+        <span class="wr-node-k">03 · MCP Bridge</span>
+        <strong>Two-Way AI Plug</strong>
+        <p>MCP connectors let your AI co-pilot read your exact board notes, crops, and timestamps in real time.</p>
       </div>
-      <div class="wr-pill">
-        <b>1-Click Resolve Handoff</b>
-        <span>Push graded selects, cuts, and Fusion rigs straight into DaVinci Resolve Studio 21 with zero manual folder hunting.</span>
+      <div class="wr-arrow" aria-hidden="true">&rarr;</div>
+      <div class="wr-node gold">
+        <span class="wr-node-k">04 · Pro Apps</span>
+        <strong>Resolve &amp; Adobe</strong>
+        <p>Scripts push cuts, custom .cube LUTs, DCTL shaders, and layered PSDs straight into your real pro tools.</p>
+      </div>
+    </div>
+
+    <div class="wr-subhead">
+      <h5>How to Build Your Own Version (4-Step Blueprint)</h5>
+      <span>Start In One Weekend</span>
+    </div>
+    <div class="wr-diy-grid">
+      <div class="wr-diy">
+        <b>Step 01 · Pick One Bottleneck</b>
+        <strong>Solve one annoyance first</strong>
+        <p>Do not try to build a full studio on day one. Pick the one step that slows every shoot down (reviewing selects, testing LUTs, or sorting dialogue takes).</p>
+      </div>
+      <div class="wr-diy">
+        <b>Step 02 · Spin Up a Local Web UI</b>
+        <strong>Own your interface</strong>
+        <p>Have an AI coding agent build a clean local HTML/JS dashboard that reads your project folder. Free to run, works offline, and opens on your phone over Wi-Fi.</p>
+      </div>
+      <div class="wr-diy">
+        <b>Step 03 · Wire MCP + GitHub Tools</b>
+        <strong>Connect to your NLE</strong>
+        <p>Grab free open-source MCP servers off GitHub for DaVinci Resolve, Premiere, After Effects, Photoshop, or Blender so your custom buttons drive real software.</p>
+      </div>
+      <div class="wr-diy">
+        <b>Step 04 · Stack One Button Per Shoot</b>
+        <strong>Optimize for your brain</strong>
+        <p>Every time a monthly micro-short exposes a slow step, build a tool for it. After a few shoots, you have a custom post house built around how you work.</p>
       </div>
     </div>
   </div>
@@ -832,13 +955,13 @@ footer{
   </footer>
 </main>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gianni Ortiz One-Sheet Full Preview">
-  <div class="lb-in">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full Image Preview">
+  <div class="lb-in" style="max-width:min(96vw,1080px)">
     <div class="lb-bar">
-      <span>GIANNI ORTIZ · INDIE ONE-SHEET (1440×1920)</span>
+      <span id="lb-title">GIANNI ORTIZ · INDIE ONE-SHEET (1440×1920)</span>
       <button type="button" class="lb-close" id="lb-close">Close</button>
     </div>
-    <img src="onesheet-full.jpg" alt="Gianni Ortiz Indie One-Sheet Press Card full resolution">
+    <img id="lb-img" src="onesheet-full.jpg" alt="Full resolution preview">
   </div>
 </div>
 
@@ -1002,15 +1125,27 @@ footer{
     }
   });
 
-  /* Lightbox for full Resolve One-Sheet */
+  /* Lightbox for One-Sheet + WarRoom OS Screenshots */
   var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
   var openBtn = document.getElementById('open-sheet');
   var closeBtn = document.getElementById('lb-close');
-  function closeLb(){ lb.classList.remove('open'); }
-  openBtn.addEventListener('click', function(){
+  function openLb(src, title){
     playClip(sfxShutter);
+    lbImg.src = src;
+    lbTitle.textContent = title;
     lb.classList.add('open');
     closeBtn.focus();
+  }
+  function closeLb(){ lb.classList.remove('open'); }
+  openBtn.addEventListener('click', function(){
+    openLb('onesheet-full.jpg', 'GIANNI ORTIZ · INDIE ONE-SHEET (1440×1920)');
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.wr-shot-btn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openLb(btn.getAttribute('data-lb-src'), btn.getAttribute('data-lb-title'));
+    });
   });
   closeBtn.addEventListener('click', closeLb);
   lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
