@@ -2,6 +2,14 @@
   "_about": "Stand-alone drop pages for the homepage timeline (cathedral.js drops(), 11/10). One row each: up = the day it went up, link = the drop's own folder, thumb = a 16:9 card inside it, go = the call to action.",
   "items": [
     {
+      "up": "2026-12-18",
+      "title": "DEC 18 DARKROOM PACK",
+      "line": "Twelve text-free 35mm darkroom wallpapers (phone lock, home, and 4K desktop) across Three Worlds, Dunesday, Underground Went Hollywood, and Chainsaw Winter. Free in Love Bites C1.",
+      "link": "wallpapers/#dec18",
+      "thumb": "wallpapers/dec18-card.jpg",
+      "go": "save them in 4K"
+    },
+    {
       "up": "2026-12-15",
       "title": "THE INCEPTION",
       "line": "Alamo Film Society at Alamo City Studios: 5:4 film, 8-slide 35mm strip, and 17 stills.",

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pick your lock screen · VAMPPSYCH</title>
-<meta name="description" content="31 free lock screens: YORUNE, Relic, BLOODBATH in 4K, Rin as Teto, and the crew night and day. Tap one and save it.">
+<meta name="description" content="43 free wallpapers: Dec 18 Darkroom Pack in 4K (phone + desktop), YORUNE, Relic, BLOODBATH in 4K, Rin as Teto, and the crew night and day. Tap one and save it.">
 <link rel="canonical" href="https://0fftheprint.com/wallpapers/">
 <meta name="theme-color" content="#0e0609">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="0FF THE PRINT">
 <meta property="og:title" content="Pick your lock screen">
-<meta property="og:description" content="31 free lock screens: YORUNE, Relic, BLOODBATH in 4K, Rin as Teto, and the crew night and day. Tap one and save it.">
+<meta property="og:description" content="43 free wallpapers: Dec 18 Darkroom Pack in 4K (phone + desktop), YORUNE, Relic, BLOODBATH in 4K, Rin as Teto, and the crew night and day. Tap one and save it.">
 <meta property="og:url" content="https://0fftheprint.com/wallpapers/">
 <meta property="og:image" content="https://0fftheprint.com/wallpapers/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -97,6 +97,16 @@ html.ig .igb{display:block}
 .new.bb .nl{color:#f0cfd3}
 /* a big drop (YORUNE, 10 picks): title on top, one girl per row from 720px, the group shot centered alone */
 @media (min-width:720px){.new.wide{grid-template-columns:minmax(0,1fr);align-items:start}.new.wide .nl{margin:0 0 16px;max-width:46em}.new.wide .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.new.wide .grid li:last-child{grid-column:2}}
+/* NEW 12/18: Dec 18 Darkroom Pack (4x3 grid: 9:16 Lock + 9:16 Home + 16:9 4K Desktop) */
+.new.decpack{background:linear-gradient(160deg,#141118 0%,#1a0810 55%,#0b090e 100%);border-color:#d43c5e}
+.new.decpack .tag{background:#d43c5e;color:#ffffff}
+.new.decpack h2{font-family:"Saira Condensed",Impact,"Arial Narrow",sans-serif;font-weight:900;letter-spacing:.02em;text-shadow:2px 2px 0 #000,5px 5px 0 #5c0a20}
+.new.decpack .nl{color:#e9dde2}
+@media (min-width:720px){.new.decpack .grid li:last-child{grid-column:auto}}
+.pick[data-ratio="9x16"] .ph img{aspect-ratio:9/16;object-fit:cover}
+.pick[data-wide] .ph img{aspect-ratio:16/9;object-fit:cover}
+.frame.r9x16{aspect-ratio:9/16}
+.frame.wide{aspect-ratio:16/9;height:auto;width:100%;max-height:100%}
 /* the viewer (z 9100, 11/12: over the street strip's back key at 9000, which sat on the close button) */
 .view{position:fixed;inset:0;z-index:9100;display:flex;flex-direction:column;background:#0a0407;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -132,10 +142,31 @@ html.ig .igb{display:block}
 <div class="wrap">
   <header class="top">
     <h1>Pick your<br>lock screen</h1>
-    <p class="lead">31 free lock screens: YORUNE, Relic, BLOODBATH, Teto &amp; the crew.</p>
-    <p class="sub">tap one, save her &lt;3</p>
+    <p class="lead">43 free wallpapers: Dec 18 Darkroom Pack in 4K, YORUNE, Relic, BLOODBATH, Teto &amp; the crew.</p>
+    <p class="sub">tap one, save it &lt;3</p>
     <p class="igb">In Instagram? Tap ⋯ (top right), then <b>Open in browser</b>. Saving works best there.</p>
   </header>
+  <section class="new bb wide decpack" id="dec18" aria-labelledby="dec18-h">
+    <div>
+      <span class="tag">NEW 12/18 · PHONE + 4K DESKTOP</span>
+      <h2 id="dec18-h">DEC 18 DARKROOM PACK</h2>
+      <p class="nl">Twelve text-free 35mm darkroom wallpapers from the Dec 18 issue: Three Worlds Mashup, Dunesday (Doomsday vs. Dune: Part Three), Underground Went Hollywood (BMTH x Sega Bodega &amp; Sonic 4), and Chainsaw Winter. Every set comes with a 9:16 lock screen, matching home screen, and full 4K desktop plate. Also stocked in slot C1 of <a href="../#in-bites">Love Bites →</a></p>
+    </div>
+    <ul class="grid">
+      <li><a class="pick" data-k="decworldslock" data-one data-ratio="9x16" data-src="dec18/decworldslock.jpg" data-dl="Dec18-Three-Worlds-Lock" href="dec18/decworldslock.jpg"><span class="ph"><img src="t/night/decworldslock.webp" alt="Three Worlds Mashup 35mm darkroom 9:16 phone lock screen" width="400" height="711" decoding="async" fetchpriority="high"></span><span class="lab"><span class="nm">THREE WORLDS</span><span class="ty">LOCK · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decworldshome" data-one data-ratio="9x16" data-src="dec18/decworldshome.jpg" data-dl="Dec18-Three-Worlds-Home" href="dec18/decworldshome.jpg"><span class="ph"><img src="t/night/decworldshome.webp" alt="Three Worlds Mashup 35mm darkroom 9:16 phone home screen" width="400" height="711" decoding="async" fetchpriority="high"></span><span class="lab"><span class="nm">THREE WORLDS</span><span class="ty">HOME · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decworldsdesk" data-one data-wide data-src="dec18/decworldsdesk.jpg" data-dl="Dec18-Three-Worlds-4K-Desktop" href="dec18/decworldsdesk.jpg"><span class="ph"><img src="t/night/decworldsdesk.webp" alt="Three Worlds Mashup 35mm darkroom 4K desktop wallpaper" width="480" height="270" decoding="async" fetchpriority="high"></span><span class="lab"><span class="nm">THREE WORLDS</span><span class="ty">DESKTOP · 4K</span></span></a></li>
+      <li><a class="pick" data-k="decduneslock" data-one data-ratio="9x16" data-src="dec18/decduneslock.jpg" data-dl="Dec18-Dunesday-Lock" href="dec18/decduneslock.jpg"><span class="ph"><img src="t/night/decduneslock.webp" alt="Dunesday 35mm darkroom 9:16 phone lock screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">DUNESDAY</span><span class="ty">LOCK · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decduneshome" data-one data-ratio="9x16" data-src="dec18/decduneshome.jpg" data-dl="Dec18-Dunesday-Home" href="dec18/decduneshome.jpg"><span class="ph"><img src="t/night/decduneshome.webp" alt="Dunesday 35mm darkroom 9:16 phone home screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">DUNESDAY</span><span class="ty">HOME · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decdunesdesk" data-one data-wide data-src="dec18/decdunesdesk.jpg" data-dl="Dec18-Dunesday-4K-Desktop" href="dec18/decdunesdesk.jpg"><span class="ph"><img src="t/night/decdunesdesk.webp" alt="Dunesday 35mm darkroom 4K desktop wallpaper" width="480" height="270" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">DUNESDAY</span><span class="ty">DESKTOP · 4K</span></span></a></li>
+      <li><a class="pick" data-k="decfringelock" data-one data-ratio="9x16" data-src="dec18/decfringelock.jpg" data-dl="Dec18-Underground-Lock" href="dec18/decfringelock.jpg"><span class="ph"><img src="t/night/decfringelock.webp" alt="Underground Went Hollywood 35mm darkroom 9:16 phone lock screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">FRINGE MAIN</span><span class="ty">LOCK · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decfringehome" data-one data-ratio="9x16" data-src="dec18/decfringehome.jpg" data-dl="Dec18-Underground-Home" href="dec18/decfringehome.jpg"><span class="ph"><img src="t/night/decfringehome.webp" alt="Underground Went Hollywood 35mm darkroom 9:16 phone home screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">FRINGE MAIN</span><span class="ty">HOME · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="decfringedesk" data-one data-wide data-src="dec18/decfringedesk.jpg" data-dl="Dec18-Underground-4K-Desktop" href="dec18/decfringedesk.jpg"><span class="ph"><img src="t/night/decfringedesk.webp" alt="Underground Went Hollywood 35mm darkroom 4K desktop wallpaper" width="480" height="270" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">FRINGE MAIN</span><span class="ty">DESKTOP · 4K</span></span></a></li>
+      <li><a class="pick" data-k="deccsmlock" data-one data-ratio="9x16" data-src="dec18/deccsmlock.jpg" data-dl="Dec18-Chainsaw-Winter-Lock" href="dec18/deccsmlock.jpg"><span class="ph"><img src="t/night/deccsmlock.webp" alt="Chainsaw Winter 35mm darkroom 9:16 phone lock screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">CHAINSAW WINTER</span><span class="ty">LOCK · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="deccsmhome" data-one data-ratio="9x16" data-src="dec18/deccsmhome.jpg" data-dl="Dec18-Chainsaw-Winter-Home" href="dec18/deccsmhome.jpg"><span class="ph"><img src="t/night/deccsmhome.webp" alt="Chainsaw Winter 35mm darkroom 9:16 phone home screen" width="400" height="711" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">CHAINSAW WINTER</span><span class="ty">HOME · 9:16</span></span></a></li>
+      <li><a class="pick" data-k="deccsmdesk" data-one data-wide data-src="dec18/deccsmdesk.jpg" data-dl="Dec18-Chainsaw-Winter-4K-Desktop" href="dec18/deccsmdesk.jpg"><span class="ph"><img src="t/night/deccsmdesk.webp" alt="Chainsaw Winter 35mm darkroom 4K desktop wallpaper" width="480" height="270" loading="lazy" decoding="async"></span><span class="lab"><span class="nm">CHAINSAW WINTER</span><span class="ty">DESKTOP · 4K</span></span></a></li>
+    </ul>
+  </section>
   <section class="new bb wide" aria-labelledby="vpv-h">
     <div>
       <span class="tag">NEW 11/16 · 4K</span>
@@ -252,14 +283,18 @@ html.ig .igb{display:block}
   // data-one = a wallpaper with one version (Rin as Teto, 11/12): its files sit in night/ and the NIGHT / DAY switch skips it
   var ONE = picks.map(function (a) { return a.hasAttribute('data-one'); });
   var DL = picks.map(function (a) { return a.getAttribute('data-dl'); });
+  var LOCAL = picks.map(function (a) { return a.getAttribute('data-src'); });
+  var WIDE = picks.map(function (a) { return a.hasAttribute('data-wide'); });
+  var RATIO = picks.map(function (a) { return a.getAttribute('data-ratio') || ''; });
   var ALT = picks.map(function (a) { return a.querySelector('img').getAttribute('alt'); });
   var mode = 'night';
   try { var m0 = localStorage.getItem('wp-mode'); if (m0 === 'day' || m0 === 'night') mode = m0; } catch (e) {}
   var view = d.getElementById('view'), vthumb = d.getElementById('vthumb'), vfull = d.getElementById('vfull'), save = d.getElementById('save');
-  var vn = d.getElementById('vn'), vt = d.getElementById('vt'), stage = d.getElementById('stage'), vmode = view.querySelector('.mode');
+  var vn = d.getElementById('vn'), vt = d.getElementById('vt'), stage = d.getElementById('stage'), vmode = view.querySelector('.mode'), frame = view.querySelector('.frame');
   var cur = -1, opener = null, ours = false, pushed = false;
   var MEDIA = 'https://carlo72400-pixel.github.io/0tp-media-4/wallpapers/';
   function full(k, m) { return MEDIA + m + '/' + k + '.jpg'; }
+  function fullFor(i, m) { return LOCAL[i] || full(KEYS[i], m); }
   function thumb(k, m) { return 't/' + m + '/' + k + '.webp'; }
   function title(i) { return NAMES[i].charAt(0) + NAMES[i].slice(1).toLowerCase(); }
   function mo(i) { return ONE[i] ? 'night' : mode; }
@@ -273,15 +308,16 @@ html.ig .igb{display:block}
   }
   function show(i, same) {
     cur = (i + KEYS.length) % KEYS.length;
-    var k = KEYS[cur], m = mo(cur);
+    var k = KEYS[cur], m = mo(cur), src = fullFor(cur, m);
     vn.textContent = NAMES[cur]; vt.textContent = TYPES[cur]; vn.classList.toggle('long', NAMES[cur].length > 10);
     vmode.style.visibility = ONE[cur] ? 'hidden' : '';
+    if (frame) { frame.classList.toggle('wide', WIDE[cur]); frame.classList.toggle('r9x16', RATIO[cur] === '9x16'); }
     vthumb.src = thumb(k, m);
     vfull.classList.remove('on'); vfull.removeAttribute('src');
     vfull.alt = ONE[cur] ? ALT[cur] : title(cur) + ' lock screen, ' + m;
     vfull.onload = function () { vfull.classList.add('on'); };
-    vfull.src = full(k, m);
-    save.href = full(k, m);
+    vfull.src = src;
+    save.href = src;
     save.setAttribute('download', 'VAMPPSYCH-' + (DL[cur] || ((k === 'crew' ? 'Crew' : title(cur)) + '-' + m)) + '.jpg');
     var h = tag(cur);
     if (ours && location.hash !== h) { try { history.replaceState({ wp: 1 }, '', h); } catch (e) {} }

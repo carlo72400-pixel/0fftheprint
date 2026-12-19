@@ -34,17 +34,18 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-KIT = (
-    "/Users/vmp/Google Drive/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12"
-    if os.path.isdir("/Users/vmp/Google Drive/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12")
-    else "/Users/vmp/Google Drive/My Drive/03_PROJECTS/0ff-the-print/the-street/_build/site-build-2026-11-12"
-)
+KIT_CANDIDATES = [
+    "/Users/vmp/Google Drive/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12",
+    "/Users/vmp/Library/CloudStorage/GoogleDrive-carlo72400@gmail.com/My Drive/3_MY_WORLD/0FF THE PRINT/0ff-the-print/the-street/_build/site-build-2026-11-12",
+    "/Users/vmp/Google Drive/My Drive/03_PROJECTS/0ff-the-print/the-street/_build/site-build-2026-11-12",
+]
+KIT = next((p for p in KIT_CANDIDATES if os.path.isdir(p)), KIT_CANDIDATES[0])
 PY = "/usr/bin/python3"          # the Mac's own Python: it has Pillow, which the kit needs
 
 # what the street is built from, inside the repo
 INPUTS = ["content/desk.json", "content/frames.json", "content/music.json", "content/rotation.json", "content/roster.json",
           "content/video.json", "events/events.json", "stamp.py", "supabase-config.js", "assets/js/desk.js",
-          "reliquary/index.html", "content/drops.json", "street/coven-teaser.json", "street_rebuild.py"]
+          "reliquary/index.html", "content/drops.json", "street/coven-teaser.json", "wallpapers/dec18/manifest.json", "street_rebuild.py"]
 GLOBS = ["word/*/index.html", "events/*/data.json"]
 
 OFF = re.compile(r"fill[- ]a[- ]bag|thrift|warehouse", re.I)
@@ -270,8 +271,13 @@ def _render_latest_house(items):
 
 
 def _snapshot_preserved_street_files(site_root, kit):
-    """Hold coven-teaser.json and s/coven-peek-{1,2,3}.webp in memory so build_street.py's cleanup cannot erase them."""
-    rels = ["coven-teaser.json", "s/coven-peek-1.webp", "s/coven-peek-2.webp", "s/coven-peek-3.webp"]
+    """Hold coven-teaser.json, coven peeks, and Love Bites C1 wallpaper pack in memory so build_street.py cleanup cannot erase them."""
+    rels = ["coven-teaser.json", "s/coven-peek-1.webp", "s/coven-peek-2.webp", "s/coven-peek-3.webp", "img/c-C1.webp"]
+    c1_dir = os.path.join(site_root, "street", "v", "C1")
+    if os.path.isdir(c1_dir):
+        for fn in sorted(os.listdir(c1_dir)):
+            if fn.endswith(".webp"):
+                rels.append(f"v/C1/{fn}")
     snap = {}
     for rel in rels:
         for base in (os.path.join(site_root, "street"), os.path.join(kit, "street")):
@@ -280,6 +286,56 @@ def _snapshot_preserved_street_files(site_root, kit):
                 snap[rel] = open(p, "rb").read()
                 break
     return snap
+
+
+def _inject_love_bites_c1(doc, site_root):
+    """Inject slot C1 (Dec 18 Darkroom Wallpaper Pack) into Love Bites shelf C and ITEMS before script extraction."""
+    mp = os.path.join(site_root, "wallpapers", "dec18", "manifest.json")
+    if not os.path.exists(mp):
+        return doc
+    m = json.load(open(mp, encoding="utf-8"))
+    items = m.get("items") or []
+    if not items:
+        return doc
+    c1_h8 = m.get("c1_img_hash") or "dec18"
+    slot_html = (
+        '<button class="slot" type="button" data-code="C1" '
+        f'aria-label="C1. Dec 18 Darkroom. Wallpaper pack, {len(items)} screens for phone and 4K desktop. New.">'
+        '<span class="stand"><span class="pkg pk-blister"><span class="hole"></span>'
+        f'<span class="phone"><img data-src="street/img/c-C1.webp?v={E(c1_h8)}" alt="" width="360" height="480" loading="lazy"></span>'
+        '<span class="gloss"></span></span><span class="coil" aria-hidden="true"></span></span>'
+        '<span class="lab"><b>C1</b><i>WALLPAPER</i><em class="new">NEW</em></span></button>'
+    )
+    anchor_slot = '<div class="shelf s3 lb-ctr" role="group" aria-label="Shelf C"><button class="slot" type="button" data-code="C2"'
+    if anchor_slot in doc and 'c-C1.webp' not in doc:
+        doc = doc.replace(
+            anchor_slot,
+            '<div class="shelf s3 lb-ctr" role="group" aria-label="Shelf C">' + slot_html + '<button class="slot" type="button" data-code="C2"',
+            1,
+        )
+    c1_obj = {
+        "t": "DEC 18 DARKROOM",
+        "k": "page",
+        "pk": "blister",
+        "w": "WALLPAPER",
+        "what": f"WALLPAPER \u00b7 {len(items)} SCREENS",
+        "verb": "Pop it out",
+        "cnt": len(items),
+        "img": "c-C1",
+        "view": "swipe",
+        "hint": "wallpaper",
+        "pages": [it["v_url"] for it in items],
+        "caps": [it["cap"] for it in items],
+        "go": "wallpapers/#dec18",
+        "goT": "Save in 4K",
+        "goL": "Save the Dec 18 Darkroom pack, phone and 4K desktop",
+        "rc": [-1] * len(items),
+    }
+    anchor_item = '"C2": {"t": "LOCK SCREENS"'
+    if anchor_item in doc and '"DEC 18 DARKROOM"' not in doc:
+        c1_json = '"C1": ' + json.dumps(c1_obj, ensure_ascii=False) + ', '
+        doc = doc.replace(anchor_item, c1_json + anchor_item, 1)
+    return doc
 
 
 def _restore_preserved_street_files(site_root, snap):
@@ -519,6 +575,9 @@ def apply_sprint_upgrades(site_root):
         anchor = '<div class="ft-mem" role="group"'
         assert doc.count(anchor) == 1, "sprint_upgrade: coven .ft-mem anchor not found"
         doc = doc.replace(anchor, teaser_html + anchor, 1)
+
+    # 2b. Inject Love Bites C1 (Dec 18 Darkroom Wallpaper Pack) into Shelf C + ITEMS
+    doc = _inject_love_bites_c1(doc, site_root)
 
     # 3. Patch desk.js click/flyer handlers cleanly inside the built script before extraction
     old_hl_click = (
