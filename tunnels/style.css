@@ -62,7 +62,7 @@ body:not([data-scene=cover]) #prev{display:block;padding-left:0}
 #status:empty{display:none}
 @media(max-aspect-ratio: 9/10){
 body{font-size:11px}#place{display:none}#home{font-size:21px}
-#object{left:50%;top:32%;width:min(116vw,66vh);height:min(116vw,66vh)}
+#object{left:50%;top:32%;width:min(116vw,62vh);height:min(116vw,62vh)}
 #intro{left:0;right:0;top:57%;transform:none;text-align:center}
 #shade{background:linear-gradient(#08010180,transparent 25%,#16030270 45%,#0c0505ed 65%,#080606)}
 h1{font-size:min(15.8vw,8.9vh);transform:none;margin:.2em auto .18em}
@@ -82,7 +82,7 @@ body:not([data-scene=cover]) #note{display:none}
 .print{width:min(75vw,115vh)}#photo{height:40vh}#caption{height:12vh}#caption i{font-size:17px}
 [data-scene=play] #stage{inset:44px 0 68px}.top{height:44px}#deck{height:68px}#band{height:20px}#wave{height:17px}
 }
-#case{background:url(media/front.webp?v=pit2) center / 60% auto no-repeat}
+#case{background:url(media/front.webp?v=jacket3) center / 60% auto no-repeat}
 #intro{left:56%}#home span{display:none}
 [data-scene=paper] #skip{display:none}
 #object{transition-property:width,height,left,opacity}
@@ -216,6 +216,7 @@ body:not([data-scene=cover]) #note{display:none}
 #status{bottom:21%}
 }
 @media(max-aspect-ratio:9/10) and (max-height:700px){
+[data-scene=cover] #object{width:min(116vw,57vh);height:min(116vw,57vh)}
 #intro{top:54%}.scribble{margin:1.5vh auto 1.7vh}
 #extras{margin:0}
 }
@@ -245,7 +246,7 @@ h1{font-size:min(10.9vw,17.6vh);transform:scaleX(.93);letter-spacing:-.035em}
 #photos button:first-child[aria-pressed=true]{box-shadow:0 2px 0 var(--y)}
 @media(max-aspect-ratio:9/10){
  h1{font-size:min(17vw,9vh);transform:none}
- .scribble{font-size:min(6.65vw,3.7vh);margin-top:1.6vh}
+ .scribble{font-size:min(6.65vw,3.7vh);margin-top:2.3vh}
  #photos button{padding:0 7px}
 }
 @media(max-height:530px){
