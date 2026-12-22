@@ -17,8 +17,8 @@ function gpu(el,vert,frag){
  return g
 }
 async function artwork(){
- const art={};
- await Promise.all(['front','back',...worlds.flatMap(s=>['inside'+s.key,'label'+s.key])].map(async key=>{const im=art[key]=new Image();im.src=media(key+'.webp')+(key==='inside05'?'?v=frontrow1':key==='front'?'?v=jacket3':key==='back'?'?v=pit2':'');await im.decode()}));return art
+ const art={},versions={front:'jacket3',back:'pit2',inside:'qori4',inside05:'frontrow1'};
+ await Promise.all(['front','back',...worlds.flatMap(s=>['inside'+s.key,'label'+s.key])].map(async key=>{const im=art[key]=new Image();im.src=media(key+'.webp')+(versions[key]?'?v='+versions[key]:'');await im.decode()}));return art
 }
 let flipCase=false, tiltX=0,tiltY=0, spinAt=-5000;
 async function buildCase(){
