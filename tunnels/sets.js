@@ -26,6 +26,12 @@ const sets=[
   makeSong('06_caticvnt_live360',3,16,'06_caticvnt_finale',null,'CATICVNT')]]
 ].map(([id,artist,accent,tint,songs],i)=>({id,artist,accent,tint,num:'0'+(i+1),key:i===2?'':'0'+(i+1),songs:songs.map((c,j)=>({...c,name:'Song '+String(j+1).padStart(2,'0')}))}));
 
+// The live opener is separate from the numbered songs, which keep their public IDs.
+const openers=[["jump", "Both Feet Up", -4, 10, [4, -5, 2]], ["wave", "Hands Up", -3, 10, [-5, 0, 0]], ["rise", "Above the Pit", 16, 11, [-14, 8, 0]], ["trio", "Mic Forward", -9, 13, [5, 0, -3]], ["riot", "Front Row", 9, 13, [7, 1, 0]], ["roar", "Final Scream", -9, 12, [7, 0, 0]]];
+for(const [i,set] of sets.entries()){
+ const [file,caption,yaw,pitch,move]=openers[i];
+ set.songs.unshift({file:file+'.mp4',name:'Opener',caption,yaw,pitch,move,opener:true})
+}
 const hiddenSet={id:'embers',num:'07',key:'07',artist:'Embers',accent:'#ffac68',tint:'#0d393b',songs:[
  {name:'Fire',file:'fire.mp4',flat:true,stamp:'10:43 PM',yaw:0,pitch:0},
  {name:'Setup',file:'soundcheck.mp4',stamp:'11:13 PM',yaw:0,pitch:13},

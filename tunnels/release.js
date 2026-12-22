@@ -9,7 +9,8 @@ const moves=[
  [[-5,0,-5],[-4,2,-5],[3,1,-3]],
  [[1,-2,-7]]
 ];
-const programme=sets.flatMap((set,n)=>set.songs.map((clip,i)=>({set,i,clip,move:moves[n][i]})));
+const cutSlots=[[0,2,3],[0,2,3],[0,2,3],[0,1],[0,2,3],[0]];
+const programme=sets.flatMap((set,n)=>cutSlots[n].map(i=>({set,i,clip:set.songs[i],move:i===0?set.songs[i].move:moves[n][i-1]})));
 function bindDeck(){
  for(const set of worlds)for(const c of set.songs){c.el=projection.el;c.gain=projection.gain}
  projection.el.loop=!run
@@ -90,7 +91,7 @@ async function jump(direction){
  if(tick!==serial||!run)return;
  gainAt(projection.gain.gain,0,.008);
  [projection,spare]=[spare,projection];bindDeck();
- run.i=i;setGroup(set,slot);setAudio(clip);peaks=[];
+ run.i=i;setGroup(set,slot);if(!clip.audio)mode='live';setAudio(clip);peaks=[];
  lastIndex=-1;lastV=null;lastT=-1;
  $('now').textContent=set.artist.toUpperCase()+'  /  '+clip.name.toUpperCase();
  if(directed)[yaw,pitch,fov]=target();
@@ -113,7 +114,8 @@ function shareURL(){
  const track=rotations[c.file];
  // Seek within the currently displayed frame, including masters with leading audio.
  const time=track&&lastV===v&&lastIndex>=0?track.start+(lastIndex+.15)/track.fps:v.currentTime;
- const hash=new URLSearchParams({view:world.id,song:String(selected+1),t:time.toFixed(4),yaw:(((yaw+180)%360+360)%360-180).toFixed(3),pitch:pitch.toFixed(3),fov:fov.toFixed(3),audio:mode});
+ const hash=new URLSearchParams({view:world.id,song:String(selected+(world===hiddenSet?1:0)),t:time.toFixed(4),yaw:(((yaw+180)%360+360)%360-180).toFixed(3),pitch:pitch.toFixed(3),fov:fov.toFixed(3),audio:mode});
+ if(c.opener){hash.delete('song');hash.set('moment','opener')}
  if(mode==='studio'&&!c.title)hash.set('preview',studio.currentTime.toFixed(3));
  return origin+'#'+hash
 }
@@ -132,7 +134,8 @@ function sharedLink(p){
   const a=p.get(k),n=Number(a);
   return a&&Number.isFinite(n)?clamp(n,min,max):fallback
  }
- const i=Math.trunc(value('song',1,set.songs.length,1))-1;
+ const i=set===hiddenSet?Math.trunc(value('song',1,set.songs.length,1))-1:
+  p.get('moment')==='opener'?0:Math.trunc(value('song',1,set.songs.length-1,1));
  return {set,i,time:value('t',0,6,0),yaw:value('yaw',-180,180,set.songs[i].yaw),pitch:value('pitch',-82,82,set.songs[i].pitch),fov:value('fov',38,108,82),preview:value('preview',0,15,0),audio:p.get('audio')}
 }
 function land(){

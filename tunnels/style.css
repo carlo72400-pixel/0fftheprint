@@ -82,7 +82,7 @@ body:not([data-scene=cover]) #note{display:none}
 .print{width:min(75vw,115vh)}#photo{height:40vh}#caption{height:12vh}#caption i{font-size:17px}
 [data-scene=play] #stage{inset:44px 0 68px}.top{height:44px}#deck{height:68px}#band{height:20px}#wave{height:17px}
 }
-#case{background:url(media/front.webp) center / 60% auto no-repeat}
+#case{background:url(media/front.webp?v=pit2) center / 60% auto no-repeat}
 #intro{left:56%}#home span{display:none}
 [data-scene=paper] #skip{display:none}
 #object{transition-property:width,height,left,opacity}
@@ -239,3 +239,17 @@ body:not([data-scene=cover]) #note{display:none}
  .running #wave{display:none}
  .running #title{max-width:27vw}
 }
+
+h1{font-size:min(10.9vw,17.6vh);transform:scaleX(.93);letter-spacing:-.035em}
+.scribble{font-size:min(2.98vw,5.5vh);margin-top:3%}
+#photos button:first-child[aria-pressed=true]{box-shadow:0 2px 0 var(--y)}
+@media(max-aspect-ratio:9/10){
+ h1{font-size:min(17vw,9vh);transform:none}
+ .scribble{font-size:min(6.65vw,3.7vh);margin-top:1.6vh}
+ #photos button{padding:0 7px}
+}
+@media(max-height:530px){
+ h1{font-size:min(10.4vw,15.3vh)}
+ .scribble{margin:2.1vh 0 3.1vh}
+}
+@media(max-width:360px){#photos button{padding:0 5px}}

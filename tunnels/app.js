@@ -50,14 +50,14 @@ function mix(){
    if(studio.paused)start(studio)
  }else studio.pause();
  gainAt(studioGain.gain,active&&mode==='studio'?.56:0,.008);
- $('modes').hidden=world===hiddenSet;
+ $('modes').hidden=!track.audio;
  $('director').hidden=!!track.flat;
  $('gyro').style.display=track.flat?'none':'';
  body.classList.toggle('audible',!muted);body.classList.toggle('studio',mode==='studio');
  $('sound').textContent=muted?'SOUND OFF':'SOUND ON';$('audio').textContent=muted?'UNMUTE':'MUTE';
  $('pause').textContent=frozen?'PLAY':'FREEZE';
  for(let key of ['live','studio'])$(key).setAttribute('aria-pressed',String(key===mode));
- $('title').textContent=mode==='live'?(track.stamp||track.title||'TUNNEL AUDIO'):
+ $('title').textContent=mode==='live'?(track.caption||track.stamp||track.title||'TUNNEL AUDIO'):
    (track.title||'PREVIEW / '+track.preview);
  $('studio').title=track.title||'Artist preview, separate from the live recording';
 }
@@ -144,10 +144,10 @@ function soundbar(){
 }
 function target(){
  const c=clips[selected];
- const u=run&&directed&&!opening?Math.min(1,c.el.currentTime/6):0;
+ const u=(run||c.opener)&&directed&&!opening?Math.min(1,c.el.currentTime/6):0;
  const drift=reduce?0:u*u*(3-2*u);
- const [dx,dy,dz]=run?run.list[run.i].move:[0,0,0];
- return [c.yaw+dx*drift,c.pitch+(innerWidth<innerHeight?5:0)+dy*drift,(innerWidth>innerHeight?69:92)+dz*drift]
+ const [dx,dy,dz]=c.move||(run?run.list[run.i].move:[0,0,0]);
+ return [c.yaw+dx*drift,c.pitch+(innerWidth<innerHeight?5:0)+dy*drift,(innerWidth>innerHeight?69:c.opener?102:92)+dz*drift]
 }
 function camera(auto){directed=auto;$('director').textContent=auto?'STEADY':'RECENTER';$('director').setAttribute('aria-pressed',String(auto))}
 function render(now){
@@ -203,8 +203,8 @@ function choose(i){
  }c.el.pause();if(c.el.currentTime!==0)c.el.currentTime=0;
  $('watch').textContent=c.flat?'PLAY FILM ↗':'PLAY 360° ↗';
  $('photo').setAttribute('aria-label',c.flat?'Watch the bonfire':'Enter this 360 degree photograph');
- $('trackCredit').textContent=c.stamp?(c.stamp+(c.flat?'   /   LUNA':'   /   360°')):c.title==='bad bitches Pt. 2'?'bad bitches Pt. 2 • Vampvxy ft. Mawrprexy & xspector':c.title||'';
- $('caption').firstChild.textContent=c.name;$('now').textContent=world.artist.toUpperCase()+'  /  '+c.name.toUpperCase();
+ $('trackCredit').textContent=c.opener?c.caption+'   /   LIVE 360°':c.stamp?(c.stamp+(c.flat?'   /   LUNA':'   /   360°')):c.title==='bad bitches Pt. 2'?'bad bitches Pt. 2 • Vampvxy ft. Mawrprexy & xspector':c.title||'';
+ $('caption').firstChild.textContent=c.opener?'Opener':c.name;$('now').textContent=world.artist.toUpperCase()+'  /  '+c.name.toUpperCase();
  [...$('photos').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
  if(scene==='paper'){layout();stage.style.visibility='hidden';draw(c.el)}
 }
@@ -248,9 +248,9 @@ function markWorld(){
  document.querySelector('.printTop strong').textContent=world.artist.toUpperCase();
  document.querySelector('.printTop span').textContent=world.num+' / ATX';
  $('prev').textContent=scene==='open'?'← COVER':'← ARTISTS';
- $('skip').textContent=scene==='cover'?'PLAY '+world.artist.toUpperCase()+' ↗':(clips.length===1?'1 SONG':clips.length+' SONGS');
+ $('skip').textContent=scene==='cover'?'PLAY '+world.artist.toUpperCase()+' ↗':(clips.length===2?'1 SONG':(clips.length-1)+' SONGS');
  $('skip').hidden=scene!=='cover';
- $('note').textContent=scene==='open'?(clips.length===1?'1 SONG':clips.length+' SONGS')+'   /   '+world.artist.toUpperCase():'360° VIDEO   /   FLASHING LIGHTS';
+ $('note').textContent=scene==='open'?(clips.length===2?'1 SONG':(clips.length-1)+' SONGS')+'   /   '+world.artist.toUpperCase():'360° VIDEO   /   FLASHING LIGHTS';
  if(world===hiddenSet&&scene==='open'){$('prev').textContent='← ARTISTS';$('note').textContent='04 CHAPTERS   /   LOCATION SOUND'}
  for(const btn of $('artists').children)btn.setAttribute('aria-pressed',String(btn.dataset.id===world.id));
 }
@@ -283,7 +283,11 @@ $('enter').onclick=enter;$('home').onclick=cover;$('touchcase').onclick=()=>scen
 $('flip').onclick=()=>{flipCase=!flipCase;contact('key');markWorld()};
 $('book').onclick=$('exit').onclick=booklet;
 $('prev').onclick=()=>scene==='open'?(world===hiddenSet?switchWorld(sets[0]):cover()):enter();
-for(let id of ['disc','spin','skip','watch','photo'])$(id).onclick=watch;
+for(let id of ['watch','photo'])$(id).onclick=watch;
+for(let id of ['disc','spin','skip'])$(id).onclick=()=>{
+ if(opening)return;
+ setup();selected=0;mode='live';setAudio(clips[0]);peaks=[];watch()
+};
 $('audio').onclick=$('sound').onclick=()=>{if(!started)setup();else{audioCtx.resume();fromLink=false;muted=!muted}mix()};
 for(let id of ['live','studio'])$(id).onclick=()=>{mode=id;peaks=[];contact('key');mix()};
 $('pause').onclick=()=>{if(opening)return;audioCtx.resume();if(fromLink&&frozen){fromLink=false;muted=false}frozen=!frozen;contact('key');mix()};
