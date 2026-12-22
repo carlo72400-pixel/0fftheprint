@@ -15,10 +15,11 @@ function video(src){
  }
  if(src)v.src=media(src);return v
 }
-const room=video(clips[0].file),studio=new Audio();
+const room=video(''),studio=new Audio();
+room.preload='none';room.src=media(clips[0].file);
 if(clips[0].audio)studio.src=media(clips[0].audio);studio.loop=true;studio.preload='metadata';
 const start=el=>el.play().catch(e=>{if(e.name!=='AbortError')notice('Tap to resume playback')});
-if(!reduce&&!worlds.some(s=>s.id===params.get('view')))room.play().catch(()=>{});
+function startAmbience(){if(!started&&!reduce&&!document.hidden)room.play().catch(()=>{})}
 function notice(text){$('status').textContent=text;clearTimeout(notice.timer);notice.timer=setTimeout(()=>$('status').textContent='',3000)}
 function gainAt(a,val,time=.035){a.cancelScheduledValues(audioCtx.currentTime);a.setTargetAtTime(val,audioCtx.currentTime,time)}
 function setup(silent=false){
@@ -182,7 +183,7 @@ function layout(){
 }
 function setScene(s,reason){
  if(run)stopCut();
- if(scene==='play'&&reason!=='link'&&location.hash.startsWith('#view='))try{history.replaceState(null,'','#'+world.id)}catch{}
+ if(scene==='play'&&reason!=='link'&&location.hash.startsWith('#view='))syncArtistAddress()
  fromLink=false;
  scene=body.dataset.scene=s;opening=false;serial++;pointers.clear();tiltX=tiltY=0;flipCase=false;
  $('touchcase').setAttribute('aria-label',s==='open'?'Pull booklet':'Open the case');$('prev').textContent=s==='open'?'← COVER':'← CASE';
@@ -236,6 +237,7 @@ async function watch(link=null){
  if(tick!==serial)return;opening=false;mix();if(run)preloadCut();if(link){$('pause').focus();notice('Shared frame · Press PLAY to listen')}else view.focus({preventScroll:true})
 }
 function markWorld(){
+ previewCase();
  body.dataset.artist=world.id;
  $('artists').hidden=world===hiddenSet;
  $('book').innerHTML=world===hiddenSet?'FIELD NOTES <b>↗</b>':'PULL BOOKLET <b>↗</b>';
@@ -261,6 +263,9 @@ function rebuildSongs(){
    $('photos').append(btn)
  })
 }
+function syncArtistAddress(){
+ if(location.hash!=='#'+world.id)try{history.replaceState(null,'','#'+world.id)}catch{}
+}
 function switchWorld(next){
  if(next===world||scene!=='open')return;
  ++serial;opening=false;contact('disc');spinAt=performance.now();
@@ -269,7 +274,7 @@ function switchWorld(next){
  room.pause();room.presented=null;room.dataset.file=clips[0].file;room.src=media(clips[0].file);
  setAudio(clips[0]);
  rebuildSongs();markWorld();mix();
- try{history.replaceState(null,'','#'+world.id)}catch{}
+ syncArtistAddress()
 }
 for(const set of sets){
  const btn=document.createElement('button');
@@ -329,5 +334,9 @@ window.onkeydown=e=>{
  if(e.key.startsWith('Arrow')){free();yaw+=e.key==='ArrowRight'?6:e.key==='ArrowLeft'?-6:0;pitch=clamp(pitch+(e.key==='ArrowUp'?-6:e.key==='ArrowDown'?6:0),-82,82)}
 };
 document.onvisibilitychange=()=>{if(started)mix();else if(document.hidden)room.pause();else if(!reduce)start(room)};
-buildCase().then(drawCase=>{mesh=drawCase;$('case').style.backgroundImage='none'}).catch(err=>{console.error(err);notice('Could not load the case')});
+sheet.addEventListener('error',previewCase);
+buildCase().then(drawCase=>{
+ if(!drawCase)return;
+ mesh=now=>{drawCase(now);$('caseStill').hidden=true};
+}).catch(previewCase).finally(startAmbience);
 requestAnimationFrame(render);

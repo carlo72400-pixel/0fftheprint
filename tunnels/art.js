@@ -16,9 +16,39 @@ function gpu(el,vert,frag){
  g.fit=(w=el.clientWidth,h=el.clientHeight)=>{let d=Math.min(devicePixelRatio,2,1800/Math.max(1,w,h));w=Math.max(1,Math.round(w*d));h=Math.max(1,Math.round(h*d));if(el.width!==w||el.height!==h){el.width=w;el.height=h;g.viewport(0,0,w,h)}g.u('aspect',w/h)};
  return g
 }
-async function artwork(){
- const art={},versions={front:'jacket3',back:'pit2',inside:'qori4',inside05:'frontrow1'};
- await Promise.all(['front','back',...worlds.flatMap(s=>['inside'+s.key,'label'+s.key])].map(async key=>{const im=art[key]=new Image();im.src=media(key+'.webp')+(versions[key]?'?v='+versions[key]:'');await im.decode()}));return art
+const caseKeys=['front','back',...worlds.flatMap(set=>['inside'+set.key,'label'+set.key])];
+const caseVersions={front:'jacket3',back:'pit2',inside:'qori4',inside05:'frontrow1'};
+const caseURL=key=>media(key+'.webp')+(caseVersions[key]?'?v='+caseVersions[key]:'');
+const sheet=new Image();
+sheet.fetchPriority='high';
+sheet.src=media('case-sheet.webp');
+function previewCase(){
+ const box=$('caseStill');
+ if(box.hidden)return;
+ const open=scene==='open';
+ box.classList.toggle('spread',open);
+ function face(el,key){
+  const i=caseKeys.indexOf(key);
+  if(sheet.complete&&!sheet.naturalWidth){
+   el.style.background='center / cover url("'+caseURL(key)+'")';
+  }else el.style.backgroundPosition=(i%4)*100/3+'% '+Math.floor(i/4)*100/3+'%';
+ }
+ face(box.firstElementChild,open?'inside'+world.key:flipCase?'back':'front');
+ if(open)face(box.lastElementChild,'label'+world.key);
+}
+async function geometry(){
+ if(typeof DecompressionStream==='function'){
+  try{
+   const packed=await fetch(media('case-gzip.bin'),{priority:'high'});
+   if(packed.ok){
+    const raw=await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    if(raw.byteLength===parts.clearLid.reduce((a,b)=>a+b)*24)return raw
+   }
+  }catch{/* Older browsers can still read the uncompressed model. */}
+ }
+ const raw=await fetch(media('jewel.bin'));
+ if(!raw.ok)throw Error('Case geometry unavailable');
+ return raw.arrayBuffer()
 }
 let flipCase=false, tiltX=0,tiltY=0, spinAt=-5000;
 async function buildCase(){
@@ -46,23 +76,46 @@ async function buildCase(){
  'if(id>=7.){float l=abs(dot(N,eye));float scratch=fract(sin(dot(floor(u.xy*vec2(70.,2500.)),vec2(12.9898,78.233)))*43758.54);',
  'col=vec3(.78,.83,.88);alpha=(id==7.?.017:.22)+.19*shine+edge*.7+.1*step(.997,scratch);}',
  'if(id==0.)col+=.09*shine;gl_FragColor=vec4(col,alpha);}'].join('\n');
- const g=gpu(el,v,f),art=await artwork();
- if(!g){el.style.background='url('+art.front.src+') center / 66% auto no-repeat';return ()=>{el.style.backgroundImage='url('+art[scene==='open'?'inside'+world.key:flipCase?'back':'front'].src+')'}}
- const buf=await (await fetch(media('jewel.bin'))).arrayBuffer();
+ const g=gpu(el,v,f);
+ if(!g)return null;
+ const [buf]=await Promise.all([geometry(),sheet.decode()]);
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,buf,g.STATIC_DRAW);g.attr('pos',3,24,0);g.attr('nor',3,24,12);
- const textures={};
+ // The small sheet makes every side of every disc usable on the first draw.
+ // Upgrade only the visible faces, without holding up animation or other discs.
+ const textures=new Map(),requested=new Set();
+ const tile=document.createElement('canvas');tile.width=tile.height=sheet.width/4;
+ const ctx=tile.getContext('2d');
+ let revision=0;
  function texture(key){
-   if(key==='inside'||key==='label')key+=world.key;
-   if(!art[key])key='front';
-   return textures[key]||(textures[key]=g.tex(art[key]))
+  if(key==='inside'||key==='label')key+=world.key;
+  let i=caseKeys.indexOf(key);
+  if(i<0){key='front';i=0}
+  if(!textures.has(key)){
+   const n=tile.width;
+   ctx.drawImage(sheet,(i%4)*n,Math.floor(i/4)*n,n,n,0,0,n,n);
+   textures.set(key,g.tex(tile))
+  }
+  return textures.get(key)
+ }
+ function sharpen(key){
+  if(requested.has(key))return;
+  requested.add(key);
+  const image=new Image();image.fetchPriority='low';image.src=caseURL(key);
+  image.decode().then(()=>{
+   const old=textures.get(key);
+   textures.set(key,g.tex(image));if(old)g.deleteTexture(old);
+   revision++
+  }).catch(()=>{/* Keep this face's preview if the large file is unavailable. */})
  }
  g.enable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA);
  let t=0,m=0,x=0,y=0,prev=0,last='';
  return now=>{const dt=Math.min(300,now-prev);prev=now;
+ if(scene==='open'){sharpen('inside'+world.key);sharpen('label'+world.key)}
+ else sharpen(flipCase?'back':'front');
  const approach=(a,b,ms)=>a+Math.sign(b-a)*Math.min(Math.abs(a-b),dt/ms);
  t=approach(t,+flipCase,reduce?1:640);m=approach(m,scene==='open'&&t===0?1:0,reduce?1:830);
  const ease=k=>.5-.5*Math.cos(Math.PI*k);
- x+=(tiltX-x)*.12;y+=(tiltY-y)*.12;const sig=[world.key,x.toFixed(3),y.toFixed(3),m,t,el.clientWidth,el.clientHeight,now-spinAt<950?now:0].join('/');
+ x+=(tiltX-x)*.12;y+=(tiltY-y)*.12;const sig=[revision,world.key,x.toFixed(3),y.toFixed(3),m,t,el.clientWidth,el.clientHeight,now-spinAt<950?now:0].join('/');
  if(sig===last)return;last=sig;g.fit();g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
  g.u('tilt',x,y);g.u('turn',ease(t));g.u('move',ease(m));g.u('spin',reduce?0:Math.max(0,1-(now-spinAt)/880)**2*12.566);
  for(const [id,tag] of ['tray','front','inside','back','label','silver','ridge','clearLid','edge','clear'].entries()){

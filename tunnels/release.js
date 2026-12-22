@@ -35,11 +35,12 @@ function mediaReady(el){
   el.addEventListener('error',fail);check()
  })
 }
-function setGroup(set,i){
+function setGroup(set,i,syncAddress=false){
  const changed=world!==set;
  world=set;clips=set.songs;selected=i;
  if(changed)rebuildSongs();
  markWorld();
+ if(syncAddress)syncArtistAddress();
 }
 function updateSequence(){
  $('sequence').hidden=!run;
@@ -67,7 +68,7 @@ function stopCut(){
 }
 function beginCut(){
  if(opening||run)return;
- $('finish').hidden=true;setup();setScene('cover');setGroup(sets[0],0);
+ $('finish').hidden=true;setup();setScene('cover');setGroup(sets[0],0,true);
  mode='live';frozen=false;camera(true);setAudio(clips[0]);peaks=[];
  run={i:0,list:programme};projection.el.loop=false;updateSequence();watch()
 }
@@ -91,7 +92,7 @@ async function jump(direction){
  if(tick!==serial||!run)return;
  gainAt(projection.gain.gain,0,.008);
  [projection,spare]=[spare,projection];bindDeck();
- run.i=i;setGroup(set,slot);if(!clip.audio)mode='live';setAudio(clip);peaks=[];
+ run.i=i;setGroup(set,slot,true);if(!clip.audio)mode='live';setAudio(clip);peaks=[];
  lastIndex=-1;lastV=null;lastT=-1;
  $('now').textContent=set.artist.toUpperCase()+'  /  '+clip.name.toUpperCase();
  if(directed)[yaw,pitch,fov]=target();
@@ -149,9 +150,24 @@ function land(){
  if(room.dataset.file!==clips[0].file){room.src=media(clips[0].file);room.dataset.file=clips[0].file}
  watch(link)
 }
-function route(){
+function route(event){
  if(['#portal','#magazine','#tape','#sets','#dispatch','#roll'].includes(location.hash)){
   location.replace('story.html'+location.hash);return
+ }
+ // Initial artist selection is handled by sets.js. Handle same-tab links here.
+ const id=location.hash.slice(1);
+ const next=id?worlds.find(s=>s.id===(legacy[id]||id)):sets[0];
+ if(event&&next){
+  $('finish').hidden=true;
+  if($('copyBox').open)$('copyBox').close();
+  if(!started){
+   setGroup(next,0);
+   room.pause();room.presented=null;room.dataset.file=clips[0].file;room.src=media(clips[0].file);
+   startAmbience()
+  }else{
+   setScene('open','link');switchWorld(next);markWorld()
+  }
+  return
  }
  land()
 }
