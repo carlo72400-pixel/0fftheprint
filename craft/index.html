@@ -6,6 +6,7 @@
 <title>Beyond the Prompt | Gianni Ortiz / 0FF THE PRINT</title>
 <meta name="description" content="A visual dossier by Gianni Ortiz: why technical craft, real human hands, and earned taste decide the future of film after AI.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://0fftheprint.com/craft/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Beyond the Prompt | Gianni Ortiz">
@@ -66,6 +67,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body {
+  container-type: inline-size;
   margin: 0;
   font-family: var(--sans);
   font-size: 15.5px;
@@ -203,10 +205,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 
 /* Marquee ticker */
 .ticker-wrap {
-  width: 100vw;
+  width: 100cqi;
   position: relative;
   left: 50%;
-  margin-left: -50vw;
+  margin-left: -50cqi;
   background: var(--ink);
   color: var(--paper);
   border-top: 2px solid var(--ink);
@@ -493,6 +495,18 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .fact-card h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin: 0 0 4px; }
 .fact-card p { margin: 0; font-size: 14px; line-height: 1.42; color: var(--ink); }
 
+/* Field notes use the same rules and type as the original plates. */
+.field-notes { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.field-notes h3 { font: 700 clamp(1.55rem, 3vw, 2.2rem)/1.05 var(--serif); margin: 0 0 9px; }
+.field-notes p { max-width: 66ch; margin: 0 0 .75em; }
+.field-notes p:last-child { margin-bottom: 0; }
+.field-notes .receipt-frame { display: block; width: 100%; max-width: 330px; }
+.receipt-plate { max-width: 330px; }
+.receipt-links { display: grid; gap: 8px; margin-top: 16px; }
+@media print {
+  .field-notes h3 { break-after: avoid; }
+}
+
 /* Timeline of panic */
 .panic-card {
   border: 1.5px solid var(--rule);
@@ -764,14 +778,14 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
   </nav>
 
   <header class="masthead">
-    <p class="masthead-kicker">Gianni Ortiz · VAMPPSYCH · December 2026</p>
+    <p class="masthead-kicker">Gianni Ortiz · VAMPPSYCH · December 23, 2026 · v2</p>
     <h1>Beyond the Prompt</h1>
     <p class="masthead-deck">Why technical craft, real human hands, and earned taste decide the future of film after AI.</p>
   </header>
 
   <div class="byline-bar">
     <span><strong>B.S. Digital Cinematography</strong> · Full Sail (2027)</span>
-    <span>16 Verified Sources · Public-Domain Archive + Real Shoots</span>
+    <span>Field Notes · Archival Plates + Real Shoots</span>
     <span><strong>0% AI-Generated Art</strong></span>
   </div>
   <div class="film-divider" aria-hidden="true"></div>
@@ -829,8 +843,8 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
   <!-- TICKER 1 -->
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker-track">
-      <span>2025: <em>"SLOP"</em> &nbsp;&bull;&nbsp; 2026: <em>"AGENCY"</em> &nbsp;&bull;&nbsp; GEN Z EXCITEMENT: <em>36% &rarr; 22%</em> &nbsp;&bull;&nbsp; <em>66%</em> PAY MORE FOR HUMAN WORK &nbsp;&bull;&nbsp; <em>204,000+</em> JOBS SHIFTING &nbsp;&bull;&nbsp; IF THERE IS AI SLOP, THERE MUST BE <em>AI PEAK</em> &nbsp;&bull;&nbsp;</span>
-      <span>2025: <em>"SLOP"</em> &nbsp;&bull;&nbsp; 2026: <em>"AGENCY"</em> &nbsp;&bull;&nbsp; GEN Z EXCITEMENT: <em>36% &rarr; 22%</em> &nbsp;&bull;&nbsp; <em>66%</em> PAY MORE FOR HUMAN WORK &nbsp;&bull;&nbsp; <em>204,000+</em> JOBS SHIFTING &nbsp;&bull;&nbsp; IF THERE IS AI SLOP, THERE MUST BE <em>AI PEAK</em> &nbsp;&bull;&nbsp;</span>
+      <span>BENTLEY-GALLUP · AGES 18 TO 29: <em>66%</em> DISLIKE AI ADS · <em>73%</em> REJECT AI PEOPLE OR VOICES &nbsp;&bull;&nbsp; RIVAL · GEN Z: <em>72%</em> TOOK ACTION · <em>50%</em> UNFOLLOWED · <em>43%</em> STOPPED BUYING &nbsp;&bull;&nbsp; TIKTOK CALLS IT <em>"POLYESTER"</em> &nbsp;&bull;&nbsp;</span>
+      <span>BENTLEY-GALLUP · AGES 18 TO 29: <em>66%</em> DISLIKE AI ADS · <em>73%</em> REJECT AI PEOPLE OR VOICES &nbsp;&bull;&nbsp; RIVAL · GEN Z: <em>72%</em> TOOK ACTION · <em>50%</em> UNFOLLOWED · <em>43%</em> STOPPED BUYING &nbsp;&bull;&nbsp; TIKTOK CALLS IT <em>"POLYESTER"</em> &nbsp;&bull;&nbsp;</span>
     </div>
   </div>
 
@@ -876,8 +890,8 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
           <figcaption><span class="fig-id">ARCHIVE</span><span>Every shortcut leaves fingerprints (CC BY).</span></figcaption>
         </figure>
         <div class="fact-card is-red">
-          <h4>The Ad Gap (IAB)</h4>
-          <p>Younger viewers react far worse to AI-generated ads than corporate execs assume. Novelty wore off fast.</p>
+          <h4>The Ad Gap</h4>
+          <p>Bentley-Gallup asked adults ages 18 to 29. <strong>66%</strong> disliked brands using AI to make ads. <strong>73%</strong> said AI people or voices in ads were unacceptable. TikTok has a word for anything that feels AI-made, staged, or painfully try-hard: <em>polyester</em>.</p>
         </div>
       </div>
 
@@ -889,6 +903,7 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
           </div>
           <div class="tab-group" role="tablist" aria-label="Sentiment chart view">
             <button type="button" class="tab-btn" role="tab" aria-selected="true" data-slop-tab="genz">Gen Z</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-slop-tab="ads">Ad Backlash</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-slop-tab="global">Global Trust</button>
           </div>
         </div>
@@ -896,6 +911,18 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
         <p class="chart-foot" id="slopChartFoot"></p>
       </div>
     </div>
+
+    <article class="field-notes two-col">
+      <div>
+        <p class="sec-num">At the box office</p>
+        <h3>Thirty seconds won't carry a feature.</h3>
+        <p><em>Gods Don't Give Gifts</em>, from Gossip Goblin and Fable, was billed as the first fully AI-generated feature released in US theaters. It opened on one screen in LA. IndieWire panned it for how little one shot carried into the next.</p>
+      </div>
+      <div>
+        <p>China's <em>Sanxingdui: Future Past</em> opened on 10,000 screens and took in under $250,000. A prompt can give you a 30-second clip. Who crosses the room? Who stays put? How long do you hold before the cut? That's where tension lives.</p>
+        <p>On <em>Second Thought</em>, director Zack London credited a co-writer, voice actors, musicians and a foley artist. Take away the people with something to say and all I see is fully-automated eye-candy slop.</p>
+      </div>
+    </article>
   </section>
 
   <!-- BAND II: LUXURY PROOF -->
@@ -935,6 +962,21 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
           <p class="lux-p">Prada hired John Pomeroy for hand-inked cel animation. Loewe painted <strong>2,000+ watercolors</strong>. Hermes, Diptyque, Barbour, and Byredo went back to stop-motion clay and real wood. <strong>Human time is the new flex.</strong></p>
         </div>
       </div>
+    </div>
+
+    <div class="field-notes two-col">
+      <article>
+        <p class="sec-num">The commercial proof</p>
+        <h3>Who made the ad?</h3>
+        <p>Aerie put &ldquo;Real people made this&rdquo; across its campaign. Its Q4 2025 sales rose 23% year over year. That's a sales figure. It can't tell you what one tagline sold.</p>
+        <p>Dove promised to print the first 50 Reddit reviews of its hair mask, good or bad. Those reviews became the ads and won at Cannes. Heineken gave friends a beer at a nearby bar for forwarding a long voice note. The payoff was getting the two people in the same room.</p>
+      </article>
+      <article>
+        <p class="sec-num">Human-washing to BTS 2.0</p>
+        <h3>Give the crew a second episode.</h3>
+        <p>Six months of human-washing taught everybody the shot: show the hands. Apple showed its animators at work. Spotify put the Wrapped team out front. You could see who built the thing before anyone called it vibe-coded.</p>
+        <p>By 2027, a behind-the-scenes clip is the minimum. BTS 2.0 gives the crew and characters a story that keeps going through the rollout. Starface paid for a place in @ilikehaskell's world. Give me those 11 seconds over six months of agency work. The best ads are the ones you send your friends every day.</p>
+      </article>
     </div>
   </section>
 
@@ -992,6 +1034,21 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
         <div class="swap-facts" id="deptFacts" aria-live="polite"></div>
       </div>
     </div>
+
+    <div class="field-notes two-col">
+      <article>
+        <p class="sec-num">The 2027 paycheck</p>
+        <h3>Craft is the floor. Ideas, curation, and altitude are the paycheck.</h3>
+        <p>Watch Aaron Draplin work. He starts with things you can hold: an old badge, a patch, a piece of packaging. He sketches fast variations, lines them up and cuts until the mark reads. Curation is knowing which one to keep.</p>
+        <p>Altitude is seeing what one idea can carry. Jason Swet's sequence is <strong>insight, big idea, scaled campaign or series.</strong> Write down one thing you've noticed. Make a spec ad nobody asked for. Then show how the idea holds up for three more episodes. That's an art direction portfolio.</p>
+      </article>
+      <article>
+        <p class="sec-num">The entry-level social trap</p>
+        <h3>Read the whole job description.</h3>
+        <p>One junior hire runs camera, cuts in Resolve, figures out internet strategy, goes on screen, writes the copy and clips the whole thing. That's how you fold 40 jobs into one entry-level social media check and burn somebody out.</p>
+        <p>The New York Times hires producers for shows like <em>Hard Fork</em>. Penguin Random House built an in-house production group to take books into film and TV. Both are paying for storytellers who can bring an audience with them. Cultural capital has market value.</p>
+      </article>
+    </div>
   </section>
 
   <!-- BAND IV: SPIDER-VERSE -->
@@ -1029,6 +1086,20 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
         </figure>
       </div>
     </div>
+
+    <article class="field-notes two-col">
+      <div>
+        <p class="sec-num">Inside the engine room</p>
+        <h3>Name the job the code did.</h3>
+        <p>I can turn a scanned mark into clean SVG paths instead of wrestling Illustrator Image Trace. A projection mapper calibrates a wall and uses shaders to keep the picture lined up around a corner. A voice-guided desktop agent can open a bin and queue my selects. I still drew the mark, chose the wall and picked the takes.</p>
+      </div>
+      <div>
+        <p class="sec-num">At the lens</p>
+        <h3>One exposure. Thirty seconds of math.</h3>
+        <p>AaronFilm starts with a real iPhone exposure. It models how light hits the grains in a 35mm negative, develops it, then simulates the scan. One still takes about 30 seconds or more. The developer even water-cooled his phone for the demo.</p>
+        <p><strong>Code and agents run the engine room. Humans own every pixel, face, room, and taste call on screen.</strong></p>
+      </div>
+    </article>
   </section>
 
   <!-- BAND V: TIMELINE OF PANIC -->
@@ -1171,6 +1242,26 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
         </div>
       </div>
     </div>
+
+    <article class="field-notes two-col asym-r">
+      <div>
+        <p class="sec-num">0TP-070 · Austin · December 19, 2026</p>
+        <h3>ATX Tunnels</h3>
+        <p>Six sets. Zero cover. We were in the middle creek tunnel under MoPac. No barrier between the mic and the crowd. When the show was supposed to start, they were still setting up.</p>
+        <p>Untitled Flows told the room where the PA came from. A month out of the military, they spent the last of their savings on it. That rig carried the whole night.</p>
+        <p>We shot live in 360 and 4K. I finished the motion in Resolve and the 500T stills in Photoshop. The same night became an interactive 360 hub, a magazine carousel and an eyewitness report. You had to be there to hear where the speakers came from.</p>
+        <div class="receipt-links">
+          <a class="cta-link primary" href="/tunnels/"><span>Spin the six sets</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="cta-link" href="/word/2016-never-died-atx-tunnels/"><span>2016 Never Died, You Just Stopped Going Outside</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <figure class="plate receipt-plate">
+        <button class="plate-frame zoomable receipt-frame" type="button" data-zoom="/tunnels/stills/middle-arch-surge.webp" data-cap="The crowd closes in around the mic in the middle tunnel. Austin, December 19, 2026." aria-label="Enlarge the ATX Tunnels photograph">
+          <img src="/tunnels/stills/middle-arch-surge.webp" alt="A performer leans into the mic as the crowd circles under a low concrete arch.">
+        </button>
+        <figcaption><span class="fig-id">0TP-070</span><span>Middle tunnel, under MoPac. Photo by Gianni Ortiz.</span></figcaption>
+      </figure>
+    </article>
   </section>
 
   <!-- BAND VII: TASTE & 5 RULES -->
@@ -1206,8 +1297,20 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
       </div>
     </div>
 
+    <article class="field-notes two-col">
+      <div>
+        <p class="sec-num">The house rule</p>
+        <h3>Rent &amp; the New Sellout Line</h3>
+        <p>Artists pay rent. xaviersobased made an Airbnb ad weird enough to feel like his own work. I can live with that deal. My question for 2027 is who signs the check.</p>
+      </div>
+      <div>
+        <p>In his December 17 <em>Welcome Magazine</em> essay, Kieran Press-Reynolds reports that Brooklyn's Pioneer Works rented to Palantir for an $85,000 holiday party. A staffer quit. The Press Play book fair was canceled. Kraftwerk Berlin hosted drone maker Helsing. One rental can cost a DIY room years of trust.</p>
+        <p><strong>0FF THE PRINT runs on real rooms and found assets. Zero AI slop. No surveillance, weapons, gambling, or AI-replacement money.</strong></p>
+      </div>
+    </article>
+
     <details class="sources-drawer">
-      <summary><span>View All 16 Sources &amp; Archival Image Credits</span><span>+</span></summary>
+      <summary><span>View Sources &amp; Archival Image Credits</span><span>+</span></summary>
       <div class="sources-body">
         <ol class="sources-list">
           <li><strong>Merriam-Webster (2025):</strong> Word of the Year, "Slop."</li>
@@ -1226,6 +1329,22 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
           <li><strong>Spider-Verse / Sony Pictures Imageworks:</strong> Custom ML ink-line pipeline (fxguide) and Christopher Miller quote (TheWrap, Decrypt).</li>
           <li><strong>AMPAS (Oscars):</strong> Generative AI &amp; creative authorship rules (oscars.org, LA Times).</li>
           <li><strong>TRON (1982 to 1983) &amp; Steve Jobs (1995/1996):</strong> 55th Oscars VFX ruling &amp; PBS <em>Triumph of the Nerds</em>.</li>
+          <li><strong>Bentley-Gallup.</strong> <a href="https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx">Attitudes toward AI in advertising</a>.</li>
+          <li><strong>Rival Technologies.</strong> <a href="https://www.rivaltech.com/gen-z-ai-marketing-backlash">The Gen Z AI Backlash</a>.</li>
+          <li><strong>Euronews.</strong> <a href="https://www.euronews.com/2026/08/31/polyester-understanding-gen-zs-new-favourite-insult-and-why-its-a-good-thing">How TikTok uses “polyester”</a>.</li>
+          <li><strong>Futurism.</strong> <a href="https://futurism.com/future-society/review-fully-ai-movie-theaters">The LA release and the Sanxingdui box office</a>.</li>
+          <li><strong>IndieWire.</strong> <a href="https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/">J. Kim Murphy reviews <em>Gods Don't Give Gifts</em></a>.</li>
+          <li><strong>Second Thought, December 18.</strong> <a href="https://podcasts.apple.com/us/podcast/the-ai-movie-coming-to-theaters-with-zack-london/id1889633739?i=1000808213427">Zack London on the people behind the film</a>.</li>
+          <li><strong>Marketing Brew.</strong> <a href="https://www.marketingbrew.com/stories/2026/03/30/aerie-doubles-down-on-its-no-ai-pledge-in-its-latest-campaign">Aerie on the campaign and its Q4 sales</a>.</li>
+          <li><strong>MAD//Fest.</strong> <a href="https://www.madfestlondon.com/amplified/articles/dove-reddit-reviews-cannes-lions/">Dove’s first 50 reviews</a>.</li>
+          <li><strong>D&amp;AD.</strong> <a href="https://www.dandad.org/work/d-ad-awards-archive/could-have-been-a-heineken">Could Have Been a Heineken</a>.</li>
+          <li><strong>The Brand Identity.</strong> <a href="https://the-brandidentity.com/project/why-spotify-looked-to-topographic-maps-for-the-wrapped-2026-identity">The team behind Wrapped 2026</a>.</li>
+          <li><strong>LinkedIn Learning.</strong> <a href="https://www.youtube.com/watch?v=gVUVUoXrPzM">Aaron Draplin takes on a logo design challenge</a>.</li>
+          <li><strong>Jason Swet.</strong> <a href="https://www.instagram.com/jason_swet/">Art direction and spec portfolios</a>.</li>
+          <li><strong>The New York Times.</strong> <a href="https://job-boards.greenhouse.io/thenewyorktimes/jobs/4724969005">Senior producer for Hard Fork</a>.</li>
+          <li><strong>Penguin Random House.</strong> <a href="https://global.penguinrandomhouse.com/announcements/penguin-random-house-launches-in-house-media-production-group/">Launch of PRH Media Group</a>.</li>
+          <li><strong>CineD.</strong> <a href="https://www.cined.com/aaronfilm-iphone-app-simulates-film-physics-down-to-the-silver-halide-crystal/">AaronFilm’s 35mm physics simulation</a>.</li>
+          <li><strong>Kieran Press-Reynolds, Welcome Magazine, December 17.</strong> <a href="https://www.welcomejpeg.com/p/selling-out-in-the-2020s-a-new-ethical">Selling Out in the 2020s</a>.</li>
         </ol>
         <p style="font-family:var(--mono); font-size:10px; color:var(--ink-muted); margin:12px 0 0; border-top:1px solid var(--rule-soft); padding-top:8px;">
           <strong>Archival visuals (0% AI):</strong> Steve Jobs &amp; Mac 1984 (PD), Michelangelo Creation of Adam (PD), Monet Water Lilies (PD), Da Vinci Vitruvian Man (PD), Hokusai Great Wave (PD), Steenbeck 938 (PD), IBM System/360 (Wikimedia), Chicago Theater marquee (Library of Congress, John Margolies), Herodotos bust (The Met, CC0), Apple II (CC BY-SA), Tektronix waveform monitor (CC BY-SA), darkroom safelight (CC BY-SA), live concert band (CC BY), vintage typewriter (CC BY). All other photos &amp; WarRoom OS captures by Gianni Ortiz.
@@ -1283,7 +1402,12 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
     soundOn = !soundOn;
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     soundBtn.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
-    if (soundOn) playSfx(sfxClick);
+    if (soundOn) {
+      playSfx(sfxClick);
+    } else {
+      sfxClick.pause();
+      sfxShutter.pause();
+    }
   });
   document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
@@ -1297,6 +1421,15 @@ if (new URLSearchParams(location.search).has('og')) document.documentElement.cla
         { label: 'Excited about AI (2025)', val: 36, text: '36%', cls: '', note: 'Before feed saturation.' },
         { label: 'Excited about AI (2026)', val: 22, text: '22%', cls: 'is-red', note: 'Down 14 points in one year.' },
         { label: 'Angry or frustrated (2026)', val: 31, text: '~31%', cls: 'is-red', note: 'Slop fatigue and skill worry.' }
+      ]
+    },
+    ads: {
+      sub: 'What Gen Z Did After Seeing AI Marketing',
+      foot: 'Rival Technologies surveyed 901 Gen Z consumers. People could report more than one action.',
+      rows: [
+        { label: 'Took action against a brand', val: 72, text: '72%', cls: 'is-red', note: 'Includes complaints and unsubscribes.' },
+        { label: 'Unfollowed a brand', val: 50, text: '50%', cls: '', note: 'The brand lost its place in their feed.' },
+        { label: 'Stopped buying', val: 43, text: '43%', cls: '', note: 'Self-reported purchasing behavior.' }
       ]
     },
     global: {
