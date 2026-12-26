@@ -1,4 +1,4 @@
-import {start} from './planner.js?v=61c0a21';
+import {start} from './planner.js?v=vespers26';
 
 const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('en-US', {

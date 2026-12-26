@@ -122,3 +122,77 @@ body {background:radial-gradient(ellipse at 50% 14%,#490d1c,#180b11 50%,#090709 
   @keyframes slide {from {transform:translateX(-14px);opacity:.1}}
 }
 @media(max-height:730px){#locked {gap:6px;padding:10px} .stage {width:min(76vw,38svh);margin:4px auto 13px}}
+
+/* Vespers */
+@font-face{font-family:Hand;src:url(../assets/fonts/gloria-hallelujah-400.woff2)}
+:root{--violet:#c5adff;--rose:#ff7698;--wine:#240c1c}
+body:has(#brief:not([hidden])){background:#160813;color:#fff2ea}
+#brief{padding:10px clamp(9px,3vw,20px) 50px}
+#brief header strong{font-size:24px;letter-spacing:-1px}
+#brief header button{font:11px Mono;padding:5px 9px;min-height:36px;border-color:#745369}
+#brief nav{margin:7px 0}
+#brief nav button{background:#35162d;font-size:clamp(11px,3vw,14px);min-height:42px}
+#brief nav [aria-current=true],#brief .primary{background:var(--violet);color:#190a19}
+#view.vespers{padding:0;background:none;color:inherit;overflow-wrap:anywhere}
+.cover{isolation:isolate;position:relative;background:#b41441;overflow:hidden;container-type:inline-size;padding:9px 14px 22px;clip-path:polygon(0 0,100% 0,100% 97%,86% 99%,81% 97%,52% 100%,42% 98%,20% 100%,0 96%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.4);mix-blend-mode:luminosity;transform:scale(3.4);transform-origin:4% 35%}
+.cover:is(.m1,.m3,.m5,.m8,.m11) img{transform-origin:96% 24%}
+.cover.m12 img{transform-origin:100% 50%}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(#17041c66 .7px,transparent 1px) 0 0/3px 3px,linear-gradient(105deg,#190818aa,#80002744),linear-gradient(transparent 50%,#150612b0);z-index:-1}
+.broadcast,.strip,.todo,.slot{display:flex;align-items:center;gap:6px}
+.broadcast,.strip{justify-content:space-between}
+.broadcast time,.broadcast a{background:#140613;padding:4px 7px;min-height:0;font:11px Mono;text-decoration:none;color:#fff}
+.cover i{display:block;font:bold clamp(17px,5cqw,27px)/1 Hand;color:var(--violet);transform:rotate(-4deg);margin:8px 0 0;text-shadow:2px 2px #120615}
+.cover h1{font:900 min(16cqw,104px)/1 Heading;letter-spacing:-.04em;color:#fff5e7;transform:rotate(-4deg) skew(-10deg);margin:0;text-shadow:2px 3px #1a0616,4px 5px var(--violet);-webkit-text-stroke:1px #1b091a}
+.cover b{position:absolute;right:4%;bottom:16%;transform:rotate(8deg);padding:1px 8px;font:21px Heading;color:#1a0616;background:var(--violet);box-shadow:4px 4px #210819}
+.strip{margin:6px 0}
+.vespers button,.vespers .row a{background:#382037;color:inherit;font:12px Mono;min-height:42px;padding:6px 10px}
+.strip button[data-action=month]{font:28px/1 Mono;min-width:44px}
+.strip button:last-child,.alert{margin-left:auto;transform:skew(-6deg);background:var(--violet);color:#190918;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.grid>small,.totals,.slot small,.todo small,footer{font:11px Mono;text-transform:uppercase;color:var(--violet);padding:6px 0}
+.grid button{position:relative;flex-direction:column;justify-content:start;background:#230f20;border:1px solid #32172a;padding:3px 0;min-height:60px}
+.grid b{font:20px/1.12 Heading}
+.grid em,.grid button small{font:clamp(8px,2.2vw,11px)/1.45 Mono;text-transform:uppercase;color:var(--rose);overflow:hidden;max-width:100%;white-space:nowrap}
+.grid button small{color:inherit}
+.grid .outside{color:#ae94a9;background:#180b16}
+.grid .booked{background:#391228}
+.grid .thisweek{background:#4c2245;border-block:2px solid var(--rose)}
+.grid .today b{background:#ba093d;color:white;border-radius:50%;width:28px;outline:1px solid white}
+.grid [aria-pressed=true]{background:var(--violet);color:#170916;box-shadow:inset 0 0 0 2px #fff}
+.grid [aria-pressed=true] em{color:#2b1133}
+.totals{border-bottom:1px dashed #976384;padding:10px 0;font-size:clamp(9px,2.6vw,12px)}
+.strip h2{border-left:5px solid #ff235e;padding-left:8px;margin:0;font-size:clamp(21px,6vw,32px)}
+.slot,.todo{border-top:1px solid #57304b;padding:8px 0;gap:12px}
+.slot aside{min-width:83px;font:12px/1.7 Mono;border-right:3px solid var(--violet)}
+.slot section,.todo details{min-width:0;flex:1}
+.slot svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:7px}
+.slot h3{margin:2px 0;font-size:17px}
+.slot section>a{font:12px Mono;padding:4px 0;min-height:32px;display:block}
+.alert{background:var(--rose);padding:4px 8px;font:12px Mono}
+.vespers details{margin:0}
+.vespers summary{min-height:36px;padding:6px 0}
+.slot summary,.quiet{font:13px Mono;color:#c8afc4}
+.todo small{display:block}
+.todo button{min-width:44px;color:var(--violet);font-size:16px}
+.checked{text-decoration:line-through;color:#b398af}
+footer{border-top:1px dashed #946482;line-height:1.8;padding-top:14px}
+footer a{padding:0;min-height:28px}
+.vespers .warn{color:var(--rose)}
+.stamped{position:fixed;z-index:5;top:42%;left:50%;pointer-events:none;background:#180716;border:5px double var(--rose);color:var(--rose);font:42px Heading;padding:2px 22px;transform:translateX(-50%) rotate(-11deg)}
+@media(prefers-reduced-motion:no-preference){
+ .stamped{animation:stamp .25s ease-out}
+ .reveal h1{animation:hit .32s ease-out}
+ @keyframes hit{from{translate:-40% 0;opacity:0}}
+ @keyframes stamp{from{scale:1.7;opacity:0}}
+}
+#lens{min-width:0;width:auto;flex:1;background:#2c1726;color:var(--violet);border:0;min-height:42px;padding:3px;font:11px Mono}
+.vespers .bat{position:absolute;right:4%;top:26%;width:18%;background:none;padding:0;transform:rotate(8deg)}
+.bat svg{width:100%;filter:drop-shadow(2px 4px 0 #160116)}
+.bat.awake{transform:rotate(175deg)}
+.bat.awake g{fill:#fff}
+.totals{background:linear-gradient(100deg,#f6e4caec,#fff4e9c9),url(folder.jpg?v=336cc65) center/cover;color:#260e21;border:0;padding:8px 10px;clip-path:polygon(0 0,100% 0,99% 30%,100% 70%,99% 100%,0 100%,1% 74%,0 40%);margin:6px 0 12px}
+#brief header strong{background:linear-gradient(#fff,#b192bb 44%,#fff 46%,#9681ac 57%,#fff);background-clip:text;color:transparent}
+#feedback:not(:empty){background:#facadc;color:#200519;position:sticky;top:0;z-index:4;font:12px Mono;padding:8px}
+@media(max-width:375px){.strip button[data-action=month]{min-width:35px}.strip{gap:3px}.strip button{padding:5px 7px}.cover b{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.bat{transition:transform .3s}.bat svg{animation:peek 18s infinite}@keyframes peek{0%,85%,100%{translate:0}90%,95%{translate:0 -6px}}}
