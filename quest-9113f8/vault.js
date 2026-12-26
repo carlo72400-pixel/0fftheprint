@@ -39,7 +39,15 @@ export async function store(blob,alarms){
   const r=await call('save',{blob,alarms,rev});
   rev=r.rev;
 }
-export const changed=async()=> (await call('read')).rev!==rev;
+export async function latest(){
+  const update=await call('read');
+  return update.rev>rev?update:null;
+}
+export function accept(update){
+  if(update.rev<=rev)return false;
+  rev=update.rev;
+  return true;
+}
 export const lockSession=()=>call('lock');
 export async function forget(){
   await call('forget');

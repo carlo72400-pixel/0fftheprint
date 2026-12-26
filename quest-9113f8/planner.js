@@ -520,4 +520,8 @@ export function start(config, state, crew, save) {
   };
   render();
   setInterval(tick, 1000);
+  return ()=>{
+    for(const q of state.added)if(q.category&&!tags.includes(q.category))tags.push(q.category);
+    render();
+  };
 }

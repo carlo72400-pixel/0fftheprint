@@ -72,7 +72,7 @@ window.addEventListener('pagehide', () => {
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
 async function openLog(key,remote) {
-  let error = 'Check the key file and your connection.';
+  let error = 'Unable to load schedule. Check your connection.';
   try {
     const response = await fetch('schedule.bin?v=336cc65', {cache:'no-store'});
     if (!response.ok) throw Error();
@@ -100,9 +100,9 @@ async function openLog(key,remote) {
     let crew = await decryptCrew(config.crew, fragment || state.crewCode).catch(() => null);
     if (crew && fragment) state.crewCode = fragment;
     if (!crew && fragment) crew = await decryptCrew(config.crew, state.crewCode).catch(() => null);
-    let failed=false,writing=0;
+    let failed=false,writing=0,generation=0;
     const save = () => {
-      writing++;
+      writing++;generation++;
       const reminders=alarms(config,state);
       const snapshot = JSON.stringify(state);
       const write = async () => {
@@ -126,17 +126,30 @@ async function openLog(key,remote) {
     localStorage.setItem(migrated,'yes');
     localStorage.removeItem(localId+'-pair');
     vault.notifications(byId('push'),byId('feedback'),decode);
-    setInterval(async()=>{
-      if(!unlocked||writing||failed||document.hidden)return;
+    let checking=false;
+    async function refresh(){
+      if(!unlocked||checking||writing||failed||document.hidden||byId('add'))return;
+      const previous=generation;
+      checking=true;
       try{
-        if(await vault.changed()&&!writing&&unlocked){
-          failed=true;
-          byId('feedback').textContent='Updated on another device. Reload to unlock the latest schedule.';
-        }
-      }catch{byId('feedback').textContent='Cannot check for updates. Check your connection or unlock again.'}
-    },30000);
+        const update=await vault.latest();
+        if(!update)return;
+        const next=await decrypt(key,decode(update.blob),encoder.encode(localId));
+        if(!unlocked||previous!==generation||byId('add')||!vault.accept(update))return;
+        Object.assign(state,next);
+        saved=update.blob;
+        localStorage.setItem(localId,saved);
+        redraw();
+        byId('feedback').textContent='Updated from another device.';
+      }catch(e){
+        if(e.code===401){await lock();return}
+        byId('feedback').textContent='Cannot check for updates. Check your connection or unlock again.';
+      }finally{checking=false}
+    }
+    setInterval(refresh,30000);
+    document.addEventListener('visibilitychange',refresh);
     for (const name of ['ticks','paths','ck','open','calm','snd']) localStorage.removeItem('quest-9113f8-' + name);
-    start(config, state, crew, save);
+    const redraw=start(config, state, crew, save);
     unlocked = true;
     lastAction = Date.now();
     byId('locked').hidden = true;
