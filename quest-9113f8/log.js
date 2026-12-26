@@ -1,4 +1,4 @@
-import {start} from './planner.js';
+import {start} from './planner.js?v=336cc65';
 
 const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('en-US', {
@@ -84,7 +84,7 @@ fileInput.onchange = async () => {
   try {
     if (file.size > 100 || !crypto.subtle) throw Error();
     const key = await crypto.subtle.importKey('raw', decode((await file.text()).trim()), 'AES-GCM', false, ['encrypt','decrypt']);
-    const response = await fetch('schedule.bin', {cache:'no-store'});
+    const response = await fetch('schedule.bin?v=336cc65', {cache:'no-store'});
     if (!response.ok) throw Error();
     const config = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
     error = 'Saved progress could not be opened. Your data was left intact.';

@@ -34,8 +34,8 @@ nav button[aria-current=true] {background:var(--paper);color:var(--ink)}
 #view {background:var(--paper);color:var(--ink);padding:20px}
 #view.mission {padding:0;background:transparent;color:var(--paper)}
 .folder {position:relative;isolation:isolate;background:#d9c797;color:var(--ink);padding:clamp(100px,25vw,180px) 9% 28px;overflow-wrap:anywhere}
-.folder:before {content:"";position:absolute;inset:0;z-index:-1;background:url(folder.jpg) center bottom/100% 135% no-repeat;mask-image:linear-gradient(transparent 0%,black 45%,black 86%,transparent)}
-.folder:after {content:"";position:absolute;inset:0;z-index:-1;background:url(folder.jpg) center top/100% auto no-repeat;mask-image:linear-gradient(black 45%,transparent 90%);height:68cqw}
+.folder:before {content:"";position:absolute;inset:0;z-index:-1;background:url(folder.jpg?v=336cc65) center bottom/100% 135% no-repeat;mask-image:linear-gradient(transparent 0%,black 45%,black 86%,transparent)}
+.folder:after {content:"";position:absolute;inset:0;z-index:-1;background:url(folder.jpg?v=336cc65) center top/100% auto no-repeat;mask-image:linear-gradient(black 45%,transparent 90%);height:68cqw}
 .mission {container-type:inline-size}
 .folder .row {margin-top:16px}
 .folder .primary {flex:1}

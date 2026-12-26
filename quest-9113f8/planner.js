@@ -163,7 +163,7 @@ export function start(config, state, crew, save) {
     if (!item) return '<div class="folder"><h1>All clear</h1><p>Add a quest or review the plan.</p>' + action('page','Add quest','add') + action('page','Full plan','plan') + '</div>';
     const next = items.find(x => x !== item && !x.done && x.start >= item.start && x.end > now && x.quest.kind !== 'maybe');
     const timer = item.end <= now && !item.done ? '<span class="expired">Expired</span>' :
-      '<img src="timer.jpg" alt=""><span data-timer></span>';
+      '<img src="timer.jpg?v=336cc65" alt=""><span data-timer></span>';
     return '<div class="folder"><p class="kicker">' + escape(category(item.quest)) + ' / ' + escape(focus ? status(item,now) : reason) + '</p>' +
       '<h1>' + escape(item.step.title) + '</h1><div id="timer">' + timer + '</div>' +
       '<p>' + (item.quest.title === item.step.title ? '' : escape(item.quest.title) + ' · ') + (item.quest.flexible ? item.quest.minutes + ' min task' : escape(when(item.start))) + '</p>' +
