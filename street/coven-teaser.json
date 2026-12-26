@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-26",
   "counts": {
-    "tonight": 27,
-    "upcoming": 746,
-    "flyers": 339,
+    "tonight": 13,
+    "upcoming": 1076,
+    "flyers": 367,
     "screenings": 244,
-    "total": 990
+    "total": 1076
   },
   "by_day": {
     "2026-12-01": 27,
@@ -95,46 +95,38 @@
       "kit_img": "s/coven-peek-1.webp",
       "venue": "Paper Tiger",
       "city": "San Antonio",
-      "date": "DEC 16",
-      "title": "Sleepwalk w/ Glaze & AmphetaminE"
+      "date": "DEC 26",
+      "title": "Mini-KISSmas"
     },
     {
       "img": "street/s/coven-peek-2.webp",
       "kit_img": "s/coven-peek-2.webp",
-      "venue": "Elysium",
+      "venue": "Mohawk",
       "city": "Austin",
-      "date": "DEC 17",
-      "title": "A Bad Ghouls XXX-Mas"
+      "date": "DEC 31",
+      "title": "Wolf Parade NYE (20th Anniversary)"
     },
     {
       "img": "street/s/coven-peek-3.webp",
       "kit_img": "s/coven-peek-3.webp",
-      "venue": "Hotel Vegas & Onion Street bars",
-      "city": "Austin",
-      "date": "DEC 17",
-      "title": "Onion Street Holiday Block Party (East Pole Pub Crawl)"
+      "venue": "Stable Hall",
+      "city": "San Antonio",
+      "date": "JAN 10",
+      "title": "Santa Chiva's Wrasslin' Rodeo"
     }
   ],
-  "flyers_total": 314,
-  "events_total": 690,
+  "flyers_total": 367,
+  "events_total": 1076,
   "screenings_total": 244,
-  "tonight_count": 16,
+  "tonight_count": 13,
   "by_day_events": {
-    "2026-12-16": 16,
-    "2026-12-17": 24,
-    "2026-12-18": 44,
-    "2026-12-19": 60,
-    "2026-12-20": 27,
-    "2026-12-21": 2,
-    "2026-12-22": 8,
-    "2026-12-23": 7,
-    "2026-12-24": 4,
-    "2026-12-25": 2,
-    "2026-12-26": 9,
-    "2026-12-27": 7,
-    "2026-12-28": 1,
-    "2026-12-29": 3,
-    "2026-12-30": 10,
-    "2026-12-31": 31
+    "2026-12-26": 13,
+    "2026-12-27": 4,
+    "2026-12-28": 2,
+    "2026-12-29": 1,
+    "2026-12-30": 6,
+    "2026-12-31": 16,
+    "2027-01-01": 3,
+    "2027-01-02": 4
   }
 }

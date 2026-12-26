@@ -306,6 +306,9 @@ h1{
 .tape-pending span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--f-mono);letter-spacing:.18em;color:var(--acid);background:rgba(6,10,20,.45)}
 .tape-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-top:2px solid var(--sc);font:700 11px/1.3 var(--f-mono);color:var(--ink)}
 .tape-meta strong{color:var(--acid);flex:0 0 auto}
+.yt-play-trig{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.55) 100%);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.yt-play-pill{background:rgba(7,7,7,.9);border:2px solid var(--acid);color:var(--acid);padding:10px 18px;font:700 12px/1 var(--f-mono);letter-spacing:.14em;box-shadow:5px 5px 0 #000;transition:transform .15s,background .15s,color .15s}
+.yt-play-trig:hover .yt-play-pill{background:var(--sc);border-color:var(--ink);color:#070707;transform:scale(1.05)}
 @media (max-width:900px){.tape-grid{grid-template-columns:1fr}}
 
 /* Artist Dossiers (Per-Artist Color Theory + Tappable 3D Relics) */
@@ -639,24 +642,102 @@ h1{
         <div class="k">02 // 8K 360 + 4K MULTI-CAM CUTS</div>
         <h2>THE TAPE REEL</h2>
       </div>
-      <div class="sec-note">7 MASTER CUTS · DAVINCI RESOLVE STUDIO</div>
+      <div class="sec-note">8 MASTER CUTS · LIVE IN 4K</div>
     </div>
 
-    <div class="tape-slate">
+    <div class="tape-live-bar">
       <div>
-        <div class="slate-k">THE TAPE REEL · DROPPING TONIGHT</div>
-        <h3 class="slate-h">FULL NIGHT FILM + 6 SOLO SPOTLIGHTS</h3>
-        <p class="slate-p">
-          Every set was filmed continuously across overhead 8K 360 and handheld 4K, graded in DaVinci Resolve Studio with cleaned live tunnel audio. All seven cuts land right here and on The Tape once final mastering wraps. While they finish, spin all 6 moments live in 360° above and blast their tracks below.
-        </p>
-        <a class="btn-dark" href="../video/" data-sfx="1">OPEN THE TAPE ARCHIVE &#8599;</a>
+        <div class="slate-k">THE TAPE REEL · ALL 8 CUTS LIVE IN 4K</div>
+        <h3 class="slate-h" style="margin:6px 0 4px">FULL NIGHT FILM + 6 SOLO SPOTLIGHTS + AFTERHOURS</h3>
+        <p class="slate-p" style="margin:0">Filmed across overhead 8K 360 and handheld 4K, graded in DaVinci Resolve Studio with live tunnel audio. Stream every master below in 4K or open The Tape archive.</p>
       </div>
-      <div class="tape-deck-visual">
-        <img class="real-hi8" src="real/prop_hi8_cassette.webp" alt="3D Hi8 Bootleg Master Tape" width="320" height="214">
-        <ul class="slate-list">
-          <li><strong>CUT 00:</strong> FULL NIGHT MONTAGE (16:9 + 9:16)</li><li><strong>CUT 01:</strong> TJAY THE JOKER · WILD WEST</li><li><strong>CUT 02:</strong> UNTITLED FLOWS + SLOTHMAN</li><li><strong>CUT 03:</strong> QORI. · CRUNK TO SCREAM</li><li><strong>CUT 04:</strong> VAMPVXY · BAD BITCHES PT. 2</li><li><strong>CUT 05:</strong> MAWRPREXY · 1:06 AM SOLO</li><li><strong>CUT 06:</strong> CATICVNT · 1:11 AM HIJACK</li>
-        </ul>
+      <div class="tape-live-right">
+        <a class="btn-sc" href="https://www.youtube.com/@Vamppsych/videos" target="_blank" rel="noopener" data-sfx="1">VAMPPSYCH TV 4K &#8599;</a>
+        <a class="btn-dark" href="../video/#atx-tunnels-full-night" data-sfx="1">OPEN ON THE TAPE &#8599;</a>
       </div>
+    </div>
+
+    <div class="tape-grid">
+      <article class="tape-card" id="cut-atx-tunnels-full-night">
+        <div class="tape-frame" data-yt="Mn0K6IBm4gY">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-full-night.jpg" alt="ATX Tunnels · Full Night (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="Mn0K6IBm4gY" aria-label="Play ATX Tunnels · Full Night in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 00 · FULL NIGHT (4K)</strong> &nbsp;·&nbsp; 1:35</span>
+          <a href="https://www.youtube.com/watch?v=Mn0K6IBm4gY" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-tjay-the-joker">
+        <div class="tape-frame" data-yt="lP4SY2oDXp8">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-tjay-the-joker.jpg" alt="Tjay The Joker (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="lP4SY2oDXp8" aria-label="Play Tjay The Joker in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 01 · TJAY THE JOKER</strong> &nbsp;·&nbsp; 1:21</span>
+          <a href="https://www.youtube.com/watch?v=lP4SY2oDXp8" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-untitled-flows">
+        <div class="tape-frame" data-yt="ac0zANQ170Q">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-untitled-flows.jpg" alt="Untitled Flows (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="ac0zANQ170Q" aria-label="Play Untitled Flows in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 02 · UNTITLED FLOWS</strong> &nbsp;·&nbsp; 0:51</span>
+          <a href="https://www.youtube.com/watch?v=ac0zANQ170Q" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-qori">
+        <div class="tape-frame" data-yt="Iemu5Unp_O8">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-qori.jpg" alt="Qori. (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="Iemu5Unp_O8" aria-label="Play Qori. in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 03 · QORI.</strong> &nbsp;·&nbsp; 1:05</span>
+          <a href="https://www.youtube.com/watch?v=Iemu5Unp_O8" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-vampvxy">
+        <div class="tape-frame" data-yt="shv7gZAaWjk">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-vampvxy.jpg" alt="Vampvxy (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="shv7gZAaWjk" aria-label="Play Vampvxy in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 04 · VAMPVXY</strong> &nbsp;·&nbsp; 0:57</span>
+          <a href="https://www.youtube.com/watch?v=shv7gZAaWjk" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-mawrprexy">
+        <div class="tape-frame" data-yt="lL2XzUnvoXA">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-mawrprexy.jpg" alt="Mawrprexy (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="lL2XzUnvoXA" aria-label="Play Mawrprexy in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 05 · MAWRPREXY</strong> &nbsp;·&nbsp; 1:07</span>
+          <a href="https://www.youtube.com/watch?v=lL2XzUnvoXA" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-caticvnt">
+        <div class="tape-frame" data-yt="PSA2fR6-fOI">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-caticvnt.jpg" alt="Caticvnt (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="PSA2fR6-fOI" aria-label="Play Caticvnt in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>CUT 06 · CATICVNT</strong> &nbsp;·&nbsp; 0:54</span>
+          <a href="https://www.youtube.com/watch?v=PSA2fR6-fOI" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
+      <article class="tape-card" id="cut-atx-tunnels-afterhours">
+        <div class="tape-frame" data-yt="HFnWtnsPuMQ">
+          <img src="../video/atx-tunnels-1219/atx-tunnels-afterhours.jpg" alt="Afterhours at ATX Tunnels (4K Live at ATX Tunnels)" width="1920" height="1080" loading="lazy" decoding="async">
+          <button type="button" class="yt-play-trig" data-play-yt="HFnWtnsPuMQ" aria-label="Play Afterhours at ATX Tunnels in 4K"><span class="yt-play-pill">&#9654; PLAY 4K</span></button>
+        </div>
+        <div class="tape-meta">
+          <span><strong>BONUS · VAMPPSYCH TV AFTERHOURS</strong> &nbsp;·&nbsp; 0:31</span>
+          <a href="https://www.youtube.com/watch?v=HFnWtnsPuMQ" target="_blank" rel="noopener" data-sfx="1">YOUTUBE 4K &#8599;</a>
+        </div>
+      </article>
     </div>
 
     <!-- REAL TORN DECEMBER FLYERS ARCHIVE -->
@@ -728,7 +809,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://www.instagram.com/444_tjay/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://allmylinks.com/444tjay" target="_blank" rel="noopener" data-sfx="1">ALL LINKS &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-287516354/wild-west" target="_blank" rel="noopener" data-sfx="1">WILD WEST (SC) &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/tjay-the-joker/1825014963" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-tjay-the-joker" data-play-target="lP4SY2oDXp8">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://www.instagram.com/444_tjay/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://allmylinks.com/444tjay" target="_blank" rel="noopener" data-sfx="1">ALL LINKS &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-287516354/wild-west" target="_blank" rel="noopener" data-sfx="1">WILD WEST (SC) &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/tjay-the-joker/1825014963" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -776,7 +857,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://www.instagram.com/untitled_flows/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://linktr.ee/Untitled_Flows" target="_blank" rel="noopener" data-sfx="1">LINKTREE &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-226437104/dont-let-me-go" target="_blank" rel="noopener" data-sfx="1">DON&#x27;T LET ME GO (SC) &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/untitled-flows/1742063153" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-untitled-flows" data-play-target="ac0zANQ170Q">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://www.instagram.com/untitled_flows/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://linktr.ee/Untitled_Flows" target="_blank" rel="noopener" data-sfx="1">LINKTREE &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-226437104/dont-let-me-go" target="_blank" rel="noopener" data-sfx="1">DON&#x27;T LET ME GO (SC) &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/untitled-flows/1742063153" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -824,7 +905,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://www.instagram.com/qorikardashian/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://open.spotify.com/artist/7C8EeuCECRY3gIL5mNBppc" target="_blank" rel="noopener" data-sfx="1">SPOTIFY (OFFICIAL) &#8599;</a><a class="ext-link" href="https://youtu.be/3RLKs_Py6BE" target="_blank" rel="noopener" data-sfx="1">HOW2SCREAM MV &#8599;</a><a class="ext-link" href="https://soundcloud.com/qorikardashian/torturedlove-mira-lancer" target="_blank" rel="noopener" data-sfx="1">TORTURED LOVE (SC) &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-qori" data-play-target="Iemu5Unp_O8">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://www.instagram.com/qorikardashian/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://open.spotify.com/artist/7C8EeuCECRY3gIL5mNBppc" target="_blank" rel="noopener" data-sfx="1">SPOTIFY (OFFICIAL) &#8599;</a><a class="ext-link" href="https://youtu.be/3RLKs_Py6BE" target="_blank" rel="noopener" data-sfx="1">HOW2SCREAM MV &#8599;</a><a class="ext-link" href="https://soundcloud.com/qorikardashian/torturedlove-mira-lancer" target="_blank" rel="noopener" data-sfx="1">TORTURED LOVE (SC) &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -872,7 +953,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://www.instagram.com/vamp.vxy/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://hyperfollow.com/VAMPVXY" target="_blank" rel="noopener" data-sfx="1">ALL PLATS &#8599;</a><a class="ext-link" href="https://www.youtube.com/watch?v=n7mMxsOznmk" target="_blank" rel="noopener" data-sfx="1">BAD BITCHES PT. 2 (YT) &#8599;</a><a class="ext-link" href="https://soundcloud.com/vampvxy" target="_blank" rel="noopener" data-sfx="1">SOUNDCLOUD &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-vampvxy" data-play-target="shv7gZAaWjk">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://www.instagram.com/vamp.vxy/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://hyperfollow.com/VAMPVXY" target="_blank" rel="noopener" data-sfx="1">ALL PLATS &#8599;</a><a class="ext-link" href="https://www.youtube.com/watch?v=n7mMxsOznmk" target="_blank" rel="noopener" data-sfx="1">BAD BITCHES PT. 2 (YT) &#8599;</a><a class="ext-link" href="https://soundcloud.com/vampvxy" target="_blank" rel="noopener" data-sfx="1">SOUNDCLOUD &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -920,7 +1001,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://www.instagram.com/mawrprexxy/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://distrokid.com/hyperfollow/mawrprexy/function-feat-vampvxy--caticvnt" target="_blank" rel="noopener" data-sfx="1">FUNCTION (DISTROKID) &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-799525877" target="_blank" rel="noopener" data-sfx="1">SOUNDCLOUD &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/mawrprexy/1864153727" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-mawrprexy" data-play-target="lL2XzUnvoXA">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://www.instagram.com/mawrprexxy/" target="_blank" rel="noopener" data-sfx="1">INSTAGRAM &#8599;</a><a class="ext-link" href="https://distrokid.com/hyperfollow/mawrprexy/function-feat-vampvxy--caticvnt" target="_blank" rel="noopener" data-sfx="1">FUNCTION (DISTROKID) &#8599;</a><a class="ext-link" href="https://soundcloud.com/user-799525877" target="_blank" rel="noopener" data-sfx="1">SOUNDCLOUD &#8599;</a><a class="ext-link" href="https://music.apple.com/us/artist/mawrprexy/1864153727" target="_blank" rel="noopener" data-sfx="1">APPLE MUSIC &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -968,7 +1049,7 @@ h1{
                 <span class="sc-time">0:15</span>
               </div>
 
-              <div class="ext-row"><a class="ext-link" href="https://distrokid.com/hyperfollow/mawrprexy/function-feat-vampvxy--caticvnt" target="_blank" rel="noopener" data-sfx="1">FUNCTION FT. CATICVNT &#8599;</a></div>
+              <div class="ext-row"><button type="button" class="ext-link" style="border-color:var(--sc);color:var(--acid)" data-jump-cut="cut-atx-tunnels-caticvnt" data-play-target="PSA2fR6-fOI">&#9654; WATCH 4K SET</button><a class="ext-link" href="https://distrokid.com/hyperfollow/mawrprexy/function-feat-vampvxy--caticvnt" target="_blank" rel="noopener" data-sfx="1">FUNCTION FT. CATICVNT &#8599;</a></div>
             </div>
           </div>
         </article>
@@ -1500,6 +1581,35 @@ h1{
     if (e.key === 'Escape') closeLoupe();
     else if (e.key === 'ArrowLeft') openLoupe(curIdx - 1);
     else if (e.key === 'ArrowRight') openLoupe(curIdx + 1);
+  });
+
+  // 4K YouTube Tape Reel click-to-play + Dossier jump
+  function activateYtFrame(frameEl, yid) {
+    if (!frameEl || !yid || frameEl.querySelector('iframe')) return;
+    if (typeof audio !== 'undefined' && audio && !audio.paused) { audio.pause(); }
+    const ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&vq=hd2160';
+    ifr.title = 'ATX Tunnels 4K Live Video';
+    ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    ifr.allowFullscreen = true;
+    frameEl.innerHTML = '';
+    frameEl.appendChild(ifr);
+  }
+  document.querySelectorAll('[data-play-yt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof clickSfx === 'function') clickSfx(1240, 0.025);
+      activateYtFrame(btn.closest('.tape-frame'), btn.dataset.playYt);
+    });
+  });
+  document.querySelectorAll('[data-jump-cut]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof clickSfx === 'function') clickSfx(1320, 0.025);
+      const card = document.getElementById(btn.dataset.jumpCut);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        activateYtFrame(card.querySelector('.tape-frame'), btn.dataset.playTarget);
+      }
+    });
   });
 })();
 </script>

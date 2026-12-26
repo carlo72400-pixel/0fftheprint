@@ -241,8 +241,8 @@ PAGE = """<!DOCTYPE html>
   /* the frame takes the clip's own shape, as big as the slide allows (container units) */
   .lb-f{position:relative;aspect-ratio:var(--ar);width:100%;width:min(100cqw,100cqh * var(--ar));
     max-width:100%;max-height:100%;border-radius:10px;overflow:hidden;background:#000}
-  .lb-f img,.lb-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-    display:block;background:#000}
+  .lb-f img,.lb-f video,.lb-f iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+    display:block;background:#000;border:0}
   .lb-bar{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap;padding:10px 4px 0}
   .lb-t{font-family:'Saira Condensed',sans-serif;font-style:italic;font-weight:900;
     text-transform:uppercase;font-size:20px}
@@ -343,6 +343,7 @@ PAGE = """<!DOCTYPE html>
   <button class="nav pv" id="lbp" type="button" aria-label="Previous">&#8249;</button>
   <button class="nav nx" id="lbn" type="button" aria-label="Next">&#8250;</button>
   <video id="lbv" controls playsinline preload="none" hidden></video>
+  <iframe id="lby" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden title="4K Video Player"></iframe>
 </div>
 
 <script>
@@ -402,7 +403,7 @@ draw(null);
 
 /* ---- lightbox = THE STRIP (10/22): swipe, trackpad, arrows or arrow keys, piece to piece ---- */
 const lb = document.getElementById('lb'), track = document.getElementById('lbtrack'),
-      lbv = document.getElementById('lbv'), lbc = document.getElementById('lbc'),
+      lbv = document.getElementById('lbv'), lby = document.getElementById('lby'), lbc = document.getElementById('lbc'),
       lbg = document.getElementById('lbg'), lbp = document.getElementById('lbp'),
       lbn = document.getElementById('lbn');
 const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -414,8 +415,11 @@ let held = false;   /* the video paused itself because a swipe took it off scree
 let settleT = 0;
 
 /* one slide per piece in the rail; posters wait in data-src until the strip gets near them */
+const cleanYt = id => /^[A-Za-z0-9_-]{11}$/.test(String(id || '')) ? String(id) : '';
+function stopYt(){ if (lby){ lby.hidden = true; lby.removeAttribute('src'); lb.appendChild(lby); } }
 function strip(){
   lb.appendChild(lbv); lbv.hidden = true;      /* out of the old strip before it is replaced */
+  stopYt();
   track.innerHTML = view.map((m, i) => {
     const p = safeUrl(m.poster), link = safeUrl(m.link), full = safeUrl(m.full);
     const ar = (m.w > 0 && m.h > 0) ? (m.w / m.h).toFixed(4) : '0.5625';
@@ -425,6 +429,7 @@ function strip(){
         + '<span class="lb-l">' + esc(m.line) + '</span>'
         + (m.credit ? '<span class="lb-cr">' + esc(m.credit) + '</span>' : '')
         + (link ? '<a href="../' + esc(link) + '">' + esc(m.from || m.title) + ' →</a>' : '')
+        + (cleanYt(m.yt) ? '<a href="https://www.youtube.com/watch?v=' + esc(cleanYt(m.yt)) + '" target="_blank" rel="noopener">4K YouTube &#8599;</a>' : '')
         + (full ? '<a href="' + esc(full) + '" target="_blank" rel="noopener">full res ↓</a>' : '')
       + '</div></div>';
   }).join('');
@@ -458,13 +463,22 @@ function play(i){
   if (!s || !m) return;
   at = i; held = false; label(i); endHide();
   lbv.pause();
-  s.querySelector('.lb-f').appendChild(lbv);
-  lbv.poster = safeUrl(m.poster) || '';
-  lbv.src = safeUrl(m.src);
-  lbv.hidden = false;
+  const yid = cleanYt(m.yt);
+  if (yid) {
+    lbv.hidden = true; lbv.removeAttribute('src'); lb.appendChild(lbv);
+    s.querySelector('.lb-f').appendChild(lby);
+    lby.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&vq=hd2160';
+    lby.hidden = false;
+  } else {
+    stopYt();
+    s.querySelector('.lb-f').appendChild(lbv);
+    lbv.poster = safeUrl(m.poster) || '';
+    lbv.src = safeUrl(m.src);
+    lbv.hidden = false;
+    lbv.play().catch(()=>{});        /* a blocked autoplay is fine, controls are there */
+  }
   /* the open piece is in the address, so it can be copied and sent (replaceState: no history pile, no hashchange) */
   try { if (m.slug) history.replaceState(null, '', '#' + m.slug); } catch (e) {}
-  lbv.play().catch(()=>{});          /* a blocked autoplay is fine, controls are there */
 }
 
 function show(i){
@@ -480,7 +494,7 @@ function show(i){
 /* ⛔ clear src on close or the clip keeps downloading behind the closed lightbox */
 function hide(){
   clearTimeout(settleT); endHide();
-  lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load();
+  lb.classList.remove('on'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); stopYt();
   document.documentElement.style.overflow = '';
   /* the rail waits on the piece the strip stopped at */
   const c = at >= 0 && grid.querySelector('.card[data-i="' + at + '"]');
@@ -503,7 +517,7 @@ track.addEventListener('scroll', () => {
   const i = idx();
   label(i);
   /* past halfway to the next piece: the one leaving goes quiet */
-  if (i !== at && !lbv.paused){ lbv.pause(); held = true; }
+  if (i !== at){ if (!lbv.paused){ lbv.pause(); held = true; } if (lby && !lby.hidden){ stopYt(); } }
   clearTimeout(settleT); settleT = setTimeout(settle, 160);
 }, { passive: true });
 if ('onscrollend' in window) track.addEventListener('scrollend', settle);

@@ -2,6 +2,14 @@
   "_about": "Stand-alone drop pages for the homepage timeline (cathedral.js drops(), 11/10). One row each: up = the day it went up, link = the drop's own folder, thumb = a 16:9 card inside it, go = the call to action.",
   "items": [
     {
+      "up": "2026-12-26",
+      "title": "ATX TUNNELS: WHEN THE PIT WENT UP",
+      "line": "Six underground sets under MoPac in 4K + interactive 360° bootleg CD player, 10-slide zine carousel, and 28 frames.",
+      "link": "tunnels/",
+      "thumb": "tunnels/card.jpg",
+      "go": "enter the tunnel"
+    },
+    {
       "up": "2026-12-23",
       "title": "WINTER WONDERLAND",
       "line": "Three color-coded Christmas anime lock screens in native 4K (2160x3840) with frosted holiday texture: Pearl & Ruby, Champagne Angel, and Diamond Frost.",
