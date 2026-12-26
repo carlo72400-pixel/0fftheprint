@@ -1,5 +1,5 @@
-import {start,alarms} from './planner.js?v=desk28';
-import * as vault from './vault.js?v=desk28';
+import {start,alarms} from './planner.js?v=room29';
+import * as vault from './vault.js?v=room29';
 
 const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('en-US', {
@@ -128,14 +128,14 @@ async function openLog(key,remote) {
     vault.notifications(byId('push'),byId('feedback'),decode);
     let checking=false;
     async function refresh(){
-      if(!unlocked||checking||writing||failed||document.hidden||byId('add'))return;
+      if(!unlocked||checking||writing||failed||document.hidden||(byId('add')||document.querySelector('#view dialog[open]')))return;
       const previous=generation;
       checking=true;
       try{
         const update=await vault.latest();
         if(!update)return;
         const next=await decrypt(key,decode(update.blob),encoder.encode(localId));
-        if(!unlocked||previous!==generation||byId('add')||!vault.accept(update))return;
+        if(!unlocked||previous!==generation||(byId('add')||document.querySelector('#view dialog[open]'))||!vault.accept(update))return;
         Object.assign(state,next);
         saved=update.blob;
         localStorage.setItem(localId,saved);

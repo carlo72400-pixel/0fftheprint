@@ -1,3 +1,4 @@
+import {studio, repeat, checkStep} from './studio.js?v=room29';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[ch]);
@@ -241,7 +242,7 @@ export function start(config, state, crew, save) {
     el.querySelector('p').textContent=message;
     el.showModal();
   }
-  function plan(now) {
+  function ledger(now) {
     const choices = ['All','Expired','Done',...tags];
     let html = '<h2>Plan</h2><div class="row filters">' + choices.map(name =>
       '<button data-action="filter" data-id="' + name + '" aria-pressed="' + (name === filter) + '">' + name + '</button>').join('') + '</div>';
@@ -385,10 +386,13 @@ export function start(config, state, crew, save) {
     const capture=quick?.elements.capture.value;
     const typing=quick?.contains(document.activeElement);
     const opened = [...view.querySelectorAll('details[open]')].map(el => el.dataset.group);
+    if(repeat(state,dateOf(now),shift))save().catch(()=>{});
     items = timeline(quests(),state);
     timeBoundary = Math.min(Infinity, ...items.flatMap(x => [x.start,x.end]).filter(ms => ms > now));
-    view.className = page==='calendar'?'vespers':page === 'now' ? 'mission' : '';
-    view.innerHTML = ({now:briefing, plan, calendar, crew:crewList, add:addForm})[page](now);
+    view.className = page==='plan'?'room':page==='calendar'?'vespers':page === 'now' ? 'mission' : '';
+    view.replaceChildren();
+    if(page==='plan') studio({view,state,items,save,render,escape,at,dateOf,shift,when,timeFormat,feedback,ledger:ledger(now)});
+    else view.innerHTML = ({now:briefing,calendar,crew:crewList,add:addForm})[page](now);
     document.querySelectorAll('nav button').forEach(button => button.setAttribute('aria-current',button.dataset.page === page));
     view.querySelectorAll('details').forEach(el => { if (opened.includes(el.dataset.group)) el.open = true; });
     if(page==='now'&&quick){
@@ -427,6 +431,12 @@ export function start(config, state, crew, save) {
   const notified=new Set();
   function tick() {
     const stamp=Date.now();
+    for(const x of items){
+      if(!x.done&&!x.quest.hold&&x.quest.leave&&!notified.has(x.id)&&stamp>=x.start-Number(x.quest.leave)*minute&&stamp<x.start+minute){
+        notified.add(x.id);feedback.textContent='Time to leave · '+x.step.title;sound();
+      }
+    }
+    if(page==='plan'&&view.querySelector('dialog[open]'))return;
     if(dateOf(stamp)!==currentDate && page!=='add'){
       if(day===currentDate){ day=dateOf(stamp); month=day.slice(0,7); }
       currentDate=dateOf(stamp);
@@ -453,11 +463,6 @@ export function start(config, state, crew, save) {
       if(clock) clock.textContent=timeFormat.format(stamp)+' CT';
       if(stamp-updated>1800000) forecast();
     }
-    for(const x of items){
-      if(!x.done&&!x.quest.hold&&x.quest.leave&&!notified.has(x.id)&&stamp>=x.start-Number(x.quest.leave)*minute&&stamp<x.start+minute){
-        notified.add(x.id);feedback.textContent='Time to leave · '+x.step.title;sound();
-      }
-    }
     const now = Date.now();
     if (page !== 'add' && now >= timeBoundary) {
       if (page === 'now' && focus && items.some(x => !x.done && !x.quest.flexible && x.start <= now && x.end > now)) focus = null;
@@ -481,6 +486,7 @@ export function start(config, state, crew, save) {
   let touch;
   view.addEventListener('touchstart', event => { touch = event.touches[0]; }, {passive:true});
   view.addEventListener('touchend', event => {
+    if(page==='plan'&&event.target.closest('.studio'))return;
     if (!touch || event.target.closest('button,a,input,select,textarea,iframe')) return;
     const dx = event.changedTouches[0].clientX - touch.clientX;
     const dy = event.changedTouches[0].clientY - touch.clientY;
@@ -520,6 +526,7 @@ export function start(config, state, crew, save) {
     };
     if(!tags.includes(quest.category)) tags.push(quest.category);
     if(editing){
+      if(draft.quest.objective)quest.objective=draft.quest.objective;
       state.added[state.added.indexOf(draft.quest)]=quest;
       if(draft.done) state.ticks[timeline([quest],state)[0].id]=true;
       delete state.extended[draft.id];
@@ -556,6 +563,10 @@ export function start(config, state, crew, save) {
       const b=state.block,now=Date.now(),left=b?.id===id?remainingBlock(b,now):0;
       state.block=left&&b.until?{id,left}:{id,until:now+(left||duration(itemById(id))*60)*1000};
       sound();save().catch(()=>{});
+    }
+    if(['done','undo'].includes(command)){
+      const q=itemById(id)?.quest;
+      if(q?.objective&&!checkStep(state,q.objective,command==='done',feedback))return;
     }
     if(command==='done'&&state.block?.id===id)state.block=null;
     if (command === 'page') return navigate(id);
