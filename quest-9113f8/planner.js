@@ -92,6 +92,11 @@ function recommend(items, now) {
   return [open[0], 'Next quest'];
 }
 
+export function alarms(config,state){
+  return timeline([...config.quests,...state.added],state)
+    .filter(x=>x.quest.leave&&!x.done&&!x.quest.hold&&!x.quest.flexible)
+    .map(x=>({at:x.start-Number(x.quest.leave)*minute,until:x.start+minute}));
+}
 export function start(config, state, crew, save) {
   const view = document.getElementById('view');
   const soundButton = document.getElementById('sound');
@@ -286,7 +291,7 @@ export function start(config, state, crew, save) {
       html+='<div class="todo">'+(expired?action('reschedule','Extend',x.id):action(x.done?'undo':'done',x.done?'✓':'□',x.id))+'<details data-group="'+escape(x.id)+'"><summary class="'+(x.done?'checked':'')+'">'+escape(x.step.title)+'<small>'+escape(category(x.quest))+(expired?' · Expired':'')+'</small></summary>'+details(x)+manage(x)+'</details></div>';
     }
     if(!tasks.length) html+='<p class="quiet">No tasks yet.</p>';
-    return html+'<footer>04:00 AM TASK CUTOFF · CENTRAL TIME<br>Saved in this browser · Weather by <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">Open-Meteo</a><br>'+action('maps','Directions · '+(apple()?'Apple':'Google')+' Maps ↻')+'</footer>';
+    return html+'<footer>04:00 AM TASK CUTOFF · CENTRAL TIME<br>Private sync · Weather by <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">Open-Meteo</a><br>'+action('maps','Directions · '+(apple()?'Apple':'Google')+' Maps ↻')+'</footer>';
   }
   function manage(x){
     return action('copy','Copy',x.id)+(state.added.includes(x.quest)?action('edit','Edit',x.id)+(x.quest.hold?action('confirm','Confirm',x.id):'')+action('remove','Remove',x.id):'');
@@ -309,7 +314,7 @@ export function start(config, state, crew, save) {
       '<label>Category<select name="category">' + tags.map(c => '<option>' + escape(c) + '</option>').join('') + '</select></label><label>Or new category<input maxlength="24" name="custom"></label>' +
       '<div class="fields"><label>Date<input type="date" name="date" required value="' + date + '"></label>' +
       '<label id="end-time">Ends<input type="time" name="due" required value="23:59"></label></div>' +
-      '<label><input type="checkbox" name="fixed"> Event or shift (untick for a daily task)</label><label id="hold"><input type="checkbox" name="hold"> Tentative hold</label><label id="leave">Leave reminder while open · minutes before<input type="number" min="0" max="1440" name="leave"></label>' +
+      '<label><input type="checkbox" name="fixed"> Event or shift (untick for a daily task)</label><label id="hold"><input type="checkbox" name="hold"> Tentative hold</label><label id="leave">Leave reminder · minutes before<input type="number" min="0" max="1440" name="leave"></label>' +
       '<label id="start-time" hidden>Start time<input type="time" name="start" value="09:00"></label>' +
       '<div class="fields"><label>Minutes<input type="number" name="minutes" min="1" max="1440" value="15" required></label>' +
       '<label>Priority<select name="priority"><option value="2">Normal</option><option value="3">High</option><option value="1">Low</option></select></label></div>' +
@@ -366,7 +371,7 @@ export function start(config, state, crew, save) {
       if(stamp-updated>1800000) forecast();
     }
     for(const x of items){
-      if(!x.done&&x.quest.leave&&!notified.has(x.id)&&stamp>=x.start-Number(x.quest.leave)*minute&&stamp<x.start+minute){
+      if(!x.done&&!x.quest.hold&&x.quest.leave&&!notified.has(x.id)&&stamp>=x.start-Number(x.quest.leave)*minute&&stamp<x.start+minute){
         notified.add(x.id);feedback.textContent='Time to leave · '+x.step.title;sound();
       }
     }
@@ -445,7 +450,7 @@ export function start(config, state, crew, save) {
     draft=null;editing=false;
     sound();
     navigate('calendar');
-    save().then(() => { feedback.textContent = 'Quest saved on this device.'; }).catch(() => {});
+    save().then(() => { feedback.textContent = 'Saved and synced.'; }).catch(() => {});
   };
   view.onclick = event => {
     const button = event.target.closest('button[data-action]');

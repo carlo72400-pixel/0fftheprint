@@ -6,11 +6,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0e090c">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://maps.google.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com https://frqpvcpyglhmerwpvosl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://maps.google.com">
   <link rel="icon" href="pager.jpg?v=336cc65">
   <title>Quest Log</title>
-  <link rel="stylesheet" href="brief.css?v=vespers26">
-  <script type="module" src="log.js?v=vespers26"></script>
+  <link rel="stylesheet" href="brief.css?v=vault27">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="../supabase-config.js"></script>
+  <script type="module" src="log.js?v=vault27"></script>
 </head>
 <body>
   <main id="locked">
@@ -19,14 +21,20 @@
         <div class="shell">
           <div class="brand">VAMPPSYCH <span>AFTER HOURS</span></div>
           <div class="glass"><time id="clock"></time></div>
-          <div class="hardware"><i></i><button id="unlock" aria-label="Pair device with a private file">PAIR</button><i></i></div>
+          <div class="hardware"><i></i><button id="unlock" aria-label="Sign in or forget this browser">LOGIN</button><i></i></div>
         </div>
       </div>
     </div>
     <p id="prompt">Enter PIN</p>
     <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div id="pad" aria-label="Numeric keypad"></div>
-    <input id="keyfile" type="file" hidden>
+    <form id="signin" hidden>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <button>Send sign-in link</button>
+    </form>
+    <details id="handoff" hidden><summary>Link opened in a different browser?</summary>
+      <label>Paste your sign-in link here<input id="magic" type="password" autocomplete="off"></label><button id="finish">Verify here</button>
+    </details>
     <p id="notice" role="status"></p>
     <details id="credits">
       <summary>Photo credits</summary>
@@ -41,7 +49,7 @@
   <main id="brief" hidden>
     <header>
       <strong>Quest Log</strong>
-      <button id="sound">Sound on</button>
+      <button id="push">Enable alerts</button><button id="sound">Sound on</button>
       <button id="lock">Lock</button>
     </header>
     <nav aria-label="Quest log">

@@ -1,4 +1,5 @@
-import {start} from './planner.js?v=vespers26';
+import {start,alarms} from './planner.js?v=vault27';
+import * as vault from './vault.js?v=vault27';
 
 const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('en-US', {
@@ -54,6 +55,7 @@ async function lock() {
   byId('brief').hidden = true;
   byId('view').replaceChildren();
   await pending;
+  await vault.lockSession().catch(()=>{});
   location.reload();
 }
 byId('lock').onclick = lock;
@@ -69,7 +71,7 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
-async function openLog(key) {
+async function openLog(key,remote) {
   let error = 'Check the key file and your connection.';
   try {
     const response = await fetch('schedule.bin?v=336cc65', {cache:'no-store'});
@@ -77,28 +79,62 @@ async function openLog(key) {
     const config = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
     error = 'Saved progress could not be opened. Your data was left intact.';
     let saved = localStorage.getItem(localId);
-    const state = saved ? await decrypt(key, decode(saved), encoder.encode(localId)) : {
+    const legacy = saved ? await decrypt(key,decode(saved),encoder.encode(localId)) : {
       ticks: readLegacy('ticks', {}), paths: readLegacy('paths', {}), sound: readLegacy('snd', true),
       crewCode: readLegacy('ck', null), added: [], extended: {}, started: {}
     };
+    const state = remote ? await decrypt(key,decode(remote),encoder.encode(localId)) : legacy;
+    let writeInitial=!remote;
+    const migrated=localId+'-migrated';
+    if(remote&&!localStorage.getItem(migrated)){
+      const ids=new Set(state.added.map(x=>x.id));
+      for(const q of legacy.added) if(!ids.has(q.id)){state.added.push(q);writeInitial=true}
+      for(const prop of ['ticks','paths','started','extended']){
+        for(const [k,v] of Object.entries(legacy[prop]||{})){
+          if(!Object.hasOwn(state[prop],k)){state[prop][k]=v;writeInitial=true}
+        }
+      }
+    }
+    if(!state.crewCode&&legacy.crewCode) state.crewCode=legacy.crewCode;
+    const originalCode=state.crewCode;
     let crew = await decryptCrew(config.crew, fragment || state.crewCode).catch(() => null);
     if (crew && fragment) state.crewCode = fragment;
     if (!crew && fragment) crew = await decryptCrew(config.crew, state.crewCode).catch(() => null);
+    let failed=false,writing=0;
     const save = () => {
+      writing++;
+      const reminders=alarms(config,state);
       const snapshot = JSON.stringify(state);
       const write = async () => {
+        if(failed)throw Error();
         const value = await encryptState(key, snapshot);
         if (localStorage.getItem(localId) !== saved) throw Error('conflict');
+        await vault.store(value,reminders);
         localStorage.setItem(localId, value);
         saved = value;
       };
       const operation = pending.then(() => navigator.locks ? navigator.locks.request(localId, write) : write());
-      pending = operation.catch(() => {
-        byId('feedback').textContent = 'Could not save. Check storage or reopen the latest version.';
+      pending = operation.finally(()=>writing--).catch(() => {
+        failed=true;
+        byId('feedback').textContent = 'Not synced. Reload and unlock to see the latest version before retrying.';
       });
       return operation;
     };
-    await save();
+    error='Sync unavailable. Reopen and try again. Your previous data was kept.';
+    if(writeInitial||originalCode!==state.crewCode)await save();
+    else {localStorage.setItem(localId,remote);saved=remote}
+    localStorage.setItem(migrated,'yes');
+    localStorage.removeItem(localId+'-pair');
+    vault.notifications(byId('push'),byId('feedback'),decode);
+    setInterval(async()=>{
+      if(!unlocked||writing||failed||document.hidden)return;
+      try{
+        if(await vault.changed()&&!writing&&unlocked){
+          failed=true;
+          byId('feedback').textContent='Updated on another device. Reload to unlock the latest schedule.';
+        }
+      }catch{byId('feedback').textContent='Cannot check for updates. Check your connection or unlock again.'}
+    },30000);
     for (const name of ['ticks','paths','ck','open','calm','snd']) localStorage.removeItem('quest-9113f8-' + name);
     start(config, state, crew, save);
     unlocked = true;
@@ -114,120 +150,76 @@ async function openLog(key) {
   }
 }
 
-const input = byId('keyfile');
-const notice = byId('notice');
-const pad = byId('pad');
-const buttons = ['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
-const letters = ['', '', 'ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
-let digits = '';
-let busy = false;
-let pairing;
-let candidate;
-let failures = 0;
-let cooldown = 0;
-
-// Only the owner-supplied encrypted envelope is persisted. The PIN stays in memory.
-const pairingId = localId + '-pair';
-function loadPairing() {
-  try {
-    const value = localStorage.getItem(pairingId);
-    return value ? decode(value) : null;
-  } catch {
-    return null;
-  }
+const notice=byId('notice'),pad=byId('pad'),signin=byId('signin');
+const buttons=['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
+const letters=['','','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
+let digits='',busy=false;
+function dots(){
+  Array.from(byId('dots').children).forEach((el,i)=>el.classList.toggle('lit',i<digits.length));
 }
-pairing = loadPairing();
-function dots() {
-  Array.from(byId('dots').children).forEach((dot,i) => dot.classList.toggle('lit',i < digits.length));
+function showLogin(){
+  const ready=vault.trusted();
+  pad.hidden=byId('dots').hidden=!ready;
+  signin.hidden=ready;
+  byId('handoff').hidden=ready||!localStorage.getItem('after-hours-proof');
+  byId('prompt').textContent=ready?'Enter PIN':'Verify this browser';
+  byId('unlock').textContent=ready?'FORGET':'LOGIN';
 }
-function promptPin() {
-  byId('prompt').textContent = candidate || pairing ? 'Enter PIN' : 'Pair this device';
-}
-promptPin();
-async function readPair(envelope, pin) {
-  const material = await crypto.subtle.importKey('raw',encoder.encode(pin),'PBKDF2',false,['deriveKey']);
-  const wrapping = await crypto.subtle.deriveKey({
-    name:'PBKDF2', hash:'SHA-256', salt:envelope.slice(0,16), iterations:600000
-  },material,{name:'AES-GCM',length:256},false,['decrypt']);
-  const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:envelope.slice(16,28)},wrapping,envelope.slice(28));
-  return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
-}
-function chooseFile() {
-  if (busy || unlocked) return;
-  notice.textContent = 'Choose AfterHours.pair or your original key file.';
-  input.click();
-}
-byId('unlock').onclick = chooseFile;
-input.onchange = async () => {
-  const file = input.files[0];
-  input.value = '';
-  if (!file || busy) return;
-  busy = true;
-  digits = '';
-  dots();
-  try {
-    if (file.size === 76) {
-      candidate = new Uint8Array(await file.arrayBuffer());
-      notice.textContent = '';
-      promptPin();
-    } else {
-      if (file.size > 100) throw Error();
-      const key = await crypto.subtle.importKey('raw',decode((await file.text()).trim()),'AES-GCM',false,['encrypt','decrypt']);
-      await openLog(key);
-    }
-  } catch {
-    notice.textContent = 'Choose your private pairing or key file.';
-  } finally {
-    busy = false;
+byId('unlock').onclick=async()=>{
+  if(!vault.trusted())return signin.elements.email.focus();
+  if(confirm('Forget this browser and stop its leave alerts?')){
+    try{await vault.forget();location.reload()}catch{notice.textContent='Could not forget this browser. Try again.'}
   }
 };
-async function press(value) {
-  if (busy || unlocked) return;
-  if (value === 'Clear') {
-    digits = '';
-    dots();
-    return;
-  }
-  if (value === 'Delete') {
-    digits = digits.slice(0,-1);
-    dots();
-    return;
-  }
-  if (Date.now() < cooldown) return;
-  notice.textContent = '';
-  digits += value;
+signin.onsubmit=async e=>{
+  e.preventDefault();
+  if(busy)return;
+  busy=true;
+  notice.textContent='Requesting link…';
+  try{
+    await vault.requestLink(signin.elements.email.value.trim());
+    notice.textContent='Check your email. Open the link in this browser.';
+    signin.reset();showLogin();
+  }catch{notice.textContent='Unable to request a sign-in link. Check your email address and try again later.'}
+  finally{busy=false}
+};
+async function verify(value){
+  if(busy)return;
+  busy=true;
+  try{
+    const link=new URL(value);
+    if(link.origin!==location.origin||link.pathname!==location.pathname)throw Error();
+    await vault.verify(link.searchParams.get('code'));
+    notice.textContent='Browser verified.';
+  }catch{notice.textContent='Use the browser that requested the link. If needed, copy the redirected address back there or request another link.'}
+  finally{busy=false;showLogin()}
+}
+byId('finish').onclick=()=>{verify(byId('magic').value.trim());byId('magic').value=''};
+showLogin();
+if(new URLSearchParams(location.search).has('code')&&localStorage.getItem('after-hours-proof')){
+  const link=location.href;
+  history.replaceState(null,'',location.pathname);
+  verify(link);
+}else if(location.search){
+  notice.textContent='If you requested this on another device, copy this address into the original browser’s verification form.';
+}
+async function press(value){
+  if(busy||unlocked||!vault.trusted())return;
+  if(value==='Clear')digits='';
+  else if(value==='Delete')digits=digits.slice(0,-1);
+  else digits+=value;
   dots();
-  if (digits.length !== 4) return;
-  if (!candidate && !pairing) {
-    digits = '';
-    dots();
-    return chooseFile();
-  }
-  busy = true;
-  try {
-    const key = await readPair(candidate || pairing,digits);
-    if (await openLog(key)) {
-      if (candidate) {
-        try {
-          localStorage.setItem(pairingId,btoa(String.fromCharCode(...candidate)));
-        } catch {
-          byId('feedback').textContent = 'Pairing could not be saved on this device.';
-        }
-      }
-    }
-  } catch {
-    failures++;
-    notice.textContent = 'Check your PIN or pairing file.';
-    if (failures % 5 === 0) {
-      cooldown = Date.now()+30000;
-      notice.textContent = 'Try again in 30 seconds.';
-      setTimeout(() => { if (!unlocked) notice.textContent = ''; },30000);
-    }
-  } finally {
-    busy = false;
-    digits = '';
-    dots();
-  }
+  if(digits.length!==4)return;
+  busy=true;
+  notice.textContent='Unlocking…';
+  try{
+    const r=await vault.unlock(digits);
+    const key=await crypto.subtle.importKey('raw',decode(r.key),'AES-GCM',false,['encrypt','decrypt']);
+    await openLog(key,r.blob);
+  }catch(e){
+    if(e.code===401){localStorage.removeItem('after-hours-device');showLogin()}
+    notice.textContent=e.code===403?'Check your PIN.':e.code===429?'Too many attempts. Wait before retrying.':e.code===401?'Verify this browser again.':'Cannot reach private sync. Try again.';
+  }finally{busy=false;digits='';dots()}
 }
 for (const value of buttons) {
   const button = document.createElement('button');

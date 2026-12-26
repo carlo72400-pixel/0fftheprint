@@ -196,3 +196,7 @@ footer a{padding:0;min-height:28px}
 #feedback:not(:empty){background:#facadc;color:#200519;position:sticky;top:0;z-index:4;font:12px Mono;padding:8px}
 @media(max-width:375px){.strip button[data-action=month]{min-width:35px}.strip{gap:3px}.strip button{padding:5px 7px}.cover b{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.bat{transition:transform .3s}.bat svg{animation:peek 18s infinite}@keyframes peek{0%,85%,100%{translate:0}90%,95%{translate:0 -6px}}}
+#signin,#handoff{width:min(310px,92vw);font:14px Mono}
+#signin input,#magic{background:#170d16;border:1px solid #c48ba5;color:white;font-size:16px}
+#signin button,#finish{width:100%;background:var(--violet);color:#210b1c}
+#locked #notice{max-width:340px;font:13px Mono}
