@@ -107,7 +107,7 @@ export function start(config, state, crew, save) {
   let month = dateOf(Date.now()).slice(0,7);
   let items = [];
   let focus = null;
-  let displayed = null;
+
   let timeBoundary = Infinity;
   let audio;
   let selectedMap = null;
@@ -168,20 +168,78 @@ export function start(config, state, crew, save) {
     return '<article class="card"><span class="label">' + escape(when(item.start)) + ' · ' + status(item,now) +
       '</span><h3>' + escape(item.step.title) + '</h3>' + details(item) + '<div class="row">' + controls(item,now) + '</div></article>';
   }
-  function briefing(now) {
-    const [pick, reason] = recommend(items,now);
-    const item = itemById(focus) || pick;
-    displayed = item;
-    if (!item) return '<div class="folder"><h1>All clear</h1><p>Add a quest or review the plan.</p>' + action('page','Add quest','add') + action('page','Full plan','plan') + '</div>';
-    const next = items.find(x => x !== item && !x.done && x.start >= item.start && x.end > now && x.quest.kind !== 'maybe');
-    const timer = item.end <= now && !item.done ? '<span class="expired">Expired</span>' :
-      '<img src="timer.jpg?v=336cc65" alt=""><span data-timer></span>';
-    return '<div class="folder"><p class="kicker">' + escape(category(item.quest)) + ' / ' + escape(focus ? status(item,now) : reason) + '</p>' +
-      '<h1>' + escape(item.step.title) + '</h1><div id="timer">' + timer + '</div>' +
-      '<p>' + (item.quest.title === item.step.title ? '' : escape(item.quest.title) + ' · ') + (item.quest.flexible ? item.quest.minutes + ' min task' : escape(when(item.start))) + '</p>' +
-      '<div class="row">' + controls(item,now) + '</div>' + details(item) +
-      (next ? '<div class="next"><span class="label">Next up · ' + escape(when(next.start)) + '</span><h3>' + escape(next.step.title) + '</h3></div>' : '') +
-      action('page','Full plan','plan') + '</div>';
+  const taskDate = now => now<at(dateOf(now),'04:00')?shift(dateOf(now),-1):dateOf(now);
+  const departure=x=>x.start-Number(x.quest.leave||0)*minute;
+  const tentative=x=>x.quest.hold||x.quest.kind==='maybe';
+  const duration=x=>Math.max(1,Number(x.quest.minutes)||25);
+  const remainingBlock=(block,now)=>block.until?Math.max(0,Math.ceil((block.until-now)/1000)):block.left;
+  const clockText=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  const phaseAt=now=>{
+    const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit'}).format(now));
+    return hour<6?3:hour<12?0:hour<17?1:hour<20?2:3;
+  };
+  let phaseOverride=null,deskMinute=0,completedBlock=null;
+  function briefing(now){
+    deskMinute=Math.floor(now/minute);
+    const today=dateOf(now), date=taskDate(now), yesterday=shift(date,-1), tomorrow=nextDay(today);
+    const phase=phaseOverride??phaseAt(now);
+    const events=items.filter(x=>!x.quest.flexible);
+    const schedule=events.filter(x=>x.start<at(tomorrow,'00:00')&&x.end>at(today,'00:00'));
+    const upcoming=events.filter(x=>!tentative(x)&&!x.done&&x.end>now).sort((a,b)=>departure(a)-departure(b));
+    const active=upcoming.find(x=>x.start<=now)||upcoming.find(x=>departure(x)<=now);
+    const next=active||upcoming[0];
+    const gap=next?Math.max(0,departure(next)-now):Infinity;
+    const tasks=items.filter(x=>x.quest.flexible&&(x.quest.date===date||x.start<=now&&x.end>now&&!x.done));
+    const fits=x=>duration(x)*minute<=Math.min(gap,x.end-now);
+    tasks.sort((a,b)=>Number(a.done)-Number(b.done)||Number(fits(b))-Number(fits(a))||Number(b.started)-Number(a.started)||b.quest.priority-a.quest.priority||a.end-b.end);
+    const open=tasks.filter(x=>!x.done&&x.end>now);
+    const running=state.block&&open.find(x=>x.id===state.block.id);
+    const chosen=open.find(x=>x.id===focus);
+    const pick=chosen||running||active||open.find(fits)||next||open[0];
+    const task=pick?.quest.flexible;
+    const block=running&&running===pick?state.block:null;
+    const seconds=block?remainingBlock(block,now):task?duration(pick)*60:0;
+    const title=pick?escape(pick.step.title):'All clear';
+    const deadline=next?(next.quest.leave?'Leave ':'Starts ')+when(departure(next)):'';
+    const note=active?(active.start>now?'Time to leave for ':'On the clock · ')+escape(active.step.title):
+      next?(next.quest.leave?'Leave in ':'Next booking in ')+remaining(gap):'No fixed bookings ahead.';
+    const voice=task?(note+(next?'. ':' ')+(fits(pick)?title+' fits. '+(gap<1440*minute?remaining(gap-duration(pick)*minute)+' to spare.':'One thing at a time.'):'Watch the clock. This one runs past your available time.')):
+      pick?note+(active?'':'. '+(open.length?'No full task fits before then.':'Your board is clear.')):'No outstanding work here. I checked twice.';
+    const ticker=(upcoming.slice(0,4).map(x=>when(x.start)+'　'+escape(x.step.title)).join('　／　')||'NO UPCOMING BOOKINGS')+'　✦　'+open.length+' OPEN TASKS　　　';
+    const count=tasks.filter(x=>x.done).length;
+    const recap=items.filter(x=>x.quest.flexible&&x.quest.date===yesterday);
+    const preview=events.find(x=>dateOf(x.start)===tomorrow&&!x.done);
+    const lead=task?escape(category(pick.quest))+' · '+duration(pick)+' MIN · '+(pick.quest.daily?'4 AM CUTOFF':escape(when(pick.end))):pick?escape(when(pick.start)):'Ready for a new task';
+    return `<div class="desk phase${phase}">
+      <div class="mast"><b>After Hours</b><span>${dayFormat.format(now)}</span>${action('light',['Dawn','Day','Dusk','Night'][phase]+' ↻')}</div>
+      <section id="tv"><div class="line"><span class="live">● LIVE</span><span>CH 66.6</span><a class="weather" href="https://open-meteo.com/" target="_blank" rel="noreferrer">${escape(weather)}</a></div>
+      <div class="line"><h1>NOW</h1><div class="clock"><span id="deskTime">${timeFormat.format(now).split(' ')[0]}</span><small>${timeFormat.format(now).split(' ')[1]}　CT</small></div></div>
+      <div class="ticker"><div>${ticker}${ticker}</div></div></section>
+      <section class="brief">${bat.replace('data-action="bat"','data-action="pandesal"')}<b>◆ ALUCARD / BRIEFING</b><p>${voice}</p></section>
+      <section id="job"><b>01 / ${task?'MAIN OBJECTIVE':active?'ON DECK':'UP NEXT'}</b>
+      <h2>${title}</h2><div id="desc">${lead}</div>
+      <div class="controls">${task?'<span id="blockTime">'+clockText(seconds)+'</span>'+action('timer',block?.until&&seconds?'Ⅱ Pause':block&&seconds?'▶ Resume':'▶ Focus',pick.id):pick?action('page','Calendar','calendar'):action('quickFocus','+ Task')}
+      ${pick?action('done','✓ Done',pick.id):action('page','Plan','plan')}</div>
+      ${pick?'<details data-group="objective"><summary>Details & routes</summary>'+details(pick)+'</details>':''}</section>
+      <article class="paper"><div class="line"><h3>Call sheet</h3><small>${deadline}</small></div>
+      ${schedule.map(x=>`<div class="entry ${x.done?'finished':''}"><time>${timeFormat.format(x.start)}</time><details data-group="${escape(x.id)}"><summary>${escape(x.step.title)}<small>${escape(category(x.quest))}${tentative(x)?' · Hold':''}${clashes(x)?' · Conflict':''}</small></summary>${details(x)}${manage(x)}</details>${action(x.done?'undo':'done',x.done?'Done':'□',x.id)}</div>`).join('')||'<p>No bookings today.</p>'}
+      <div class="line" id="tasksHead"><h3>Daily tasks</h3><small>${count} / ${tasks.length} DONE</small></div>
+      <progress max="${tasks.length||1}" value="${count}"></progress>
+      ${date!==today?'<small>Late shift · '+dayFormat.format(at(date,'12:00'))+' until 4 AM</small>':''}
+      ${tasks.map(x=>`<div class="entry ${x.done?'finished':''}">${action(x.done?'undo':'done',x.done?'☑':'□',x.id)}<span>${escape(x.step.title)}</span>${x.done?action('undo','Done',x.id):x.end<=now?action('reschedule','Extend',x.id):action('pick',duration(x)+'m ↗',x.id)}</div>`).join('')}
+      <form id="quick"><input name="capture" aria-label="Quick task" placeholder="Quick capture…" maxlength="100" required autocomplete="off"><select name="lengthM" aria-label="Minutes">${[5,10,15,25,45,60,90].map(n=>'<option '+(n===25?'selected':'')+' value="'+n+'">'+n+'m</option>').join('')}</select><button aria-label="Add task">+</button></form>
+      </article>
+      <section class="prints"><button data-action="photos" aria-label="Flip photo prints"><i></i><i></i></button><div><b>Tomorrow ↗</b><p>${preview?timeFormat.format(preview.start)+' · '+escape(preview.step.title)+(tentative(preview)?' (hold)':''):'No bookings yet.'}</p></div></section>
+      <div class="bottom"><button data-action="cassette" id="cass" aria-label="Play Static’s tape"><img src="../tunnels/real/prop_hi8_cassette.webp" alt=""></button><small>04 AM<br>CUTOFF</small>${action('recap','Daily recap')}</div>
+      <dialog id="deskNote"><h3></h3><p></p>${action('dismiss','Close ×')}</dialog>
+      <template id="summary">${dayFormat.format(at(yesterday,'12:00'))} closed at 4 AM. ${recap.filter(x=>x.done).length} stamped, ${recap.filter(x=>!x.done&&x.end<=now).length} expired. This shift has ${count} stamped and ${open.length} open.</template>
+    </div>`;
+  }
+  function deskNote(title,message){
+    const el=view.querySelector('#deskNote');
+    el.querySelector('h3').textContent=title;
+    el.querySelector('p').textContent=message;
+    el.showModal();
   }
   function plan(now) {
     const choices = ['All','Expired','Done',...tags];
@@ -323,6 +381,9 @@ export function start(config, state, crew, save) {
   }
   function render() {
     const now = Date.now();
+    const quick=view.querySelector('#quick');
+    const capture=quick?.elements.capture.value;
+    const typing=quick?.contains(document.activeElement);
     const opened = [...view.querySelectorAll('details[open]')].map(el => el.dataset.group);
     items = timeline(quests(),state);
     timeBoundary = Math.min(Infinity, ...items.flatMap(x => [x.start,x.end]).filter(ms => ms > now));
@@ -330,6 +391,12 @@ export function start(config, state, crew, save) {
     view.innerHTML = ({now:briefing, plan, calendar, crew:crewList, add:addForm})[page](now);
     document.querySelectorAll('nav button').forEach(button => button.setAttribute('aria-current',button.dataset.page === page));
     view.querySelectorAll('details').forEach(el => { if (opened.includes(el.dataset.group)) el.open = true; });
+    if(page==='now'&&quick){
+      const f=view.querySelector('#quick');
+      f.elements.capture.value=capture;
+      f.elements.lengthM.value=quick.elements.lengthM.value;
+      if(typing)f.elements.capture.focus({preventScroll:true});
+    }
     if(page==='calendar') view.querySelector('#lens').onchange=e=>{lens=e.target.value;render();};
     if (page === 'add') {
       const form = view.querySelector('form');
@@ -365,6 +432,22 @@ export function start(config, state, crew, save) {
       currentDate=dateOf(stamp);
       render();return;
     }
+    if(page==='now'){
+      if(stamp-updated>1800000)forecast();
+      const block=state.block, display=view.querySelector('#blockTime');
+      if(block?.until&&display){
+        const seconds=remainingBlock(block,stamp);
+        display.textContent=clockText(seconds);
+        if(!seconds&&completedBlock!==block.until){
+          completedBlock=block.until;
+          sound();feedback.textContent='Focus complete. Stamp the task or start another block.';
+          render();return;
+        }
+      }
+      if(Math.floor(stamp/minute)!==deskMinute&&!view.querySelector('dialog[open]')&&!view.querySelector('#quick').contains(document.activeElement)){
+        render();return;
+      }
+    }
     if(page==='calendar'){
       const clock=view.querySelector('#local');
       if(clock) clock.textContent=timeFormat.format(stamp)+' CT';
@@ -376,21 +459,11 @@ export function start(config, state, crew, save) {
       }
     }
     const now = Date.now();
-    if (page === 'now' && displayed && !displayed.done && displayed.end <= now && view.querySelector('[data-timer]')) {
-      focus = displayed.id;
-      render();
-      return;
-    }
     if (page !== 'add' && now >= timeBoundary) {
       if (page === 'now' && focus && items.some(x => !x.done && !x.quest.flexible && x.start <= now && x.end > now)) focus = null;
       render();
       return;
     }
-    const element = view.querySelector('[data-timer]');
-    if (!element) return;
-    const item = displayed;
-    element.textContent = item.start > now ? 'Starts ' + when(item.start) :
-      remaining(item.end-now) + ' left · ' + timeFormat.format(item.end);
   }
   function navigate(destination) {
     page = destination;
@@ -423,6 +496,12 @@ export function start(config, state, crew, save) {
   view.onsubmit = event => {
     event.preventDefault();
     const input = new FormData(event.target);
+    if(event.target.id==='quick'){
+      const title=input.get('capture').trim();
+      if(!title)return;
+      state.added.push({id:crypto.randomUUID(),title,date:taskDate(Date.now()),daily:true,flexible:true,category:'Personal',priority:2,minutes:Number(input.get('lengthM')),steps:[{title,t:'04:00',end:'04:00'}]});
+      event.target.reset();render();sound();save().catch(()=>{});return;
+    }
     const title = input.get('title').trim();
     const date = input.get('date');
     const end = input.get('due')||'04:00';
@@ -456,6 +535,29 @@ export function start(config, state, crew, save) {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
     const {action:command,id} = button.dataset;
+    if(command==='quickFocus'){view.querySelector('#quick input').focus();return;}
+    if(command==='dismiss'){view.querySelector('dialog').close();return;}
+    if(command==='recap')return deskNote('Shift recap',view.querySelector('#summary').content.textContent);
+    if(command==='cassette'){sound();return deskNote('Tape 01 / Static','If Alucard says he recorded over my show, ask him why he kept the commercials.');}
+    if(command==='pandesal')return deskNote('Pandesal','His Infernal Majesty, Keeper of the Eternal Night, has claimed the warm spot behind the television.');
+    if(command==='photos'){button.classList.toggle('flipped');return;}
+    if(command==='light'){
+      const auto=phaseAt(Date.now()),n=((phaseOverride??auto)+1)%4;
+      phaseOverride=n===auto?null:n;
+    }
+    if(command==='pick'){
+      if(state.block&&state.block.id!==id){
+        if(remainingBlock(state.block,Date.now())>0&&!confirm('Switch tasks and reset your focus timer?'))return;
+        state.block=null;save().catch(()=>{});
+      }
+      focus=id;render();view.querySelector('#job').scrollIntoView({block:'center'});return;
+    }
+    if(command==='timer'){
+      const b=state.block,now=Date.now(),left=b?.id===id?remainingBlock(b,now):0;
+      state.block=left&&b.until?{id,left}:{id,until:now+(left||duration(itemById(id))*60)*1000};
+      sound();save().catch(()=>{});
+    }
+    if(command==='done'&&state.block?.id===id)state.block=null;
     if (command === 'page') return navigate(id);
     if (command === 'later') return navigate('now');
     if (command === 'filter') filter = id;

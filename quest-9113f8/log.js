@@ -1,5 +1,5 @@
-import {start,alarms} from './planner.js?v=vault27';
-import * as vault from './vault.js?v=vault27';
+import {start,alarms} from './planner.js?v=desk28';
+import * as vault from './vault.js?v=desk28';
 
 const byId = id => document.getElementById(id);
 const clock = new Intl.DateTimeFormat('en-US', {
