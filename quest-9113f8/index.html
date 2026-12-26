@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#161511">
+  <meta name="theme-color" content="#0e090c">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://maps.google.com">
   <link rel="icon" href="pager.jpg?v=336cc65">
   <title>Quest Log</title>
-  <link rel="stylesheet" href="brief.css?v=61c0a21">
-  <script type="module" src="log.js?v=61c0a21"></script>
+  <link rel="stylesheet" href="brief.css?v=night1">
+  <script type="module" src="log.js?v=night1"></script>
 </head>
 <body>
   <main id="locked">
-    <div class="pager">
-      <img src="pager.jpg?v=336cc65" alt="">
-      <time id="clock"></time>
+    <div class="stage">
+      <div class="pager">
+        <div class="shell">
+          <div class="brand">VAMPPSYCH <span>AFTER HOURS</span></div>
+          <div class="glass"><time id="clock"></time></div>
+          <div class="hardware"><i></i><button id="unlock" aria-label="Pair device with a private file">PAIR</button><i></i></div>
+        </div>
+      </div>
     </div>
-    <button id="unlock">Unlock</button>
+    <p id="prompt">Enter PIN</p>
+    <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="pad" aria-label="Numeric keypad"></div>
     <input id="keyfile" type="file" hidden>
     <p id="notice" role="status"></p>
     <details id="credits">

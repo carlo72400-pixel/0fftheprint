@@ -69,21 +69,9 @@ window.addEventListener('pagehide', () => {
 });
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
-const fileInput = byId('keyfile');
-byId('unlock').onclick = () => {
-  byId('notice').textContent = 'Choose your private QuestLog.key file.';
-  fileInput.click();
-};
-fileInput.onchange = async () => {
-  const file = fileInput.files[0];
-  fileInput.value = '';
-  if (!file) return;
-  const button = byId('unlock');
-  button.disabled = true;
-  let error = 'This key did not open the log. Choose QuestLog.key.';
+async function openLog(key) {
+  let error = 'Check the key file and your connection.';
   try {
-    if (file.size > 100 || !crypto.subtle) throw Error();
-    const key = await crypto.subtle.importKey('raw', decode((await file.text()).trim()), 'AES-GCM', false, ['encrypt','decrypt']);
     const response = await fetch('schedule.bin?v=336cc65', {cache:'no-store'});
     if (!response.ok) throw Error();
     const config = await decrypt(key, new Uint8Array(await response.arrayBuffer()));
@@ -118,10 +106,152 @@ fileInput.onchange = async () => {
     byId('locked').hidden = true;
     byId('brief').hidden = false;
     byId('notice').textContent = '';
+    return true;
   } catch {
     byId('notice').textContent = error;
     byId('view').replaceChildren();
+    return false;
+  }
+}
+
+const input = byId('keyfile');
+const notice = byId('notice');
+const pad = byId('pad');
+const buttons = ['1','2','3','4','5','6','7','8','9','Clear','0','Delete'];
+const letters = ['', '', 'ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
+let digits = '';
+let busy = false;
+let pairing;
+let candidate;
+let failures = 0;
+let cooldown = 0;
+
+// Only the owner-supplied encrypted envelope is persisted. The PIN stays in memory.
+const pairingId = localId + '-pair';
+function loadPairing() {
+  try {
+    const value = localStorage.getItem(pairingId);
+    return value ? decode(value) : null;
+  } catch {
+    return null;
+  }
+}
+pairing = loadPairing();
+function dots() {
+  Array.from(byId('dots').children).forEach((dot,i) => dot.classList.toggle('lit',i < digits.length));
+}
+function promptPin() {
+  byId('prompt').textContent = candidate || pairing ? 'Enter PIN' : 'Pair this device';
+}
+promptPin();
+async function readPair(envelope, pin) {
+  const material = await crypto.subtle.importKey('raw',encoder.encode(pin),'PBKDF2',false,['deriveKey']);
+  const wrapping = await crypto.subtle.deriveKey({
+    name:'PBKDF2', hash:'SHA-256', salt:envelope.slice(0,16), iterations:600000
+  },material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:envelope.slice(16,28)},wrapping,envelope.slice(28));
+  return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+}
+function chooseFile() {
+  if (busy || unlocked) return;
+  notice.textContent = 'Choose AfterHours.pair or your original key file.';
+  input.click();
+}
+byId('unlock').onclick = chooseFile;
+input.onchange = async () => {
+  const file = input.files[0];
+  input.value = '';
+  if (!file || busy) return;
+  busy = true;
+  digits = '';
+  dots();
+  try {
+    if (file.size === 76) {
+      candidate = new Uint8Array(await file.arrayBuffer());
+      notice.textContent = '';
+      promptPin();
+    } else {
+      if (file.size > 100) throw Error();
+      const key = await crypto.subtle.importKey('raw',decode((await file.text()).trim()),'AES-GCM',false,['encrypt','decrypt']);
+      await openLog(key);
+    }
+  } catch {
+    notice.textContent = 'Choose your private pairing or key file.';
   } finally {
-    button.disabled = false;
+    busy = false;
   }
 };
+async function press(value) {
+  if (busy || unlocked) return;
+  if (value === 'Clear') {
+    digits = '';
+    dots();
+    return;
+  }
+  if (value === 'Delete') {
+    digits = digits.slice(0,-1);
+    dots();
+    return;
+  }
+  if (Date.now() < cooldown) return;
+  notice.textContent = '';
+  digits += value;
+  dots();
+  if (digits.length !== 4) return;
+  if (!candidate && !pairing) {
+    digits = '';
+    dots();
+    return chooseFile();
+  }
+  busy = true;
+  try {
+    const key = await readPair(candidate || pairing,digits);
+    if (await openLog(key)) {
+      if (candidate) {
+        try {
+          localStorage.setItem(pairingId,btoa(String.fromCharCode(...candidate)));
+        } catch {
+          byId('feedback').textContent = 'Pairing could not be saved on this device.';
+        }
+      }
+    }
+  } catch {
+    failures++;
+    notice.textContent = 'Check your PIN or pairing file.';
+    if (failures % 5 === 0) {
+      cooldown = Date.now()+30000;
+      notice.textContent = 'Try again in 30 seconds.';
+      setTimeout(() => { if (!unlocked) notice.textContent = ''; },30000);
+    }
+  } finally {
+    busy = false;
+    digits = '';
+    dots();
+  }
+}
+for (const value of buttons) {
+  const button = document.createElement('button');
+  button.textContent = value;
+  if (value.length > 1) button.className = 'utility';
+  if (letters[value]) {
+    const subtitle = document.createElement('small');
+    subtitle.textContent = letters[value];
+    button.append(subtitle);
+  }
+  button.onclick = () => press(value);
+  pad.append(button);
+}
+document.addEventListener('keydown',event => {
+  if (unlocked || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^[0-9]$/.test(event.key)) press(event.key);
+  if (event.key === 'Backspace') press('Delete');
+});
+const stage = document.querySelector('.stage');
+const pager = document.querySelector('.pager');
+stage.onpointermove = event => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rect = stage.getBoundingClientRect();
+  pager.style.setProperty('--yaw', ((event.clientX-rect.left)/rect.width-.5)*22+'deg');
+  pager.style.setProperty('--pitch', (.5-(event.clientY-rect.top)/rect.height)*20+'deg');
+};
+stage.onpointerleave = () => pager.removeAttribute('style');
