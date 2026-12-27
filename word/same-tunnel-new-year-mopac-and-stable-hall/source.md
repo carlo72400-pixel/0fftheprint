@@ -15,11 +15,11 @@ SA and ATX New Year week sheet, December 26, 2026. Photos: Gianni Ortiz (@vampps
 
 ## St. Mary's on New Year's Day
 
-Back down I-35 in San Antonio, St. Mary's Strip kicks off 2027 without a cover charge if you move quick. Paper Tiger opens Thursday, January 1 with a free-RSVP house night titled New Year Same Groove. Lyrata, DTP, and LZRCAT hold the room ahead of January Free Week.
+Back down I-35 in San Antonio, St. Mary's Strip kicks off 2027 without a cover charge if you move quick. Paper Tiger opens Friday, January 1 with a free-RSVP house night titled New Year Same Groove. Lyrata, DTP, and LZRCAT hold the room ahead of January Free Week.
 
 ## Lucha masks inside Stable Hall
 
-Saturday, January 10 brings a setup the Pearl hasn't tried once since the room opened. Santa Chiva Pro (@santachivapro) is dropping a full wrestling and lucha libre ring onto the wood floor inside Stable Hall for Santa Chiva's Wrasslin' Rodeo. Doors open at 6 PM for an all-ages 7 PM bell, headlined by "La Bruja Luna" Selene Hysteria against "La Mera Mera" Thunder Rosa with Danny Vintage on the card.
+Sunday, January 10 brings a setup the Pearl hasn't tried once since the room opened. Santa Chiva Pro (@santachivapro) is dropping a full wrestling and lucha libre ring onto the wood floor inside Stable Hall for Santa Chiva's Wrasslin' Rodeo. Doors open at 6 PM for an all-ages 7 PM bell, headlined by "La Bruja Luna" Selene Hysteria against "La Mera Mera" Thunder Rosa with Danny Vintage on the card.
 
 Watch all eight 4K sets from our December 19 tunnel night right now on [The Tape](https://0fftheprint.com/video/) and [0fftheprint.com/tunnels/](https://0fftheprint.com/tunnels/). Pull every flyer and RSVP link off [The Coven](https://0fftheprint.com/wall/) before you drive.
 
