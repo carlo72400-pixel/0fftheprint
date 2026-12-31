@@ -38,9 +38,7 @@ function show(focus=true){
  $('#focus').textContent=state.focus?'Exit focus':'◎ Focus';
  $('#daynum').textContent='DAY '+pad(d+1)+' / 14';
  $('h1').textContent=name;
- let medal=0;
- try{medal=Number(JSON.parse(localStorage.getItem('otp-3d-v1'))?.best?.[d])||0}catch{}
- $('#practice').innerHTML=t===0&&!result&&!state.rest?'<div class="studygrid"><a class="flight" href="sim/?day='+(d+1)+'"><strong>✈　'+missions[d][0]+'</strong><span>'+(medal?'★ '+medal+'/3 · ':'')+'Fly in 3D →</span></a><a class="jump" href="#watchday">▶ Video</a></div>':'';
+ $('#practice').innerHTML=t===0&&!result&&!state.rest?'<div class="studygrid"><a class="jump" href="#watchday">▶ '+films[d][1]+'</a></div>':'';
  $('#library').hidden=t!==0||!!result;
  $('#picker').innerHTML=$('#schedule').hidden?'All days ▾':'Close ×';
  $('nav').innerHTML=days.map(([n],j)=>btn('<small>'+pad(j+1)+'</small>'+n+'<b>'+(state.scores[j]?'✓ '+state.scores[j]:state.runs[j]?'••':'')+'</b>','day'+j,j===d?'active':'')).join('');
@@ -90,7 +88,7 @@ function show(focus=true){
    timer=setInterval(tick,500);
   }
  }
- if(t===0&&!result&&!state.rest)html+='<div class="practiceEnd" id="watchday"><small>PUT IT TO WORK · DAY '+pad(d+1)+'</small><div class="moreStudy"><a class="mission" href="sim/?day='+(d+1)+'"><small>3D FLIGHT ↗</small><b>'+missions[d][0]+'</b><span>'+missions[d][1]+' • Fly this day’s scenario</span></a>'+watch(d)+'</div><a class="classic" href="fly/">Original side-view missions ↗</a></div>';
+ if(t===0&&!result&&!state.rest)html+='<div class="practiceEnd" id="watchday"><small>WATCH · DAY '+pad(d+1)+'</small>'+watch(d)+'</div>';
  $('article').innerHTML=html;
  $('nav .active').setAttribute('aria-current','step');
  $('#tabs .active')?.setAttribute('aria-current','page');

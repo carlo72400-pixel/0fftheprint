@@ -79,9 +79,9 @@ progress{margin:8px 0 14px;height:5px}
 figure{margin:auto;width:100%}
 #tools{font-size:12px}
 }
-.flight{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 16px;border-radius:12px;color:#102133;background:#8ff3d1;text-decoration:none;margin-bottom:10px}
-.flight span{font:12px mono,monospace}.focus .flight{display:none}
-@media(max-width:380px){.flight{padding:12px 8px}.flight span{font-size:10px}}
+
+
+
 .deep{margin:26px auto 0;border-top:1px solid var(--line);padding-top:24px}
 .deep>*{max-width:68ch;margin-inline:auto}
 .deep h3{font-size:clamp(25px,3vw,33px);margin:7px auto 12px;max-width:none}
@@ -97,19 +97,19 @@ figure{margin:auto;width:100%}
 .deep{max-width:68ch}
 @media(max-width:740px){.deep{margin-top:20px;padding-top:18px}.deep .worked{padding:12px}.sources{gap:0 14px}.deep p{line-height:1.55}}
 .practiceEnd{padding-top:20px;margin-top:22px;border-top:1px dashed var(--line)}
-.moreStudy,#videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
-.mission,.watch{display:flex;flex-direction:column;border:1px solid #43566a;border-radius:12px;background:#0c1521;padding:16px;gap:7px;text-decoration:none}
-.mission:hover,.watch:hover{border-color:var(--ice)}
-.mission small{color:var(--ice)}.watch small{color:var(--hot)}
-.mission b,.watch b{color:var(--paper);line-height:1.25}
-.mission span,.watch span{color:var(--dim);font-size:14px}
+#videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.watch{display:flex;flex-direction:column;border:1px solid #43566a;border-radius:12px;background:#0c1521;padding:16px;gap:7px;text-decoration:none}
+.watch:hover{border-color:var(--ice)}
+.watch small{color:var(--hot)}
+.watch b{color:var(--paper);line-height:1.25}
+.watch span{color:var(--dim);font-size:14px}
 #videos>div{display:flex;flex-direction:column;gap:6px}
-#videos .watch{flex:1}.classic{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+#videos .watch{flex:1}
 .focus #library{display:none}
-@media(max-width:650px){.moreStudy,#videos{grid-template-columns:1fr}.flight{font-size:14px;padding:12px 10px}.flight span{font-size:11px;white-space:nowrap}}
+
 
 .studygrid{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
-.studygrid .flight{margin:0;flex:1}
+
 .jump{display:flex;align-items:center;justify-content:center;border:1px solid #6b7890;border-radius:10px;padding:8px 14px;font-size:14px;color:var(--paper);text-decoration:none}
 .focus .studygrid{display:none}
-@media(max-width:520px){.studygrid .flight{flex-direction:column;align-items:flex-start;gap:0;padding:7px 12px}.jump{padding:6px 11px}}
+.jump{flex:1;min-height:44px}.practiceEnd .watch{margin-top:12px}@media(max-width:650px){#videos{grid-template-columns:1fr}}
