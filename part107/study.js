@@ -38,6 +38,10 @@ function show(focus=true){
  $('#focus').textContent=state.focus?'Exit focus':'◎ Focus';
  $('#daynum').textContent='DAY '+pad(d+1)+' / 14';
  $('h1').textContent=name;
+ let medal=0;
+ try{medal=Number(JSON.parse(localStorage.getItem('otp-3d-v1'))?.best?.[d])||0}catch{}
+ $('#practice').innerHTML=t===0&&!result&&!state.rest?'<div class="studygrid"><a class="flight" href="sim/?day='+(d+1)+'"><strong>✈　'+missions[d][0]+'</strong><span>'+(medal?'★ '+medal+'/3 · ':'')+'Fly in 3D →</span></a><a class="jump" href="#watchday">▶ Video</a></div>':'';
+ $('#library').hidden=t!==0||!!result;
  $('#picker').innerHTML=$('#schedule').hidden?'All days ▾':'Close ×';
  $('nav').innerHTML=days.map(([n],j)=>btn('<small>'+pad(j+1)+'</small>'+n+'<b>'+(state.scores[j]?'✓ '+state.scores[j]:state.runs[j]?'••':'')+'</b>','day'+j,j===d?'active':'')).join('');
  $('#tabs').innerHTML=(exam?['Brief','Timed test']:['Learn','Cards','Quiz']).map((l,j)=>btn(l,'tab'+(exam&&j?2:j),t===(exam&&j?2:j)?'active':'')).join('');
@@ -86,6 +90,7 @@ function show(focus=true){
    timer=setInterval(tick,500);
   }
  }
+ if(t===0&&!result&&!state.rest)html+='<div class="practiceEnd" id="watchday"><small>PUT IT TO WORK · DAY '+pad(d+1)+'</small><div class="moreStudy"><a class="mission" href="sim/?day='+(d+1)+'"><small>3D FLIGHT ↗</small><b>'+missions[d][0]+'</b><span>'+missions[d][1]+' • Fly this day’s scenario</span></a>'+watch(d)+'</div><a class="classic" href="fly/">Original side-view missions ↗</a></div>';
  $('article').innerHTML=html;
  $('nav .active').setAttribute('aria-current','step');
  $('#tabs .active')?.setAttribute('aria-current','page');
@@ -115,5 +120,11 @@ document.addEventListener('click',e=>{
  if(a==='advance'){if(++r.i===r.list.length)finish(k)}
  show();
 });
+const returnDay=Number(new URLSearchParams(location.search).get('day'));
+if(Number.isInteger(returnDay)&&returnDay>=1&&returnDay<=14){
+ state.day=returnDay-1;state.tab=0;state.rest=false;result=null;
+ history.replaceState(null,'',location.pathname);
+}
+$('#videos').innerHTML=films.map((f,i)=>'<div><small>DAY '+pad(i+1)+' · '+days[i][0]+'</small>'+watch(i)+'</div>').join('');
 variant=+(state.day===1&&state.pos[state.day+'-'+state.tab]===1);
 show(false);

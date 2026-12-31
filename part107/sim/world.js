@@ -64,7 +64,7 @@ function buildRenderer(canvas){
   box(0,-4,250,5800,4,5800,sand);
   for(let j=0;j<68;j++){
    const a=T*j/68,r=1540+rand()*950;
-   cone(cos(a)*r,0,250+sin(a)*r,350+rand()*420,220+rand()*530,0x916b80);
+   cone(cos(a)*r,0,250+sin(a)*r,390+rand()*420,110+rand()*215,0x916b80);
   }
   for(let j=0;j<165;j++){
    let x=rand()*2500-1250,z=rand()*2400-900;
@@ -133,12 +133,20 @@ function buildRenderer(canvas){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const a=p.a,c=cos(a),s=sin(a),back=fpv?0:26;
-  const pitch=fpv?.13:.31;
-  gl.uniform3f(uniforms[0],p.x-s*back,p.y+(fpv?0:13),p.z-c*back);
+  const dh=target[1]-p.y,distance=Math.hypot(target[0]-p.x,target[2]-p.z);
+  const aim=Math.max(-.58,Math.min(.78,Math.atan2(-dh,Math.max(85,distance))));
+  const pitch=fpv?aim:aim+.10;
+  const lift=fpv?0:Math.max(1.5-p.y,Math.min(37,Math.tan(pitch+.16)*back));
+  gl.uniform3f(uniforms[0],p.x-s*back,p.y+lift,p.z-c*back);
   gl.uniform3fv(uniforms[1],col(night?0xa35272:0xf8b69a));
   gl.uniform4f(uniforms[2],s,c,cos(pitch),sin(pitch));
   gl.uniform2f(uniforms[3],1.37*h/w,1.37);batch(fixed,count);verts=[];
   const [x,y,z]=target;
+  const sunX=p.x+520,sunZ=p.z+1300,sunY=night?358:268;
+  for(let j=0;j<36;j++){
+   const pt=k=>[sunX+Math.cos(k*T/36)*65,sunY+Math.sin(k*T/36)*65,sunZ];
+   tri([sunX,sunY,sunZ],pt(j),pt(j+1),night?0xd6e5ff:0xfff0ac,1.35);
+  }
   if(!land){
    const ring=(t,r)=>[x+cos(t)*r*c,y+sin(t)*r,z-cos(t)*r*s];
    for(let j=0;j<56;j++){
