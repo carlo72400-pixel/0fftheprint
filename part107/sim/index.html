@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b121e">
 <title>3D Flight School • 0FF THE PRINT</title>
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="sim.css?v=rc1">
-<script defer src="../missions.js?v=sky2"></script><script defer src="world.js?v=rc1"></script><script defer src="input.js?v=rc1"></script><script defer src="pilot.js?v=rc1"></script></head>
+<script defer src="../missions.js?v=sky2"></script><script defer src="world.js?v=rc1"></script><script defer src="rc2.js?v=usb1"></script><script defer src="input.js?v=usb1"></script><script defer src="pilot.js?v=rc1"></script></head>
 <body><main>
 <header><a id="back" href="../">← Learn</a><select id="day" aria-label="Select mission"></select><button id="padButton">Controller</button><button id="pause">Pause</button></header>
 <div id="field">
@@ -24,7 +24,10 @@
 <div id="panel"></div><button id="practice">Free flight · Practice without rings</button>
 <dialog id="setup">
 <form method="dialog"><b>Controller · Mode 2</b><button>Done</button></form>
-<p>Keep the aircraft powered off. This simulator reads gamepads exposed by the browser. Some DJI remotes need an external adapter or software bridge.</p>
+<p>Keep the aircraft powered off. Use the bottom USB-C data port. This site reads the sticks and wheels for practice only. No USB debugging required.</p>
+<button id="usbLink" class="primary">Connect DJI RC 2</button>
+<p id="usbState" role="status">Choose the DJI device in the browser prompt. It may appear as KATMAI-IDP.</p>
+<div id="dials" hidden>Left wheel · tilt <output></output> / Right · lens <output></output></div>
 <select id="devices" aria-label="Gamepad"></select>
 <p id="padStatus" role="status"></p>
 <div id="meters"><label>Yaw right<meter id="meter0" min="-1" max="1" value="0"></meter><output id="pct0"></output></label><label>Climb<meter id="meter1" min="-1" max="1" value="0"></meter><output id="pct1"></output></label><label>Move right<meter id="meter2" min="-1" max="1" value="0"></meter><output id="pct2"></output></label><label>Forward<meter id="meter3" min="-1" max="1" value="0"></meter><output id="pct3"></output></label></div>
@@ -32,7 +35,7 @@
 <label>Dead zone <input type="range" id="dead" min="2" max="25" value="8"><output id="deadVal"></output></label>
 <label>Soft center <input type="range" id="expo" min="0" max="80" value="38"><output id="expoVal"></output></label>
 <p>Leave the sticks centered when you click calibrate. Move one axis at a time. Use a larger dead zone if a centered stick drifts. Soft center makes small moves gentler.</p>
-<small>Standard gamepad • A brake / hold to retrace · B lens · X level/down · Y speed mode · shoulders adjust tilt · Start pauses. Custom bridges can report different buttons.</small>
+<small>RC 2 • Use the on-screen mode and brake controls. Keep this tab visible to stay connected.<br>Standard gamepad • A brake / hold to retrace · B lens · X level/down · Y speed mode · shoulders adjust tilt · Start pauses. Custom bridges can report different buttons.</small>
 </dialog>
 <footer>Air 3S inspired • Simulated response and camera. No obstacle sensing or automated aircraft safety systems. Practice only • Fictional sites, simplified physics and automatic position hold. Clearance and weather here do not apply to real flights. <a href="../fly/">Original side view ↗</a></footer>
 </main></body></html>

@@ -1,11 +1,20 @@
 'use strict';
-// Gamepad input only. This page never sends commands to an aircraft or controller.
+// Standard browser gamepads and the dedicated six-channel RC 2 reader.
 function inputDeck(){
  const el=id=>document.getElementById(id);
  const dialog=el('setup'),status=el('padStatus'),devices=el('devices');
  let selected=null,profile=null,profileKey='',mapping=null,neutral=false,prev=[],raf=0;
  const labels=['Left stick → right','Left stick ↑ up','Right stick → right','Right stick ↑ up'];
- const list=()=>{try{return Array.from(navigator.getGamepads?.()||[]).filter(g=>g&&g.connected&&g.axes.length>=4)}catch{return []}};
+ let lensLatch=false;
+ const usb=rc2Input(g=>{setProfile(g);detect()},()=>{
+  if(selected===-2){selected=null;neutral=false;mapping=null;if(phase==='fly')pause()}
+  if(dialog.open)detect();
+ });
+ const list=()=>{
+  const data=usb(),entries=data?[data]:[];
+  try{entries.push(...Array.from(navigator.getGamepads?.()||[]).filter(g=>g&&g.connected&&g.axes.length>=4))}catch{}
+  return entries;
+ };
  const pad=()=>list().find(g=>g.index===selected);
  function persist(){
   try{localStorage.setItem('flight-pad:'+profileKey,JSON.stringify(profile))}catch{}
@@ -22,7 +31,8 @@ function inputDeck(){
   if(!pad()&&pads.length)setProfile(pads[0]);
   devices.replaceChildren(...pads.map(g=>new Option(g.id,g.index,false,g.index===selected)));
   devices.hidden=!pads.length;el('calibrate').disabled=!pads.length;
-  if(!pads.length){status.textContent='No four-axis gamepad detected. Connect one and press a button. A USB charging connection alone is not enough.';return}
+  el('dials').hidden=selected!==-2||!usb();
+  if(!pads.length){status.textContent='Waiting for RC 2 or gamepad input.';return}
   status.textContent='Input found. Check the bars below. Reassign the sticks if they move in the wrong direction.';
  }
  function raw(g,i){return (g.axes[profile.axes[i]]-profile.center[profile.axes[i]])*profile.sign[i]||0}
@@ -50,6 +60,7 @@ function inputDeck(){
  function monitor(){
   const g=pad();if(!g&&list().length)detect();
   if(g&&mapping)calibrate(g);
+  if(g?.index===-2)el('dials').querySelectorAll('output').forEach((o,i)=>o.textContent=Math.round(g.axes[i+4]*100)+'%');
   const a=g?sticks(g):[0,0,0,0];
   a.forEach((x,i)=>{el('meter'+i).value=x;el('pct'+i).textContent=Math.round(100*x)+'%'});
   el('deadVal').textContent=el('dead').value+'%';el('expoVal').textContent=el('expo').value+'%';
@@ -78,8 +89,14 @@ function inputDeck(){
   }
   const a=sticks(g);
   if(!neutral){
-   neutral=a.every(v=>Math.abs(v)<.03)&&g.buttons.every(b=>!b.pressed);
+   neutral=a.every(v=>Math.abs(v)<.03)&&g.buttons.every(b=>!b.pressed)&&(g.index!==-2||g.axes.slice(4).every(x=>Math.abs(x)<.12));
    if(!neutral)return {a:[0,0,0,0],tilt:0,waiting:true};
+  }
+  if(g.index===-2){
+   const [wheel,lens]=g.axes.slice(4);
+   if(Math.abs(lens)<.22)lensLatch=false;
+   if(!lensLatch&&Math.abs(lens)>.6){if((lens>0)!==(zoom===3))toggleLens();lensLatch=true}
+   return {a,tilt:Math.abs(wheel)>.06?wheel:0,brake:false};
   }
   const b=g.buttons.map(x=>x.pressed),edge=i=>b[i]&&!prev[i];
   if(edge(0))pressBrake();
