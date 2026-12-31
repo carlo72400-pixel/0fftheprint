@@ -31,7 +31,11 @@ function scene(d,i){
   }else if(i===2)art=drone(177,158,.9)+text(449,155,'87 KT',mint,58)+text(449,201,'100 MPH')+line(63,236,573,236,gold);
   else if(i===3)art=skyline+box(0,0,640,320,'#13253e88')+drone(505,125,.66)+line(70,202,544,202)+chip(304,193,'3 STATUTE MILES');
   else art=dot(155,87,46,white)+dot(215,91,65,white)+dot(270,101,43,white)+box(109,100,202,50,white,24)+line(218,150,218,261)+line(313,113,548,113)+chip(431,101,'2,000 FT')+chip(218,219,'500 FT')+drone(538,255,.55);
- }else if(d===2||d===3||d===4){
+ }else if(d===2){
+  const names=['B / C / D','AIRPORT E','CLASS G','BELOW SHELF','CHECK THE CLASS'];
+  if(i===3)art=box(40,34,560,88,'#703e68')+text(320,87,'SHELF BEGINS AT 2,000 FT MSL')+line(42,124,599,124)+drone(180,205,.71)+chip(423,208,'1,600 FT MSL');
+  else art=chip(320,64,names[i],gold)+drone(320,153,.92)+line(66,212,574,212)+text(320,265,['PRIOR ATC AUTHORIZATION','DESIGNATED SURFACE AREA','CHECK OTHER RESTRICTIONS','CHECK BELOW','RADIUS ALONE IS NOT ENOUGH'][i],mint,21);
+ }else if(d===3||d===4){
   if(d===3&&i<2){
    art=skyline+box(0,0,640,320,'#13253eb0')+box(150,95,61,170,ink)+line(182,94,520,94)+line(185,264,538,264)+chip(390,83,i?'900 MSL':'1,549 MSL')+chip(390,187,i?'180 AGL':'(349) AGL',gold)+text(389,298,i?'GROUND 720':'GROUND 1,200')+drone(172,65,.43);
   }else if(d===4){
@@ -48,6 +52,10 @@ function scene(d,i){
   if(d===7&&(i===3||i===4))art+=chip(320,55,i===3?'SWOLLEN = STOP':'UNDER 55 LB',gold);
   else for(let j=0;j<3;j++)art+='<path d="M35 '+(54+j*27)+'h130l-14 -10m14 10l-14 10" fill="none" stroke="#afffea" stroke-width="4"/>';
   art+=chip(320,280,(d===6?['HOT • LESS DENSE','LEE SIDE EDDIES','GUST FRONT','FOG RISK','TRAPPED HAZE']:['BALANCE','SECURE PAYLOAD','SAVE RETURN POWER','DO NOT FLY','INCLUDE PAYLOAD'])[i]);
+ }else if(d===8&&(i===0||i===3||i===4)){
+  if(i===0)art=drone(163,219,.62)+line(180,116,554,116,gold)+chip(445,94,'HELICOPTER',gold)+text(426,241,'YIELD / STAY CLEAR',mint);
+  if(i===3)art=dot(320,140,110,'#26485b')+dot(320,140,80,'#19283c')+text(320,155,'CTAF',mint,42)+text(320,281,'SHARE TRAFFIC POSITIONS');
+  if(i===4)art=box(156,208,330,54,'#48586c')+line(173,235,468,235)+text(320,298,'LANDING →')+text(320,67,'← DOWNWIND',gold,26)+'<path d="M540 92H88V186" fill="none" stroke="#ffb259" stroke-width="4"/>';
  }else if(d===8){
   art='<g transform="rotate(40 320 160)">'+box(116,119,408,82,'#495267')+line(192,160,448,160)+text(160,170,'13',white,29)+text(480,170,'31',white,29)+'</g>'+text(120,228,'130° ↘',mint,28)+text(514,116,'↖ 310°',gold,28);
  }else if(d===9){
