@@ -39,3 +39,25 @@ footer{color:#a6b8cb;font-size:12px;padding:16px 0 30px}
 .stick i{display:block;background:#ffb259;width:38%;height:38%;border-radius:50%;border:3px solid #fff7de;box-shadow:0 3px 10px #0005}
 @media(max-width:640px){body{font-size:15px}header{gap:4px}select,button{padding:7px 9px;font-size:14px}.top,#hint{font-size:12px}.top div{padding:6px}.top{gap:3px;left:6px;right:6px}#radar{width:74px;top:48px}#panel{padding:15px}.row{display:block}.row button{width:100%}#field{height:29vh;min-height:205px}.air #field{min-height:385px}#sticks{bottom:70px}#actions button{padding:7px 2px}}
 @media(max-height:530px) and (orientation:landscape){.air #field{height:100dvh;min-height:0;border-radius:0}.air header,.air #actions{position:absolute;z-index:4}.air header{top:48px;left:3%}.air #actions{top:50px;left:16%;margin:0}.air header a,.air #day,.air #help{display:none}#sticks{bottom:5px;left:2%;right:2%}.stick{width:99px}#hint{max-width:54%;font-size:12px}#radar{width:64px}}
+#instruments,#optics,#tiltPanel,#message{position:absolute;z-index:2;display:flex;gap:5px;align-items:center}
+#instruments{top:56px;left:10px;align-items:start;flex-direction:column;pointer-events:none}
+#instruments span,#message{font:13px/1.3 mono,monospace;color:white;padding:4px 7px;background:#081426de;border-radius:5px}
+#optics{right:10px;top:167px}
+#optics button{min-width:46px;font:14px mono,monospace;padding:6px;background:#0b172be6}
+#tiltPanel{top:216px;right:8px;background:#0b172bf7;padding:9px;border-radius:9px}
+#tiltPanel label{display:grid;font-size:12px}#tiltPanel button{font-size:12px}
+#message{top:57px;left:50%;transform:translateX(-50%);max-width:44%;text-align:center;color:var(--gold)}
+#message:empty,#tiltPanel[hidden],body:not(.air) #optics,body:not(.air) #instruments,body:not(.air) #message{display:none}
+#brake{color:var(--gold);touch-action:none;user-select:none;-webkit-user-select:none}
+#setup{background:#102034;color:#fff;border:1px solid #53677c;border-radius:16px;width:min(95vw,540px);padding:20px;font-size:15px}
+#setup::backdrop{background:#030a16ce}
+#setup form,#setup label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+#setup output{width:50px;text-align:right;color:var(--mint)}
+#setup meter,#setup input{width:44%;margin-left:auto;accent-color:var(--mint)}
+#devices{width:100%;max-width:100%}#padStatus{color:var(--mint)}
+#mode{width:auto;max-width:115px}
+@media(max-width:650px){header{gap:3px}header a{font-size:13px}header select{max-width:39%}header button,header select{font-size:12px;padding:4px 6px}
+#instruments{top:45px;left:6px;gap:3px}#instruments span,#message{font-size:10px}
+#optics{top:130px;right:6px}#tiltPanel{top:180px}#actions{gap:4px}
+#actions button,#mode{font-size:12px;padding:5px 3px}#mode{max-width:73px}#message{top:45px;max-width:38%}}
+@media(max-height:530px) and (orientation:landscape){.air #padButton{display:none}.air #actions{left:20%}.air #actions button,.air #actions select{font-size:12px;padding:5px}.air #instruments{top:108px;gap:1px}.air #instruments span{font-size:10px}.air #optics{top:114px}.air #message{top:97px}.air #tiltPanel{top:161px;right:18%}}
