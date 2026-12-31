@@ -82,7 +82,8 @@ function inputDeck(){
    if(!neutral)return {a:[0,0,0,0],tilt:0,waiting:true};
   }
   const b=g.buttons.map(x=>x.pressed),edge=i=>b[i]&&!prev[i];
-  if(edge(0))flightBrake();
+  if(edge(0))pressBrake();
+  if(prev[0]&&!b[0])releaseBrake();
   if(edge(1))toggleLens();
   if(edge(2))centerCamera();
   if(edge(3))setMode((mode+1)%3);

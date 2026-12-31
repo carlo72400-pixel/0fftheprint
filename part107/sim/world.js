@@ -127,7 +127,7 @@ function buildRenderer(canvas){
   gl.bindBuffer(gl.ARRAY_BUFFER,buf);attr.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,i*12)});
   gl.drawArrays(gl.TRIANGLES,0,n);
  }
- function render(p,target,fpv,time,land){
+ function render(p,target,fpv,time,land,tilt,zoom){
   const dpi=Math.min(1.75,devicePixelRatio),w=Math.round(canvas.clientWidth*dpi),h=Math.round(canvas.clientHeight*dpi);
   if(!w||!h)return;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -135,12 +135,13 @@ function buildRenderer(canvas){
   const a=p.a,c=cos(a),s=sin(a),back=fpv?0:26;
   const dh=target[1]-p.y,distance=Math.hypot(target[0]-p.x,target[2]-p.z);
   const aim=Math.max(-.58,Math.min(.78,Math.atan2(-dh,Math.max(85,distance))));
-  const pitch=fpv?aim:aim+.10;
+  const pitch=fpv?-tilt*Math.PI/180:aim+.10;
   const lift=fpv?0:Math.max(1.5-p.y,Math.min(37,Math.tan(pitch+.16)*back));
   gl.uniform3f(uniforms[0],p.x-s*back,p.y+lift,p.z-c*back);
   gl.uniform3fv(uniforms[1],col(night?0xa35272:0xf8b69a));
   gl.uniform4f(uniforms[2],s,c,cos(pitch),sin(pitch));
-  gl.uniform2f(uniforms[3],1.37*h/w,1.37);batch(fixed,count);verts=[];
+  const lens=fpv?Math.sqrt(1+(w/h)**2)/Math.tan((zoom===1?84:35)*Math.PI/360):1.37;
+  gl.uniform2f(uniforms[3],lens*h/w,lens);batch(fixed,count);verts=[];
   const [x,y,z]=target;
   const sunX=p.x+520,sunZ=p.z+1300,sunY=night?358:268;
   for(let j=0;j<36;j++){
@@ -159,7 +160,7 @@ function buildRenderer(canvas){
   }
   disk(p.x,.76,p.z,4,0x493d50);
   if(!fpv){
-   const part=(i,k,j,w,h,l,color,angle=0)=>box(p.x+i*c+j*s,p.y+k-i*p.roll+j*p.pitch,p.z+j*c-i*s,w,h,l,color,a+angle);
+   const part=(i,k,j,w,h,l,color,angle=0)=>box(p.x+i*c+j*s,p.y+k-i*Math.sin(p.roll)+j*Math.sin(p.pitch),p.z+j*c-i*s,w,h,l,color,a+angle);
    part(0,-.6,0,4.2,1.4,5,0xd4e1ec);part(0,.72,0,3.5,.45,4.5,0xffffff);
    part(0,-.33,-2.6,2.8,.54,.25,0x152338);part(0,-.24,-2.77,1.9,.19,.15,0x48ffc2);
    for(let i of [-1,1])for(let j of [-1,1]){

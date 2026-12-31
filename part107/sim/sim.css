@@ -61,3 +61,7 @@ footer{color:#a6b8cb;font-size:12px;padding:16px 0 30px}
 #optics{top:130px;right:6px}#tiltPanel{top:180px}#actions{gap:4px}
 #actions button,#mode{font-size:12px;padding:5px 3px}#mode{max-width:73px}#message{top:45px;max-width:38%}}
 @media(max-height:530px) and (orientation:landscape){.air #padButton{display:none}.air #actions{left:20%}.air #actions button,.air #actions select{font-size:12px;padding:5px}.air #instruments{top:108px;gap:1px}.air #instruments span{font-size:10px}.air #optics{top:114px}.air #message{top:97px}.air #tiltPanel{top:161px;right:18%}}
+
+#practice{margin-top:10px;width:100%;color:var(--mint)}
+.air #practice,#practice[hidden]{display:none}
+@media(max-width:360px){header button{padding:5px 4px;font-size:11px}header select{max-width:33%}header a{font-size:11px}}
