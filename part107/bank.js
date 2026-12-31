@@ -2,14 +2,14 @@ const days = [
  [
   "Who can fly?",
   "107.12",
-  "A venue wants a free aerial opener for a paid recap. Think about why you would fly, who can take control and who gets the final call.",
+  "Start with one question. Is this flight purely for fun, or does it serve a business?",
   [
    [
     "You promise a free aerial opener for a paid venue recap. Which rule fits?",
     "Part 107 because the purpose is promotional",
     "Recreational because the shot is free",
     "Recreational if the clip is under ten seconds",
-    "The purpose at takeoff is producing a promo. Price and clip length do not change it."
+    "The recreational exception is for flying strictly for fun. Even then, you must meet all its conditions, including the TRUST safety test."
    ],
    [
     "Which flight could qualify for the recreational exception if all other conditions are met?",
