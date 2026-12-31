@@ -79,3 +79,6 @@ progress{margin:8px 0 14px;height:5px}
 figure{margin:auto;width:100%}
 #tools{font-size:12px}
 }
+.flight{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 16px;border-radius:12px;color:#102133;background:#8ff3d1;text-decoration:none;margin-bottom:10px}
+.flight span{font:12px mono,monospace}.focus .flight{display:none}
+@media(max-width:380px){.flight{padding:12px 8px}.flight span{font-size:10px}}

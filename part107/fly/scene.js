@@ -57,7 +57,12 @@ function draw(time){
   path([[0,low],[left,low],[left,top],[right,top],[right,low],[1100,low]],orange,5,[16,8]);
   label('600 FT',550,top-25,orange);label('400',90,low-25,orange);label('400',1000,low-25,orange);
   for(let dx of [-30,30])path([[550+dx,base],[550+dx*1.6,540]],ink,10);
-  rect(510,base,80,54,'#172239');rect(514,base+5,72,10,orange);label('200 FT',550,base+29);
+  rect(504,base,92,540-base,'#ff6a5366');
+  for(let j=0;j<3;j++){
+   let y=base+42+j*35;
+   path([[510,y],[590,y+34],[590,y],[510,y+34],[510,y]],'#fcb77c',4);
+  }
+  rect(504,base,92,43,orange);label('200 FT',550,base+24,orange,27);
  }else{
   rect(0,0,1100,low,'#ff6b5024');path([[0,low],[1100,low]],orange,5,[16,8]);
   label(cap+' FT LIMIT',145,low-28,orange);
@@ -68,7 +73,7 @@ function draw(time){
   label('CROWD',974,447,'#ff9aaa');
  }
  for(let x of new Set([100,mission.pad])){
-  rect(X(x)-61,534,122,9,green);label(x===mission.pad?'LAND':'HOME',X(x),572,green);
+  rect(X(x)-61,534,122,9,green);label(x===mission.pad?'LAND':'HOME',X(x),572,green,30);
  }
  const goal=mission.points[p.step];
  mission.points.forEach(([x,y],j)=>{
@@ -77,7 +82,7 @@ function draw(time){
   ctx.save();ctx.globalAlpha=active?1:done?.55:.4;
   circle(a,b,42,ink+'88');ctx.strokeStyle=active?green:cream;ctx.lineWidth=5;ctx.beginPath();ctx.arc(a,b,42,0,7);ctx.stroke();
   if(active&&p.hold>0){ctx.strokeStyle=orange;ctx.lineWidth=10;ctx.beginPath();ctx.arc(a,b,47,-Math.PI/2,Math.PI*2*p.hold/.6-Math.PI/2);ctx.stroke()}
-  label(done?'✓':String(j+1),a,b,active?green:cream,26);ctx.restore();
+  label(done?'✓':String(j+1),a,b,active?green:cream,34);ctx.restore();
  });
  const x=X(p.x),y=Y(p.y);
  if(goal)path([[x,y],[X(goal[0]),Y(goal[1])]],'#afffe08c',3,[6,13]);
