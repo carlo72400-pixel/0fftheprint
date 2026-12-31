@@ -42,6 +42,7 @@ function show(focus=true){
  $('nav').innerHTML=days.map(([n],j)=>btn('<small>'+pad(j+1)+'</small>'+n+'<b>'+(state.scores[j]?'✓ '+state.scores[j]:state.runs[j]?'••':'')+'</b>','day'+j,j===d?'active':'')).join('');
  $('#tabs').innerHTML=(exam?['Brief','Timed test']:['Learn','Cards','Quiz']).map((l,j)=>btn(l,'tab'+(exam&&j?2:j),t===(exam&&j?2:j)?'active':'')).join('');
  let url=refs[ref]?'https://www.faa.gov/'+refs[ref]:exam?'https://www.faa.gov/training_testing/testing/testing_matrix':'https://www.law.cornell.edu/cfr/text/14/'+ref;
+ if(t===0&&!exam)url=reference(explanations[ids[d][i]][0].split(' ')[0])[1];
  $('#tools').innerHTML=btn('Review misses ('+state.miss.length+')','review')+'<a href="'+url+'" target="_blank" rel="noopener">Source ↗</a>';
  const tag='<div class="tag">DAY '+pad(d+1)+' / '+name+'</div>';
  if(state.rest && t===0 && !result && !exam){
@@ -62,7 +63,7 @@ function show(focus=true){
    html='<div class="row tag"><span>Rule '+(i+1)+' / '+qs.length+'</span><span>'+(i===end-1?'Last in this set':(end-i)+' left in set')+'</span></div>'+counter(i,qs.length)
     +'<div class="lesson">'+scene(d,i)+'<div class="copy"><h3>'+title+'</h3><div class="answer">'+answer+'</div><p>'+why+'</p>'
     +(d===0&&i===2?'<p>RPIC means remote pilot in command. An observer helps spot hazards.</p>':'')
-    +'</div></div><div class="row actions">'+(i?btn('← Back','prev'):'')+btn(i===qs.length-1?'Practice cards →':i===end-1?'Finish set ✓':'Next rule →',i===qs.length-1?'tab1':'next','primary')+'</div>';
+    +'</div></div>'+explain(d,i)+'<div class="row actions">'+(i?btn('← Back','prev'):'')+btn(i===qs.length-1?'Practice cards →':i===end-1?'Finish set ✓':'Next rule →',i===qs.length-1?'tab1':'next','primary')+'</div>';
   }
  }else if(t===1){
   html=tag+counter(i,qs.length)+(flipped?scene(d,i):'')+btn('<small>'+(i+1)+' / '+qs.length+' · '+(flipped?'ANSWER':'TAP TO REVEAL')+'</small>'+(flipped?fact(qs[i]):heading(qs[i])),'flip').replace('<button','<button id="flip"')+'<div class="row">'+(i?btn('← Back','prev'):'')+btn(i===qs.length-1?'Take quiz →':'Next card →',i===qs.length-1?'tab2':'next','primary')+'</div>';
@@ -89,7 +90,7 @@ function show(focus=true){
  $('nav .active').setAttribute('aria-current','step');
  $('#tabs .active')?.setAttribute('aria-current','page');
  save();
- if(focus){$('article').focus({preventScroll:true});if($('article').getBoundingClientRect().top<0)$('article').scrollIntoView()}
+ if(focus){$('article').focus({preventScroll:true});if($('article').getBoundingClientRect().top<0)$('article').scrollIntoView({block:'start'})}
  if(t===2||t===3){let next=$('[data-act=advance]');if(next&&next.getBoundingClientRect().bottom>innerHeight)next.scrollIntoView({block:'end'})}
 }
 $('#picker').onclick=()=>{
