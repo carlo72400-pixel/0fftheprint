@@ -68,6 +68,9 @@ def load(slug):
 def units(d):
     """The frames of any department, flat. SEEN keys them `people`, THE HOUR
     AFTER keys them `frames`, and ALL NIGHT nests them under `chapters`."""
+    if "dna20" in d and "afterHours50" in d:
+        groups = [d["dna20"]] + d["afterHours50"]["sets"]
+        return [dict(frame, file=frame["src"]) for group in groups for frame in group["slides"]]
     if d.get("chapters"):
         return [fr for ch in d["chapters"] for fr in ch.get("frames", [])]
     return d.get("people") or d.get("frames") or []
@@ -84,7 +87,16 @@ def check_local(slug):
 
     # ⛔ A department page must NOT carry <article>. bake.py and word.js both
     #    rewrite whatever sits inside it, which would replace the grid with prose.
-    if "<article" in page:
+    if '<article data-custom-story' in page:
+        sets = d["afterHours50"]["sets"]
+        if len(d["dna20"]["slides"]) != 20 or len(sets) != 5 or any(len(s["slides"]) != 10 for s in sets):
+            fails.append(f"{slug}: incomplete gallery")
+        if re.findall(r'data-full="([^"]+)"', page) != [s["file"] for s in units(d)]:
+            fails.append(f"{slug}: gallery order differs from data")
+        films = list(d["films"].values()) + [s["video"] for s in sets]
+        if len(films) != 7 or re.findall(r'data-yt="([^"]+)"', page) != [v["yt"] for v in films]:
+            fails.append(f"{slug}: player list differs from data")
+    elif "<article" in page:
         fails.append(f"{slug}/index.html contains <article>, bake.py will overwrite it")
 
     items = units(d)

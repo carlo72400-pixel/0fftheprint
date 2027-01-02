@@ -1,0 +1,878 @@
+{
+  "num": "0TP-076",
+  "slug": "i-saved-the-porch-for-last",
+  "title": "I Saved the Porch for Last",
+  "dek": "Five bands, Super Smash Bros. and a tow truck that cleared half the yard.",
+  "byline": "Words, photos and video by Gianni Ortiz / VAMPPSYCH",
+  "eventDate": "December 31, 2026 into January 1, 2027",
+  "articleDate": "January 2, 2027",
+  "articleDateShort": "01.02.27",
+  "hero": {
+    "src": "media/hero-midnight.webp",
+    "src960": "media/hero-midnight-960.webp",
+    "fallback": "cover.jpg",
+    "w": 1920,
+    "h": 1080,
+    "caption": "Midnight in the yard.",
+    "alt": "Midnight kiss washed in warm crimson on the left while friends laugh and hug across the backyard under glowing string lights."
+  },
+  "films": {
+    "pass-the-mic": {
+      "slug": "fh-pass-the-mic",
+      "title": "Pass the Mic",
+      "subtitle": "Full-night film, December 31 into January 1",
+      "yt": "75rCp4zMfQE",
+      "ytTitle": "Pass the Mic | NYE 2027",
+      "ytUrl": "https://www.youtube.com/watch?v=75rCp4zMfQE",
+      "channel": "Vamppsych",
+      "dur": "7:23",
+      "durSec": 443,
+      "poster": "media/covers/pass-the-mic.webp",
+      "poster800": "media/covers/pass-the-mic-800.webp",
+      "w": 1280,
+      "h": 720
+    },
+    "first-original": {
+      "slug": "fh-first-original",
+      "title": "Friends of Friends: First Original",
+      "subtitle": "The full song from their first show, uncut to the last note",
+      "yt": "UZ2mwy9jefM",
+      "ytTitle": "Friends of Friends | First Original Live on NYE 2027",
+      "ytUrl": "https://www.youtube.com/watch?v=UZ2mwy9jefM",
+      "channel": "Vamppsych",
+      "dur": "3:49",
+      "durSec": 229,
+      "poster": "media/covers/first-original.webp",
+      "poster800": "media/covers/first-original-800.webp",
+      "w": 1280,
+      "h": 720
+    }
+  },
+  "dna20": {
+    "title": "DNA 20",
+    "subtitle": "Twenty frames across the whole night, Redline through Sparklers.",
+    "slides": [
+      {
+        "index": 1,
+        "code": "01",
+        "title": "Redline",
+        "alt": "PRTY vocalist in a dark suit singing into a microphone beside a Marshall amp and a red-lit backyard tree hung with a disco ball.",
+        "src": "media/dna/01-redline.webp",
+        "src800": "media/dna/01-redline-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 2,
+        "code": "02",
+        "title": "Through the crowd",
+        "alt": "Black-and-white flash view through the crowd as a performer shouts into the mic while a phone records from the foreground.",
+        "src": "media/dna/02-through-the-crowd.webp",
+        "src800": "media/dna/02-through-the-crowd-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 3,
+        "code": "03",
+        "title": "At the edge",
+        "alt": "Singer kneeling on a rug beside stacked Marshall amplifiers at the edge of the backyard stage under warm string lights.",
+        "src": "media/dna/03-at-the-edge.webp",
+        "src800": "media/dna/03-at-the-edge-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 4,
+        "code": "04",
+        "title": "Chorus",
+        "alt": "Wide view of the backyard crowd smiling with hands raised under strings of glowing lights during the chorus.",
+        "src": "media/dna/04-chorus.webp",
+        "src800": "media/dna/04-chorus-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 5,
+        "code": "05",
+        "title": "Pearls",
+        "alt": "Streetlamp vocalist in a crimson dress and layered pearls laughing into the microphone beneath green-lit winter trees.",
+        "src": "media/dna/05-pearls.webp",
+        "src800": "media/dna/05-pearls-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 6,
+        "code": "06",
+        "title": "Canopy",
+        "alt": "Backyard tree canopy wrapped in colorful string lights with a hanging disco ball catching warm red flare.",
+        "src": "media/dna/06-canopy.webp",
+        "src800": "media/dna/06-canopy-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 7,
+        "code": "07",
+        "title": "Sticks",
+        "alt": "Drummer in glasses raising both drumsticks overhead mid-fill under cool blue backyard stage lighting.",
+        "src": "media/dna/07-sticks.webp",
+        "src800": "media/dna/07-sticks-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 8,
+        "code": "08",
+        "title": "Toast",
+        "alt": "Group of friends dressed up for New Year's Eve raising drinks together in warm red porch light.",
+        "src": "media/dna/08-toast.webp",
+        "src800": "media/dna/08-toast-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 9,
+        "code": "09",
+        "title": "Players",
+        "alt": "Friends in suits and ties sitting shoulder to shoulder on a living room couch holding controllers beside a lit Christmas tree.",
+        "src": "media/dna/09-players.webp",
+        "src800": "media/dna/09-players-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 10,
+        "code": "10",
+        "title": "Smash",
+        "alt": "Super Smash Bros. Ultimate match glowing in violet and magenta on a living room television screen during the house show.",
+        "src": "media/dna/10-smash.webp",
+        "src800": "media/dna/10-smash-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 11,
+        "code": "11",
+        "title": "Breath",
+        "alt": "Singer in a dark jacket silhouetted in warm crimson light with visible breath in the cold December backyard air.",
+        "src": "media/dna/11-breath.webp",
+        "src800": "media/dna/11-breath-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 12,
+        "code": "12",
+        "title": "Singalong",
+        "alt": "Backyard crowd leaning in under blue string lights as a performer shares the microphone for a close-up singalong.",
+        "src": "media/dna/12-singalong.webp",
+        "src800": "media/dna/12-singalong-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 13,
+        "code": "13",
+        "title": "Sunburst",
+        "alt": "Guitarist in a dark suit playing a sunburst electric guitar beside a Marshall amp under warm stage lights.",
+        "src": "media/dna/13-sunburst.webp",
+        "src800": "media/dna/13-sunburst-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 14,
+        "code": "14",
+        "title": "Flash",
+        "alt": "Two guests in formal evening wear sharing a candid laugh in direct flash beneath colorful backyard string lights.",
+        "src": "media/dna/14-flash.webp",
+        "src800": "media/dna/14-flash-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 15,
+        "code": "15",
+        "title": "Flex",
+        "alt": "High-contrast silver monochrome view from behind a performer flexing both arms toward the crowd at the microphone.",
+        "src": "media/dna/15-flex.webp",
+        "src800": "media/dna/15-flex-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 16,
+        "code": "16",
+        "title": "Midnight",
+        "alt": "Midnight kiss washed in warm crimson on the left while friends laugh and hug across the backyard under glowing string lights.",
+        "src": "media/dna/16-midnight.webp",
+        "src800": "media/dna/16-midnight-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 17,
+        "code": "17",
+        "title": "Blue",
+        "alt": "Bassist in a white jacket playing under deep cobalt stage light with a drummer framed in the background.",
+        "src": "media/dna/17-blue.webp",
+        "src800": "media/dna/17-blue-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 18,
+        "code": "18",
+        "title": "Gold",
+        "alt": "Golden midnight fireworks bursting behind silhouettes of bare winter tree branches against the dark night sky.",
+        "src": "media/dna/18-gold.webp",
+        "src800": "media/dna/18-gold-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 19,
+        "code": "19",
+        "title": "Stage",
+        "alt": "Cicada performing together under purple and blue backyard lights with the singer stepping forward beside the lit tree.",
+        "src": "media/dna/19-stage.webp",
+        "src800": "media/dna/19-stage-800.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "index": 20,
+        "code": "20",
+        "title": "Sparklers",
+        "alt": "Friends holding lit gold sparklers under multicolored string lights, smiling as the New Year's Eve show closes.",
+        "src": "media/dna/20-sparklers.webp",
+        "src800": "media/dna/20-sparklers-800.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ]
+  },
+  "afterHours50": {
+    "title": "After Hours 50",
+    "subtitle": "Five sets of ten prints, paired with each act's live set.",
+    "sets": [
+      {
+        "slug": "streetlamp",
+        "name": "Streetlamp",
+        "accent": "#e2ccd8",
+        "accentGlow": "#c9587c",
+        "note": "Pearls under the winter trees, a broken guitar string mid-set, and the laugh that stayed in.",
+        "video": {
+          "slug": "fh-streetlamp",
+          "title": "Streetlamp, Live on NYE",
+          "yt": "Vj6y0QiFIWM",
+          "ytTitle": "Street Lamp | Live on NYE 2027",
+          "ytUrl": "https://www.youtube.com/watch?v=Vj6y0QiFIWM",
+          "channel": "Vamppsych",
+          "dur": "2:44",
+          "durSec": 164,
+          "poster": "media/covers/streetlamp.webp",
+          "poster800": "media/covers/streetlamp-800.webp",
+          "w": 1280,
+          "h": 720
+        },
+        "slides": [
+          {
+            "index": 1,
+            "code": "01",
+            "title": "Cut glass",
+            "alt": "Streetlamp vocalist in a red dress and pearls singing in a triple-faceted violet and crimson prism composition.",
+            "src": "media/sets/streetlamp/01-cut-glass.webp",
+            "src800": "media/sets/streetlamp/01-cut-glass-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 2,
+            "code": "02",
+            "title": "Chandelier",
+            "alt": "Wide shot of Streetlamp performing in the yard with the vocalist in crimson centered between guitar and bass.",
+            "src": "media/sets/streetlamp/02-chandelier.webp",
+            "src800": "media/sets/streetlamp/02-chandelier-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 3,
+            "code": "03",
+            "title": "Binary stars",
+            "alt": "Split monochrome and purple spotlight study of Streetlamp's vocalist at the mic beside the bassist.",
+            "src": "media/sets/streetlamp/03-binary-stars.webp",
+            "src800": "media/sets/streetlamp/03-binary-stars-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 4,
+            "code": "04",
+            "title": "Three beats",
+            "alt": "Motion-echo frame of Streetlamp's vocalist spinning in pearls under red and ultraviolet stage lights.",
+            "src": "media/sets/streetlamp/04-three-beats.webp",
+            "src800": "media/sets/streetlamp/04-three-beats-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 5,
+            "code": "05",
+            "title": "Hammered silver",
+            "alt": "Double-exposed silver and plum frame of Streetlamp's drummer mid-strike behind shimmering cymbals and winter branches.",
+            "src": "media/sets/streetlamp/05-hammered-silver.webp",
+            "src800": "media/sets/streetlamp/05-hammered-silver-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 6,
+            "code": "06",
+            "title": "String of pearls",
+            "alt": "Streetlamp vocalist stretching both arms open toward the backyard crowd under purple light and glowing string lights.",
+            "src": "media/sets/streetlamp/06-string-of-pearls.webp",
+            "src800": "media/sets/streetlamp/06-string-of-pearls-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 7,
+            "code": "07",
+            "title": "Jacquard",
+            "alt": "High-contrast study of Streetlamp's guitarist playing an electric guitar beside Marshall and Bugera amplifiers.",
+            "src": "media/sets/streetlamp/07-jacquard.webp",
+            "src800": "media/sets/streetlamp/07-jacquard-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 8,
+            "code": "08",
+            "title": "Fret light",
+            "alt": "Streetlamp bassist singing toward the mic with a motion-blurred guitar neck glowing red against deep purple trees.",
+            "src": "media/sets/streetlamp/08-fret-light.webp",
+            "src800": "media/sets/streetlamp/08-fret-light-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 9,
+            "code": "09",
+            "title": "Curtain call",
+            "alt": "Three-panel triptych tracing Streetlamp's vocalist raising her hands in monochrome, warm gold, and crimson light.",
+            "src": "media/sets/streetlamp/09-curtain-call.webp",
+            "src800": "media/sets/streetlamp/09-curtain-call-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 10,
+            "code": "10",
+            "title": "Cathedral",
+            "alt": "Close portrait of Streetlamp's vocalist eyes closed at the mic beneath a cathedral-like glow of winter tree branches.",
+            "src": "media/sets/streetlamp/10-cathedral.webp",
+            "src800": "media/sets/streetlamp/10-cathedral-800.webp",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      },
+      {
+        "slug": "prty",
+        "name": "PRTY",
+        "accent": "#b8c7ff",
+        "accentGlow": "#e03e4b",
+        "note": "Formal jackets, red Marshall glow, and saying goodbye before running it straight back.",
+        "video": {
+          "slug": "fh-prty",
+          "title": "PRTY, Live on NYE",
+          "yt": "govm95dWmXA",
+          "ytTitle": "PRTY | Live on NYE 2027",
+          "ytUrl": "https://www.youtube.com/watch?v=govm95dWmXA",
+          "channel": "Vamppsych",
+          "dur": "2:50",
+          "durSec": 170,
+          "poster": "media/covers/prty.webp",
+          "poster800": "media/covers/prty-800.webp",
+          "w": 1280,
+          "h": 720
+        },
+        "slides": [
+          {
+            "index": 1,
+            "code": "01",
+            "title": "Bootleg",
+            "alt": "Layered red and black bootleg collage of PRTY's vocalist clutching the mic in front of a double Marshall stack.",
+            "src": "media/sets/prty/01-bootleg.webp",
+            "src800": "media/sets/prty/01-bootleg-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 2,
+            "code": "02",
+            "title": "Heat map",
+            "alt": "Motion-streaked red heat-map frame capturing a laughing crowd member as PRTY moves across the yard.",
+            "src": "media/sets/prty/02-heat-map.webp",
+            "src800": "media/sets/prty/02-heat-map-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 3,
+            "code": "03",
+            "title": "Contact",
+            "alt": "Split silhouette of two vocalists leaning toward each other over microphones across a streak of crimson light.",
+            "src": "media/sets/prty/03-contact.webp",
+            "src800": "media/sets/prty/03-contact-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 4,
+            "code": "04",
+            "title": "Feedback",
+            "alt": "PRTY frontman throwing both arms wide above smiling fans beneath red backyard string lights.",
+            "src": "media/sets/prty/04-feedback.webp",
+            "src800": "media/sets/prty/04-feedback-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 5,
+            "code": "05",
+            "title": "Back to back",
+            "alt": "Warm crimson double exposure of PRTY vocalists trading lines back to back under the winter trees.",
+            "src": "media/sets/prty/05-back-to-back.webp",
+            "src800": "media/sets/prty/05-back-to-back-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 6,
+            "code": "06",
+            "title": "At the altar",
+            "alt": "PRTY vocalist crouching low on the backyard carpet in front of the drum kit and amps bathed in red light.",
+            "src": "media/sets/prty/06-at-the-altar.webp",
+            "src800": "media/sets/prty/06-at-the-altar-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 7,
+            "code": "07",
+            "title": "Recoil",
+            "alt": "Triple motion-trail sequence of PRTY's vocalist whipping his head back in crimson and amber strobe light.",
+            "src": "media/sets/prty/07-recoil.webp",
+            "src800": "media/sets/prty/07-recoil-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 8,
+            "code": "08",
+            "title": "Cross talk",
+            "alt": "Torn-edge collage pairing two vocalists trading verses across red-washed backyard light and stark monochrome flash.",
+            "src": "media/sets/prty/08-cross-talk.webp",
+            "src800": "media/sets/prty/08-cross-talk-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 9,
+            "code": "09",
+            "title": "Last laugh",
+            "alt": "PRTY frontman laughing wide into the microphone beside a crimson silhouette under the backyard tree.",
+            "src": "media/sets/prty/09-last-laugh.webp",
+            "src800": "media/sets/prty/09-last-laugh-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 10,
+            "code": "10",
+            "title": "Burnout",
+            "alt": "Closing portrait of PRTY's vocalist singing into the mic beside dark winter trees and low glowing string lights.",
+            "src": "media/sets/prty/10-burnout.webp",
+            "src800": "media/sets/prty/10-burnout-800.webp",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      },
+      {
+        "slug": "til-tomorrow",
+        "name": "Til Tomorrow",
+        "accent": "#e6cf9b",
+        "accentGlow": "#5e97d6",
+        "note": "Blue hour in the yard, a white suit jacket, and the guy who swears he doesn't play drums.",
+        "video": {
+          "slug": "fh-til-tomorrow",
+          "title": "Til Tomorrow, Live on NYE",
+          "yt": "IzM_ftCLRhk",
+          "ytTitle": "Til Tomorrow | Live on NYE 2027",
+          "ytUrl": "https://www.youtube.com/watch?v=IzM_ftCLRhk",
+          "channel": "Vamppsych",
+          "dur": "2:46",
+          "durSec": 166,
+          "poster": "media/covers/til-tomorrow.webp",
+          "poster800": "media/covers/til-tomorrow-800.webp",
+          "w": 1280,
+          "h": 720
+        },
+        "slides": [
+          {
+            "index": 1,
+            "code": "01",
+            "title": "Porch light",
+            "alt": "Double-exposed cool blue and amber porch-light frame of Til Tomorrow's vocalist strumming an acoustic guitar.",
+            "src": "media/sets/til-tomorrow/01-porch-light.webp",
+            "src800": "media/sets/til-tomorrow/01-porch-light-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 2,
+            "code": "02",
+            "title": "Blue hour",
+            "alt": "Wide silver-blue portrait of Til Tomorrow's bassist in a white suit jacket standing in front of the backyard drums.",
+            "src": "media/sets/til-tomorrow/02-blue-hour.webp",
+            "src800": "media/sets/til-tomorrow/02-blue-hour-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 3,
+            "code": "03",
+            "title": "Intervals",
+            "alt": "Close-up on the guitarist's fretting hand sliding up a dark electric guitar neck beside glowing amp controls.",
+            "src": "media/sets/til-tomorrow/03-intervals.webp",
+            "src800": "media/sets/til-tomorrow/03-intervals-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 4,
+            "code": "04",
+            "title": "Lunar",
+            "alt": "Lunar double exposure framing Til Tomorrow's drummer in glasses behind a glowing round cymbal in icy blue light.",
+            "src": "media/sets/til-tomorrow/04-lunar.webp",
+            "src800": "media/sets/til-tomorrow/04-lunar-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 5,
+            "code": "05",
+            "title": "Through the screen",
+            "alt": "Composite frame pairing attentive friends clapping on the porch with Til Tomorrow's acoustic guitarist in blue light.",
+            "src": "media/sets/til-tomorrow/05-through-the-screen.webp",
+            "src800": "media/sets/til-tomorrow/05-through-the-screen-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 6,
+            "code": "06",
+            "title": "Polaris",
+            "alt": "Portrait of Til Tomorrow's bassist in a white jacket and dark collared shirt focused on his instrument under blue string lights.",
+            "src": "media/sets/til-tomorrow/06-polaris.webp",
+            "src800": "media/sets/til-tomorrow/06-polaris-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 7,
+            "code": "07",
+            "title": "A room apart",
+            "alt": "Electric guitarist bathed in cobalt stage light with a translucent fret-hand detail layered beside the backyard tree.",
+            "src": "media/sets/til-tomorrow/07-a-room-apart.webp",
+            "src800": "media/sets/til-tomorrow/07-a-room-apart-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 8,
+            "code": "08",
+            "title": "Between songs",
+            "alt": "Two members of Til Tomorrow exchanging a glance between songs against frosted silver branches and string lights.",
+            "src": "media/sets/til-tomorrow/08-between-songs.webp",
+            "src800": "media/sets/til-tomorrow/08-between-songs-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 9,
+            "code": "09",
+            "title": "Small hours",
+            "alt": "Three members of Til Tomorrow gathered tight around an acoustic guitar beneath the backyard disco ball.",
+            "src": "media/sets/til-tomorrow/09-small-hours.webp",
+            "src800": "media/sets/til-tomorrow/09-small-hours-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 10,
+            "code": "10",
+            "title": "Last stroke",
+            "alt": "Til Tomorrow's drummer throwing both sticks high on the final hit while guitars frame the sides in cool blue light.",
+            "src": "media/sets/til-tomorrow/10-last-stroke.webp",
+            "src800": "media/sets/til-tomorrow/10-last-stroke-800.webp",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      },
+      {
+        "slug": "friends-of-friends",
+        "name": "Friends of Friends",
+        "accent": "#f49c98",
+        "accentGlow": "#e2a24a",
+        "note": "Their first show, warm porch light, shared microphones, and the crowd singing back.",
+        "video": {
+          "slug": "fh-friends-of-friends",
+          "title": "Friends of Friends, Live on NYE",
+          "yt": "oT1oWyq0lzg",
+          "ytTitle": "Friends of Friends | Live on NYE 2027",
+          "ytUrl": "https://www.youtube.com/watch?v=oT1oWyq0lzg",
+          "channel": "Vamppsych",
+          "dur": "2:58",
+          "durSec": 178,
+          "poster": "media/covers/friends-of-friends.webp",
+          "poster800": "media/covers/friends-of-friends-800.webp",
+          "w": 1280,
+          "h": 720
+        },
+        "slides": [
+          {
+            "index": 1,
+            "code": "01",
+            "title": "First show",
+            "alt": "Warm gold and crimson double exposure from Friends of Friends' debut show with bandmates sharing microphones on the porch.",
+            "src": "media/sets/friends-of-friends/01-first-show.webp",
+            "src800": "media/sets/friends-of-friends/01-first-show-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 2,
+            "code": "02",
+            "title": "Sound hole",
+            "alt": "Layered amber portrait of Friends of Friends' guitarist singing into the mic while strumming a hollowbody guitar.",
+            "src": "media/sets/friends-of-friends/02-sound-hole.webp",
+            "src800": "media/sets/friends-of-friends/02-sound-hole-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 3,
+            "code": "03",
+            "title": "Gold leaf",
+            "alt": "Gold-tinted side profile of Friends of Friends' bassist watching the drummer drive the beat through glowing cymbals.",
+            "src": "media/sets/friends-of-friends/03-gold-leaf.webp",
+            "src800": "media/sets/friends-of-friends/03-gold-leaf-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 4,
+            "code": "04",
+            "title": "Hang time",
+            "alt": "Three-panel sequence of friends jumping and dancing with sparklers in warm porch light during Friends of Friends' set.",
+            "src": "media/sets/friends-of-friends/04-hang-time.webp",
+            "src800": "media/sets/friends-of-friends/04-hang-time-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 5,
+            "code": "05",
+            "title": "Light a match",
+            "alt": "Friends of Friends' guitarist and bassist lighting sparklers together between songs under the glowing backyard tree.",
+            "src": "media/sets/friends-of-friends/05-light-a-match.webp",
+            "src800": "media/sets/friends-of-friends/05-light-a-match-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 6,
+            "code": "06",
+            "title": "Porch session",
+            "alt": "Guitarist in a dark suit singing at the microphone beside a Marshall amp while friends watch from the porch behind.",
+            "src": "media/sets/friends-of-friends/06-porch-session.webp",
+            "src800": "media/sets/friends-of-friends/06-porch-session-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 7,
+            "code": "07",
+            "title": "Crash course",
+            "alt": "Close action frame of Friends of Friends' drummer driving the snare and cymbals in warm gold and violet light.",
+            "src": "media/sets/friends-of-friends/07-crash-course.webp",
+            "src800": "media/sets/friends-of-friends/07-crash-course-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 8,
+            "code": "08",
+            "title": "The family picture",
+            "alt": "Framed portrait of Friends of Friends bandmates smiling together under the disco ball and glowing porch lights.",
+            "src": "media/sets/friends-of-friends/08-the-family-picture.webp",
+            "src800": "media/sets/friends-of-friends/08-the-family-picture-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 9,
+            "code": "09",
+            "title": "Burn time",
+            "alt": "Hand lighting a bundle of bright sparklers in front of a performer in a dark suit during the late-night set.",
+            "src": "media/sets/friends-of-friends/09-burn-time.webp",
+            "src800": "media/sets/friends-of-friends/09-burn-time-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 10,
+            "code": "10",
+            "title": "Side B",
+            "alt": "Warm closing profile of three Friends of Friends bandmates leaning into shared vocals and guitar beside string lights.",
+            "src": "media/sets/friends-of-friends/10-side-b.webp",
+            "src800": "media/sets/friends-of-friends/10-side-b-800.webp",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      },
+      {
+        "slug": "cicada",
+        "name": "Cicada",
+        "accent": "#f0b265",
+        "accentGlow": "#5a89f0",
+        "note": "The midnight countdown, fireworks opening behind the trees, and sparklers closing out the yard.",
+        "video": {
+          "slug": "fh-cicada",
+          "title": "Cicada, Live on NYE",
+          "yt": "-qnzPijAeEE",
+          "ytTitle": "Cicada | Live on NYE 2027",
+          "ytUrl": "https://www.youtube.com/watch?v=-qnzPijAeEE",
+          "channel": "Vamppsych",
+          "dur": "2:58",
+          "durSec": 178,
+          "poster": "media/covers/cicada.webp",
+          "poster800": "media/covers/cicada-800.webp",
+          "w": 1280,
+          "h": 720
+        },
+        "slides": [
+          {
+            "index": 1,
+            "code": "01",
+            "title": "Orbit",
+            "alt": "Cicada performing beneath a glowing disco ball in deep cobalt blue light as the vocalist lifts an arm toward the sky.",
+            "src": "media/sets/cicada/01-orbit.webp",
+            "src800": "media/sets/cicada/01-orbit-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 2,
+            "code": "02",
+            "title": "Event horizon",
+            "alt": "Backlit silhouette of Cicada's guitarists framed by bright purple and orange sparks exploding across the night yard.",
+            "src": "media/sets/cicada/02-event-horizon.webp",
+            "src800": "media/sets/cicada/02-event-horizon-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 3,
+            "code": "03",
+            "title": "Overtone",
+            "alt": "Macro close-up of Cicada's bassist plucking four strings as golden sparkler light overlays the fretboard.",
+            "src": "media/sets/cicada/03-overtone.webp",
+            "src800": "media/sets/cicada/03-overtone-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 4,
+            "code": "04",
+            "title": "Constellation",
+            "alt": "Backyard crowd clustered under multicolored string lights waving glowing gold sparklers during Cicada's midnight set.",
+            "src": "media/sets/cicada/04-constellation.webp",
+            "src800": "media/sets/cicada/04-constellation-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 5,
+            "code": "05",
+            "title": "The listener",
+            "alt": "Close portrait of Cicada's vocalist holding one ear while singing into the mic inside a cool silver halo.",
+            "src": "media/sets/cicada/05-the-listener.webp",
+            "src800": "media/sets/cicada/05-the-listener-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 6,
+            "code": "06",
+            "title": "Standby light",
+            "alt": "Close-up of Cicada's guitarist playing a red-burst electric guitar in front of a glowing blue amplifier head.",
+            "src": "media/sets/cicada/06-standby-light.webp",
+            "src800": "media/sets/cicada/06-standby-light-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 7,
+            "code": "07",
+            "title": "Two ends of midnight",
+            "alt": "Full-band wide shot of Cicada glowing in amber, violet, and midnight blue around the vocalist in the yard.",
+            "src": "media/sets/cicada/07-two-ends-of-midnight.webp",
+            "src800": "media/sets/cicada/07-two-ends-of-midnight-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 8,
+            "code": "08",
+            "title": "Open channel",
+            "alt": "Cicada's vocalist and bassist locked in on a quiet passage beneath the blue-lit hanging disco ball.",
+            "src": "media/sets/cicada/08-open-channel.webp",
+            "src800": "media/sets/cicada/08-open-channel-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 9,
+            "code": "09",
+            "title": "The sky opens",
+            "alt": "Fireworks blooming gold across bare winter trees directly behind Cicada's vocalist and bassist at midnight.",
+            "src": "media/sets/cicada/09-the-sky-opens.webp",
+            "src800": "media/sets/cicada/09-the-sky-opens-800.webp",
+            "w": 1600,
+            "h": 900
+          },
+          {
+            "index": 10,
+            "code": "10",
+            "title": "Twelve",
+            "alt": "Wide closing frame of Cicada surrounded by sparklers, string lights, and misty winter air at the turn of the year.",
+            "src": "media/sets/cicada/10-twelve.webp",
+            "src800": "media/sets/cicada/10-twelve-800.webp",
+            "w": 1600,
+            "h": 900
+          }
+        ]
+      }
+    ]
+  }
+}

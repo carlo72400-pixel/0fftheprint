@@ -467,7 +467,7 @@ function play(i){
   if (yid) {
     lbv.hidden = true; lbv.removeAttribute('src'); lb.appendChild(lbv);
     s.querySelector('.lb-f').appendChild(lby);
-    lby.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&vq=hd2160';
+    lby.src = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=' + (m.slug.startsWith('fh-') ? '0' : '1') + '&controls=1&rel=0&modestbranding=1&playsinline=1&vq=hd2160';
     lby.hidden = false;
   } else {
     stopYt();

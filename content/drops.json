@@ -2,9 +2,17 @@
   "_about": "Stand-alone drop pages for the homepage timeline (cathedral.js drops(), 11/10). One row each: up = the day it went up, link = the drop's own folder, thumb = a 16:9 card inside it, go = the call to action.",
   "items": [
     {
+      "up": "2027-01-02",
+      "title": "I SAVED THE PORCH FOR LAST",
+      "line": "Five acts, a first show, seven 4K films, DNA 20 and After Hours 50 from New Year's Eve into 2027.",
+      "link": "word/i-saved-the-porch-for-last/",
+      "thumb": "word/i-saved-the-porch-for-last/card.jpg",
+      "go": "open the feature"
+    },
+    {
       "up": "2026-12-26",
       "title": "ATX TUNNELS: WHEN THE PIT WENT UP",
-      "line": "Six underground sets under MoPac in 4K + interactive 360° bootleg CD player, 10-slide zine carousel, and 28 frames.",
+      "line": "Six underground sets under MoPac in 4K + interactive 360\u00b0 bootleg CD player, 10-slide zine carousel, and 28 frames.",
       "link": "tunnels/",
       "thumb": "tunnels/card.jpg",
       "go": "enter the tunnel"
@@ -43,7 +51,7 @@
     },
     {
       "up": "2026-11-17",
-      "title": "夜音 YORUNE: meet the three",
+      "title": "\u591c\u97f3 YORUNE: meet the three",
       "line": "Our virtual singers get their own pages: KIBANE CHIYU, GONE REI and KIRANE AGEHA. Official facts, their items, and reaction stickers to save and send. Zero songs. On tour anyway.",
       "link": "yorune/",
       "thumb": "yorune/a/card.jpg",
@@ -51,7 +59,7 @@
     },
     {
       "up": "2026-11-16",
-      "title": "夜音 YORUNE: our own virtual singers",
+      "title": "\u591c\u97f3 YORUNE: our own virtual singers",
       "line": "Three vampire virtual singers, each in her own world: KIBANE CHIYU, GONE REI and KIRANE AGEHA. Their worlds, their profiles, their nights, and all three live on one stage. Ten free lock screens, all in 4K.",
       "link": "wallpapers/",
       "thumb": "wallpapers/vpvoice-card.jpg",

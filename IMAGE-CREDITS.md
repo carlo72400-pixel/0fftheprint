@@ -120,3 +120,6 @@ and broke when the tile went 4:5, which is what prompted the swap.
 - `0TP-066` (`word/the-inception-alamo-film-society/`): Alamo Film Society Launch Night at Alamo City Studios, Dec 12, 2026. Shot and graded by Gianni Ortiz (@vamppsych) for 0FF THE PRINT.
 - `inception/`: Alamo Film Society Launch Night (Dec 12, 2026, Alamo City Studios). 8-slide carousel + 17 Tungsten 2383 stills + 5:4 film by Gianni Ortiz (@vamppsych) for 0FF THE PRINT.
 - `filmlab/`: SA Film Lab: Micro Short Film Club hub (Dec 16, 2026). Original FX6 BTS, Alamo City Studios stills, and Resolve 21.2 One-Sheet by Gianni Ortiz (@vamppsych); real film hardware cutouts via Wikimedia Commons (`File:16 mm Film Reel (With Film).jpg` CC0, `File:13-01-02-inventur-wmde-blitz-36.jpg` CC BY-SA 3.0, `File:16 mm filmkamera Bolex Paillard med fjäderverk.jpg` CC BY 4.0, `File:135 film canisters Photo Kodak Filmdose.JPG` CC BY-SA 4.0).
+
+## 2027-01-02 Update (0TP-076)
+- `0TP-076` (`word/i-saved-the-porch-for-last/`): New Year's Eve Super Show (Dec 31, 2026 into Jan 1, 2027). DNA 20 photo essay (20 frames), After Hours 50 (50 frames across Streetlamp, PRTY, Til Tomorrow, Friends of Friends, and Cicada), and 7 film covers shot, graded, and finished by Gianni Ortiz (@vamppsych) for 0FF THE PRINT. Zero AI-generated imagery; zero third-party stock.

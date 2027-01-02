@@ -478,6 +478,9 @@ for row in rows:
         continue
 
     page = open(page_path).read()
+    if '<article data-custom-story' in page:
+        print(f"  SKIP {slug}: custom story with inline media")
+        continue
     # a pulled story is a stub with no <article>, and this fold would write the words straight
     # back into source.md next to it. The edit waits; it bakes once the story is put back.
     if PULLED_MARK in page:
